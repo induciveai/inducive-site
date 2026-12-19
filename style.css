@@ -105,6 +105,20 @@ a { color: var(--text); }
 footer { padding: 32px 24px 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); margin-top: 40px; }
 footer a { color: var(--muted); }
 
+.breadcrumbs { padding: 24px 24px 0; color: var(--muted); font-size: 14px; }
+.breadcrumbs a { color: var(--muted); text-decoration: none; }
+.breadcrumbs a:hover { color: var(--text); }
+.breadcrumbs span { margin: 0 6px; }
+.breadcrumbs [aria-current="page"] { color: var(--text); }
+
+.table-wrap { overflow-x: auto; margin: 8px 0 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text); font-weight: 600; }
+td { color: var(--muted); }
+tbody tr:last-child td { border-bottom: none; }
+table code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
 @media (max-width: 560px) {
   header { flex-direction: column; align-items: flex-start; gap: 12px; }
   .hero { padding: 40px 0 32px; }

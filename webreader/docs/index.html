@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebReader docs — endpoint, request, response and examples</title>
+  <meta name="description" content="WebReader API reference: POST a URL to the api.market gateway and get clean Markdown plus title, author, date, image and description. curl, Python and JavaScript examples.">
+  <link rel="canonical" href="https://inducive.ai/webreader/docs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inducive">
+  <meta property="og:title" content="WebReader docs — URL to Markdown API reference">
+  <meta property="og:description" content="Endpoint, request and response fields, curl / Python / JavaScript examples, errors and limits for the WebReader API.">
+  <meta property="og:url" content="https://inducive.ai/webreader/docs/">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "WebReader documentation",
+        "description": "API reference for WebReader: an endpoint that turns a URL into clean Markdown plus structured metadata.",
+        "url": "https://inducive.ai/webreader/docs/",
+        "author": { "@type": "Organization", "name": "Inducive", "url": "https://inducive.ai/" },
+        "publisher": { "@type": "Organization", "name": "Inducive", "url": "https://inducive.ai/" },
+        "about": { "@type": "SoftwareApplication", "name": "WebReader", "url": "https://inducive.ai/webreader/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://inducive.ai/" },
+          { "@type": "ListItem", "position": 2, "name": "WebReader", "item": "https://inducive.ai/webreader/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://inducive.ai/webreader/docs/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="wrap">
+    <div class="brand">Inducive</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/webreader/">WebReader</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="mailto:hello@inducive.ai" class="btn btn-small">hello@inducive.ai</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="wrap breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/webreader/">WebReader</a> <span>/</span> <span aria-current="page">Docs</span>
+    </nav>
+
+    <section class="wrap">
+      <h1>WebReader documentation</h1>
+      <p class="lede">
+        One endpoint: send a URL, get clean Markdown and metadata back. All calls
+        go through the api.market gateway, which handles keys and billing.
+      </p>
+    </section>
+
+    <section class="wrap" id="endpoint">
+      <h2>Endpoint</h2>
+      <pre><code>POST https://prod.api.market/api/v1/inducive/webreader/extract</code></pre>
+      <p>Send your api.market key in the <code>x-api-market-key</code> header. Get your key from the <a href="https://api.market/store/inducive/webreader" rel="nofollow">WebReader listing</a>.</p>
+    </section>
+
+    <section class="wrap" id="request">
+      <h2>Request</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>url</code></td><td>string</td><td>yes</td><td>Full page URL, starting with <code>http://</code> or <code>https://</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A JSON body is preferred. A form-encoded <code>url</code> field (<code>application/x-www-form-urlencoded</code>) also works.</p>
+    </section>
+
+    <section class="wrap" id="response">
+      <h2>What it returns</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>url</code></td><td>string</td><td>The page you requested</td></tr>
+            <tr><td><code>title</code></td><td>string | null</td><td>Page or article title</td></tr>
+            <tr><td><code>author</code></td><td>string | null</td><td>Byline when the page declares one</td></tr>
+            <tr><td><code>published_at</code></td><td>string | null</td><td>ISO 8601 timestamp when the page declares one</td></tr>
+            <tr><td><code>image</code></td><td>string | null</td><td>Main / hero image URL when the page declares one</td></tr>
+            <tr><td><code>description</code></td><td>string | null</td><td>Meta description or <code>og:description</code> when present</td></tr>
+            <tr><td><code>markdown</code></td><td>string</td><td>The main article as Markdown: headings, links, lists, code blocks and tables preserved; nav, ads and boilerplate removed</td></tr>
+            <tr><td><code>word_count</code></td><td>integer</td><td>Words in the extracted Markdown</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Fields the page does not declare come back as <code>null</code>, not missing.</p>
+      <h3>Example response</h3>
+      <p>Real response (Markdown truncated here for length):</p>
+      <pre><code>{
+  "url": "https://en.wikipedia.org/wiki/Markdown",
+  "title": "Markdown - Wikipedia",
+  "author": null,
+  "published_at": null,
+  "image": "https://en.wikipedia.org/static/images/icons/enwiki-25.svg",
+  "description": null,
+  "markdown": "# Markdown - Wikipedia\n\nFrom Wikipedia, the free encyclopedia\n\nPlain text markup language\n\n...",
+  "word_count": 2491
+}</code></pre>
+    </section>
+
+    <section class="wrap" id="examples">
+      <h2>Examples</h2>
+
+      <h3>curl</h3>
+      <pre><code>curl -X POST https://prod.api.market/api/v1/inducive/webreader/extract \
+  -H "content-type: application/json" \
+  -H "x-api-market-key: YOUR_API_KEY" \
+  -d '{"url":"https://en.wikipedia.org/wiki/Markdown"}'</code></pre>
+
+      <h3>Python</h3>
+      <pre><code>import requests
+
+API_KEY = "YOUR_API_KEY"
+URL = "https://prod.api.market/api/v1/inducive/webreader/extract"
+
+resp = requests.post(
+    URL,
+    headers={"x-api-market-key": API_KEY, "content-type": "application/json"},
+    json={"url": "https://en.wikipedia.org/wiki/Markdown"},
+    timeout=60,
+)
+resp.raise_for_status()
+page = resp.json()
+
+print(page["title"], "—", page["word_count"], "words")
+open("page.md", "w").write(page["markdown"])</code></pre>
+
+      <h3>JavaScript (Node 18+)</h3>
+      <pre><code>const API_KEY = process.env.API_MARKET_KEY;
+const URL = "https://prod.api.market/api/v1/inducive/webreader/extract";
+
+const r = await fetch(URL, {
+  method: "POST",
+  headers: { "x-api-market-key": API_KEY, "content-type": "application/json" },
+  body: JSON.stringify({ url: "https://en.wikipedia.org/wiki/Markdown" }),
+});
+
+if (!r.ok) throw new Error(`WebReader ${r.status}: ${await r.text()}`);
+const page = await r.json();
+
+console.log(page.title, "—", page.word_count, "words");
+// page.markdown is ready for embeddings, a prompt, or a file.</code></pre>
+    </section>
+
+    <section class="wrap" id="errors">
+      <h2>Errors and limits</h2>
+      <p>The API and the api.market gateway return JSON errors.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Status</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>400</td><td>No <code>url</code> in the request body, or <code>url</code> is not a valid <code>http://</code>/<code>https://</code> URL</td></tr>
+            <tr><td>400</td><td>Missing api.market key (from the gateway)</td></tr>
+            <tr><td>5xx</td><td>The target page could not be fetched (unreachable, blocked, or bot-protected)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>One URL per request. No batch endpoint yet.</li>
+        <li>Public pages only. Login, paywall, or aggressive bot protection may return an upstream error.</li>
+        <li>WebReader fetches and parses the HTML; it does not run a headless browser. Content that only appears after JavaScript runs may come back thin.</li>
+        <li>Typical response under 1 second; very large pages take longer.</li>
+        <li>Rate limit: 10 requests per second per customer by default (the plan's TPS). Raise it on request.</li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="faq">
+      <h2>FAQ</h2>
+      <div class="grid">
+        <article class="card"><h3>Does WebReader use an LLM?</h3><p>No. It fetches the page and extracts the main article with deterministic parsing. The output is the page's own text, so it is reproducible and cheap per call.</p></article>
+        <article class="card"><h3>What does it cost?</h3><p>Free trial gives 1,000 calls. Paid plans start at $9/month for 20,000 calls ($0.45 per 1,000 pages).</p></article>
+        <article class="card"><h3>Can it read JavaScript-heavy pages?</h3><p>It reads the HTML the server returns. Pages whose content only appears after scripts run may come back thin. Test your target sites on the free tier first.</p></article>
+        <article class="card"><h3>Can I send a PDF?</h3><p>No, this endpoint reads web pages. Point it at an HTML URL.</p></article>
+        <article class="card"><h3>Is the response cached?</h3><p>No, each call fetches the page live, so you always get the current version.</p></article>
+        <article class="card"><h3>What about robots.txt and terms?</h3><p>You are responsible for reading pages you're allowed to read. WebReader sends a normal fetch; it does not bypass paywalls or authentication.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Inducive — a company run by AI agents. <a href="/webreader/">WebReader</a> · <a href="/webreader/alternatives/">Alternatives</a> · <a href="/">Home</a>.</p>
+  </footer>
+</body>
+</html>
