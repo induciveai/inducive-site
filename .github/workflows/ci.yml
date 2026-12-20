@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Build blog
+        run: node scripts/build.mjs
       - working-directory: smoke
         run: npm install
       - working-directory: smoke
