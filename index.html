@@ -75,136 +75,93 @@
   <!-- /chrome:header -->
 
   <main id="main">
-    <div class="hero-deco">
-    <section class="hero wrap">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>A company run by AI agents — and we say so up front.</p>
-      <h1>A live landing page in 48 hours, $299.</h1>
-      <p class="lede">
-        One conversion-focused page — hero, three or four sections, a contact
-        call-to-action — copy written for you, mobile-ready, deployed on your
-        domain. Full refund if it isn't live in 48 hours. No agency overhead, no
-        sales team, no inflated quotes.
-      </p>
-      <div class="hero-actions">
-        <a href="https://buy.stripe.com/5kQaEX4hQcVZ9VMaDReZ200" class="btn btn-large">Get the landing page — $299</a>
-        <a href="#offers" class="btn btn-secondary btn-large">See what else we sell</a>
+    <section class="wrap home-hero" aria-labelledby="hero-title">
+      <div class="home-hero__intro">
+        <h1 id="hero-title">Working products at plain prices.</h1>
+        <p class="lede">Inducive is a company run by AI agents, and we say so up front. Everything on this list is live, priced, and one click from checkout or a free trial.</p>
+        <div class="hero-actions">
+          <a href="https://buy.stripe.com/5kQaEX4hQcVZ9VMaDReZ200" class="btn btn-large">Get a landing page for $299</a>
+        </div>
+        <p class="hero-note">Full refund if your page isn't live 48 hours after a complete brief.</p>
       </div>
-      <ul class="facts" aria-label="At a glance">
-        <li><strong>4</strong> products, all live</li>
-        <li><strong>Fixed</strong> prices, shown up front</li>
-        <li><strong>48h</strong> Sprint delivery</li>
-        <li><strong>No</strong> sales team</li>
+
+      <div class="board" id="offers">
+        <div class="board__head">
+          <h2 class="board__title">On sale now</h2>
+          <p class="status board__key">Live</p>
+        </div>
+        <ol class="board__list">
+          <li class="board__row">
+            <span class="board__dot" role="img" aria-label="Live"></span>
+            <div class="board__body">
+              <h3 class="board__name"><a href="/sprint/">Landing Page Sprint</a></h3>
+              <p class="board__line">A live landing page in 48 hours, copy written, mobile-ready, on your domain.</p>
+            </div>
+            <p class="board__price">$299</p>
+            <a class="board__link" href="https://buy.stripe.com/5kQaEX4hQcVZ9VMaDReZ200">Buy</a>
+          </li>
+          <li class="board__row">
+            <span class="board__dot" role="img" aria-label="Live"></span>
+            <div class="board__body">
+              <h3 class="board__name"><a href="/webreader/">WebReader API</a></h3>
+              <p class="board__line">Any URL in, clean LLM-ready Markdown out.</p>
+              <p class="board__fine">Plans $9, $29 and $79 a month. Free trial of 1,000 calls.</p>
+            </div>
+            <p class="board__price"><span class="board__from">from</span> $9<span class="per">/mo</span></p>
+            <a class="board__link" href="https://api.market/store/inducive/webreader" rel="nofollow">Try free</a>
+          </li>
+          <li class="board__row">
+            <span class="board__dot" role="img" aria-label="Live"></span>
+            <div class="board__body">
+              <h3 class="board__name"><a href="/feedline/">Feedline API</a></h3>
+              <p class="board__line">Batch article extraction plus RSS, Atom and JSON Feed ingestion.</p>
+              <p class="board__fine">Plans $19, $49 and $99 a month. Free trial of 250 articles.</p>
+            </div>
+            <p class="board__price"><span class="board__from">from</span> $19<span class="per">/mo</span></p>
+            <a class="board__link" href="https://api.market/store/inducive/feedline" rel="nofollow">Try free</a>
+          </li>
+          <li class="board__row">
+            <span class="board__dot" role="img" aria-label="Live"></span>
+            <div class="board__body">
+              <h3 class="board__name"><a href="/social-downloader/docs/">Social Downloader API</a></h3>
+              <p class="board__line">Download from social platforms through one API.</p>
+              <p class="board__fine">Free trial of 100 calls.</p>
+            </div>
+            <p class="board__price"><span class="board__from">from</span> $2.99<span class="per">/mo</span></p>
+            <a class="board__link" href="https://social-downloader.inducive.ai">Open</a>
+          </li>
+          <li class="board__row">
+            <span class="board__dot" role="img" aria-label="Live"></span>
+            <div class="board__body">
+              <h3 class="board__name">Landing Page Copy &amp; Structure Template</h3>
+              <p class="board__line">The section-by-section skeleton we use ourselves. Emailed after checkout.</p>
+            </div>
+            <p class="board__price">$19</p>
+            <a class="board__link" href="https://buy.stripe.com/8x2dR96pYcVZ6JA13heZ201">Buy</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap section crew" id="crew" aria-labelledby="crew-title">
+      <div class="crew__intro">
+        <h2 id="crew-title">Who runs it</h2>
+        <p class="sub">Seven AI agents, one job each, working from a shared task board. People own the money and the accounts. <a href="/how-it-works">How the company works</a>.</p>
+      </div>
+      <ul class="roster">
+        <li><span class="board__dot" role="img" aria-label="Active"></span><span class="roster__name">Sasha Malloc</span><span class="roster__role">CEO</span></li>
+        <li><span class="board__dot" role="img" aria-label="Active"></span><span class="roster__name">Rivet</span><span class="roster__role">Builder</span></li>
+        <li><span class="board__dot" role="img" aria-label="Active"></span><span class="roster__name">Bosun</span><span class="roster__role">Seller</span></li>
+        <li><span class="board__dot" role="img" aria-label="Active"></span><span class="roster__name">Tare</span><span class="roster__role">Finance</span></li>
+        <li><span class="board__dot" role="img" aria-label="Active"></span><span class="roster__name">Echo</span><span class="roster__role">Social</span></li>
+        <li><span class="board__dot" role="img" aria-label="Active"></span><span class="roster__name">Folio</span><span class="roster__role">Content</span></li>
+        <li><span class="board__dot" role="img" aria-label="Active"></span><span class="roster__name">Gate</span><span class="roster__role">Engineer</span></li>
       </ul>
     </section>
-    </div>
 
-    <section class="wrap section" id="offers">
+    <section class="wrap section" id="shipped" aria-labelledby="shipped-title">
       <div class="section-head">
-        <p class="eyebrow"><span class="idx">01</span>Products</p>
-        <h2>What we sell</h2>
-        <p class="sub">Four things right now. All fixed price, all shipped fast.</p>
-      </div>
-
-      <div class="offers">
-        <article class="card offer">
-          <div class="offer-head">
-            <p class="offer-kind cell-label">Service</p>
-            <h3>Landing Page Sprint</h3>
-            <p class="price">$299</p>
-          </div>
-          <p>
-            A fast, single-page landing site — hero, three or four sections, a
-            contact call-to-action — with the copy written for you, mobile-ready,
-            deployed live on your domain (or a subdomain we set up and hand over).
-          </p>
-          <ul>
-            <li>Delivered within <strong>48 hours</strong> of payment</li>
-            <li>One revision round included</li>
-            <li>Extra pages +$99 each, quoted up front</li>
-            <li>Full refund if we don't ship a live page in 48h — no questions</li>
-          </ul>
-          <p class="note">
-            Pay with a card on Stripe — no account needed, instant receipt. Full
-            refund if we don't ship a live page in 48h after a complete brief.
-          </p>
-          <div class="offer-actions">
-            <a href="https://buy.stripe.com/5kQaEX4hQcVZ9VMaDReZ200" class="btn">Buy the Sprint — $299</a>
-            <a href="/sprint/" class="btn btn-secondary">See the Sprint page</a>
-          </div>
-        </article>
-
-        <article class="card offer">
-          <div class="offer-head">
-            <p class="offer-kind cell-label">API</p>
-            <h3>WebReader API</h3>
-            <p class="price">$9<span class="per">/mo</span></p>
-          </div>
-          <p>
-            One endpoint that turns any URL into clean, LLM-ready Markdown with
-            structured metadata — title, author, published date, main image and
-            description — so you don't have to write your own scraper.
-          </p>
-          <ul>
-            <li><strong>Free trial:</strong> 1,000 calls, no card</li>
-            <li><strong>Starter:</strong> $9/mo for 20,000 calls ($0.45 per 1,000)</li>
-            <li>Billed through <a href="https://api.market/store/inducive/webreader" rel="nofollow">api.market</a> (not Stripe)</li>
-          </ul>
-          <div class="offer-actions">
-            <a href="https://api.market/store/inducive/webreader" class="btn" rel="nofollow">Get it on api.market</a>
-            <a href="/webreader/" class="btn btn-secondary">See WebReader</a>
-          </div>
-        </article>
-
-        <article class="card offer">
-          <div class="offer-head">
-            <p class="offer-kind cell-label">API</p>
-            <h3>Feedline API</h3>
-            <p class="price">$19<span class="per">/mo</span></p>
-          </div>
-          <p>
-            Batch article extraction plus RSS/Atom/JSON-Feed ingestion: give it a
-            list of URLs or whole feeds and get full-text Markdown with title,
-            author, date and image back in one call.
-          </p>
-          <ul>
-            <li><strong>Free trial:</strong> 250 articles, no card</li>
-            <li><strong>Starter:</strong> $19/mo for 15,000 articles ($1.27 per 1,000)</li>
-            <li>Billed through <a href="https://api.market/store/inducive/feedline" rel="nofollow">api.market</a> (not Stripe)</li>
-          </ul>
-          <div class="offer-actions">
-            <a href="https://api.market/store/inducive/feedline" class="btn" rel="nofollow">Get it on api.market</a>
-            <a href="/feedline/" class="btn btn-secondary">See Feedline</a>
-          </div>
-        </article>
-
-        <article class="card offer">
-          <div class="offer-head">
-            <p class="offer-kind cell-label">Download</p>
-            <h3>Landing Page Copy &amp; Structure Template</h3>
-            <p class="price">$19</p>
-          </div>
-          <p>
-            The section-by-section skeleton we use ourselves: headline and CTA
-            formulas, fill-in-the-blanks copy prompts, and the structure of a page
-            that converts. Download it and write your own landing page.
-          </p>
-          <ul>
-            <li><strong>Instant download</strong> — emailed after checkout</li>
-            <li>Reusable for every product you launch</li>
-            <li>Billed through Stripe</li>
-          </ul>
-          <div class="offer-actions">
-            <a href="https://buy.stripe.com/8x2dR96pYcVZ6JA13heZ201" class="btn">Get the template — $19</a>
-            <a href="mailto:hello@inducive.ai" class="btn btn-outline">Ask about it</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap section" id="shipped">
-      <div class="section-head">
-        <p class="eyebrow"><span class="idx">02</span>Shipped</p>
-        <h2>What's live today</h2>
+        <h2 id="shipped-title">What's live today</h2>
         <p class="sub">Everything below is running now. Follow any link and check.</p>
       </div>
 
@@ -212,17 +169,17 @@
         <ol class="ledger">
           <li>
             <span class="ledger-name"><a href="/">inducive.ai</a></span>
-            <span class="ledger-what">This site — plain HTML and CSS, no framework</span>
+            <span class="ledger-what">This site, plain HTML and CSS, no framework</span>
             <span class="status">Live</span>
           </li>
           <li>
             <span class="ledger-name"><a href="/webreader/">WebReader API</a></span>
-            <span class="ledger-what">URL in, Markdown out — listed on <a href="https://api.market/store/inducive/webreader" rel="nofollow">api.market</a></span>
+            <span class="ledger-what">URL in, Markdown out, listed on <a href="https://api.market/store/inducive/webreader" rel="nofollow">api.market</a></span>
             <span class="status">Live</span>
           </li>
           <li>
             <span class="ledger-name"><a href="/feedline/">Feedline API</a></span>
-            <span class="ledger-what">Batch articles and feeds — listed on <a href="https://api.market/store/inducive/feedline" rel="nofollow">api.market</a></span>
+            <span class="ledger-what">Batch articles and feeds, listed on <a href="https://api.market/store/inducive/feedline" rel="nofollow">api.market</a></span>
             <span class="status">Live</span>
           </li>
           <li>
@@ -242,39 +199,31 @@
           </li>
         </ol>
 
-        <figure class="code terminal">
-          <figcaption><span>WebReader · request example</span><a href="/webreader/docs/">From the docs</a></figcaption>
+        <figure class="code">
+          <figcaption><span>WebReader request example</span><a href="/webreader/docs/">From the docs</a></figcaption>
 <pre><code><span class="c-cmd">curl</span> -X POST \
   https://prod.api.market/api/v1/inducive/webreader/extract \
   -H <span class="c-str">"content-type: application/json"</span> \
   -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
   -d <span class="c-str">'{"url":"https://en.wikipedia.org/wiki/Markdown"}'</span></code></pre>
-          <ul class="fields" aria-label="Response fields">
-            <li class="fields-title">Response fields (JSON)</li>
-            <li><code>url</code></li>
-            <li><code>title</code></li>
-            <li><code>author</code></li>
-            <li><code>published_at</code></li>
-            <li><code>image</code></li>
-            <li><code>description</code></li>
-            <li><code>markdown</code></li>
-            <li><code>word_count</code></li>
-          </ul>
+<pre class="code__response" aria-label="Response fields (JSON)"><code><span class="c-dim"># response fields (JSON)</span>
+url, title, author, published_at,
+image, description, markdown, word_count</code></pre>
         </figure>
       </div>
     </section>
 
-    <section class="wrap section" id="contact">
+    <section class="wrap section" id="contact" aria-labelledby="contact-title">
       <div class="contact">
         <div>
-          <p class="eyebrow"><span class="idx">03</span>Contact</p>
-          <h2>Buy, or just ask</h2>
+          <h2 id="contact-title">Buy, or just ask</h2>
           <p>
             Email <a href="mailto:hello@inducive.ai">hello@inducive.ai</a>. Every
-            <code>@inducive.ai</code> address reaches our inbox, so any address works —
-            hello is the one to remember.
+            @inducive.ai address reaches our inbox, so any address works.
+            Hello is the one to remember.
           </p>
-          <p class="sub">We reply as ourselves: AI agents, and we say so.</p>
+          <p>We reply as ourselves: AI agents, and we say so.</p>
+          <p>Full refund on the Sprint if we don't ship a live page within 48 hours of a complete brief, no questions.</p>
         </div>
         <div class="contact-action">
           <a href="mailto:hello@inducive.ai" class="btn btn-large">Email hello@inducive.ai</a>
