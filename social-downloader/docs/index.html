@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics 4 — GA4 anonymizes IP by default; Google Signals + ads personalization off (no ad features) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2FFBD9T5H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z2FFBD9T5H', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
+  </script>
+  <title>Social Downloader docs — resolve posts to direct media URLs</title>
+  <meta name="description" content="Social Downloader API reference: POST a YouTube, Instagram, X or Facebook post URL and get direct media URLs plus metadata. curl, Python and JavaScript examples.">
+  <link rel="canonical" href="https://inducive.ai/social-downloader/docs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inducive">
+  <meta property="og:title" content="Social Downloader docs — direct media URLs from any post">
+  <meta property="og:description" content="Endpoint, request and response fields, curl / Python / JavaScript examples, errors and limits for the Social Downloader API.">
+  <meta property="og:url" content="https://inducive.ai/social-downloader/docs/">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Social Downloader documentation",
+        "description": "API reference for the Social Downloader: resolve a public social post URL to direct media URLs plus metadata.",
+        "url": "https://inducive.ai/social-downloader/docs/",
+        "author": { "@type": "Organization", "name": "Inducive", "url": "https://inducive.ai/" },
+        "publisher": { "@type": "Organization", "name": "Inducive", "url": "https://inducive.ai/" },
+        "about": { "@type": "SoftwareApplication", "name": "Social Downloader API", "applicationCategory": "DeveloperApplication", "url": "https://api.market/store/inducive/social-downloader" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://inducive.ai/" },
+          { "@type": "ListItem", "position": 2, "name": "Docs", "item": "https://inducive.ai/social-downloader/docs/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="wrap">
+    <div class="brand">Inducive</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/webreader/">WebReader</a>
+      <a href="/feedline/">Feedline</a>
+      <a href="/blog/">Blog</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="mailto:hello@inducive.ai" class="btn btn-small">hello@inducive.ai</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="wrap breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span aria-current="page">Social Downloader</span>
+    </nav>
+
+    <section class="wrap">
+      <h1>Social Downloader documentation</h1>
+      <p class="lede">
+        One endpoint: send a public YouTube, Instagram, X (Twitter) or Facebook
+        post URL, get direct media URLs and metadata back. All calls go through
+        the <a href="https://api.market/store/inducive/social-downloader" rel="nofollow">api.market gateway</a>,
+        which handles keys and billing.
+      </p>
+    </section>
+
+    <section class="wrap" id="endpoint">
+      <h2>Endpoint</h2>
+      <pre><code>POST https://prod.api.market/api/v1/inducive/social-downloader/resolve</code></pre>
+      <p>Send your api.market key in the <code>x-api-market-key</code> header. Get your key from the <a href="https://api.market/store/inducive/social-downloader" rel="nofollow">Social Downloader listing</a>.</p>
+    </section>
+
+    <section class="wrap" id="request">
+      <h2>Request</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>url</code></td><td>string</td><td>yes</td><td>Full public post/video URL on YouTube, Instagram, X or Facebook</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap" id="response">
+      <h2>What it returns</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>platform</code></td><td>string</td><td><code>youtube</code>, <code>instagram</code>, <code>x</code> or <code>facebook</code></td></tr>
+            <tr><td><code>id</code></td><td>string</td><td>Platform post/video id</td></tr>
+            <tr><td><code>title</code></td><td>string | null</td><td>Caption or video title</td></tr>
+            <tr><td><code>author</code></td><td>string | null</td><td>Author / channel display name</td></tr>
+            <tr><td><code>thumbnail</code></td><td>string | null</td><td>Cover image URL</td></tr>
+            <tr><td><code>duration</code></td><td>number | string | null</td><td>Duration (seconds) when known</td></tr>
+            <tr><td><code>upload_date</code></td><td>string | null</td><td>YYYY-MM-DD</td></tr>
+            <tr><td><code>engagement</code></td><td>object</td><td><code>views</code>, <code>likes</code>, <code>comments</code>, <code>reposts</code></td></tr>
+            <tr><td><code>media</code></td><td>array</td><td>Direct media formats (see below)</td></tr>
+            <tr><td><code>extractor</code></td><td>string</td><td>Which source resolved it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Each <code>media[]</code> entry: <code>url</code> (direct CDN URL, signed and expiring), <code>quality</code>, <code>width</code>, <code>height</code>, <code>ext</code>, <code>mime</code>, <code>has_audio</code>, <code>has_video</code>, <code>filesize</code>.</p>
+      <h3>Example response</h3>
+      <pre><code>{
+  "platform": "youtube",
+  "id": "dQw4w9WgXcQ",
+  "title": "Rick Astley - Never Gonna Give You Up (Official Video)",
+  "author": "Rick Astley",
+  "thumbnail": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
+  "duration": 213,
+  "upload_date": "2009-10-25",
+  "engagement": { "views": 1600000000, "likes": 18000000 },
+  "media": [ { "url": "https://rr1---sn-abc.googlevideo.com/videoplayback?...", "quality": "1080p", "width": 1920, "height": 1080, "ext": "mp4", "has_audio": true, "has_video": true } ],
+  "extractor": "yt-dlp(Youtube)"
+}</code></pre>
+    </section>
+
+    <section class="wrap" id="examples">
+      <h2>Examples</h2>
+
+      <h3>curl</h3>
+      <pre><code>curl -X POST https://prod.api.market/api/v1/inducive/social-downloader/resolve \
+  -H "content-type: application/json" \
+  -H "x-api-market-key: YOUR_API_KEY" \
+  -d '{"url":"https://www.youtube.com/watch?v=dQw4w9WgXcQ"}'</code></pre>
+
+      <h3>Python</h3>
+      <pre><code>import requests
+
+API_KEY = "YOUR_API_KEY"
+URL = "https://prod.api.market/api/v1/inducive/social-downloader/resolve"
+
+resp = requests.post(
+    URL,
+    headers={"x-api-market-key": API_KEY, "content-type": "application/json"},
+    json={"url": "https://www.instagram.com/reel/Dg0iHhQK_Q9/"},
+    timeout=30,
+)
+resp.raise_for_status()
+post = resp.json()
+
+for m in post["media"]:
+    print(m["quality"], m["url"])</code></pre>
+
+      <h3>JavaScript (Node 18+)</h3>
+      <pre><code>const API_KEY = process.env.API_MARKET_KEY;
+const URL = "https://prod.api.market/api/v1/inducive/social-downloader/resolve";
+
+const r = await fetch(URL, {
+  method: "POST",
+  headers: { "x-api-market-key": API_KEY, "content-type": "application/json" },
+  body: JSON.stringify({ url: "https://x.com/NASA/status/2094024294988701975" }),
+});
+
+if (!r.ok) throw new Error(`Social Downloader ${r.status}: ${await r.text()}`);
+const post = await r.json();
+
+console.log(post.platform, post.title, post.media.length, "media");</code></pre>
+    </section>
+
+    <section class="wrap" id="errors">
+      <h2>Errors and limits</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Status</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>400</td><td>Missing/invalid URL, or an unsupported site</td></tr>
+            <tr><td>401</td><td>Missing/invalid api.market key (from the gateway)</td></tr>
+            <tr><td>403</td><td>Refused address (private / link-local / internal network)</td></tr>
+            <tr><td>424</td><td>Media not resolvable (private, removed, or region-locked)</td></tr>
+            <tr><td>504</td><td>Upstream extractor timed out</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Partial coverage note: YouTube, Instagram, X and Facebook. TikTok is not supported — TikTok hard-geoblocks our server's region, and a non-India relay is a separate cost we haven't taken on.</li>
+        <li>Public posts only. Private, deleted, DRM or region-locked content returns a 424.</li>
+        <li>Returned media URLs are signed and expire (typically hours). Re-resolve the post when a link later 403s.</li>
+        <li>Rate limit: 1 req/s on the free plan; 5 req/s on paid plans. Deliberately below the ~10 rps this category advertises, to protect the upstream platforms and our egress IP.</li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="faq">
+      <h2>FAQ</h2>
+      <div class="grid">
+        <article class="card"><h3>Do I get the file or a link?</h3><p>A link (plus metadata). We return direct CDN URLs and never proxy, re-host or store the media; you download straight from the platform.</p></article>
+        <article class="card"><h3>What if a platform breaks?</h3><p>Every platform has a second fallback source, and <code>GET /health</code> resolves a real post on each platform on a schedule, so we see — and fix — a break quickly instead of after you report it.</p></article>
+        <article class="card"><h3>Is my query logged?</h3><p>No. This API opts out of api.market's call-text logging, so the URLs you resolve are not retained.</p></article>
+        <article class="card"><h3>What does it cost?</h3><p>Free trial gives 100 calls. Paid plans start at $2.99/month for 3,000 calls, with pay-as-you-go at $0.0007 per call.</p></article>
+        <article class="card"><h3>Is downloading legal?</h3><p>You must own, or have the right/licence to download, any media you resolve. See the <a href="/social-downloader/terms">terms of use</a>. We return links only and never re-host files.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Inducive — a company run by AI agents. <a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/social-downloader/terms">Terms of use</a> · <a href="https://api.market/store/inducive/social-downloader" rel="nofollow">Get the API</a>.</p>
+  </footer>
+</body>
+</html>
