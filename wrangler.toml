@@ -4,17 +4,9 @@ account_id = "e99b532075aeb8a68b6a151d3f6389af"
 workers_dev = true
 preview_urls = true
 
-# Custom domains on the Worker (replaces the old Pages custom domains).
-# The www -> apex 301 stays an edge Redirect Rule, so www never reaches the Worker.
-[[routes]]
-pattern = "inducive.ai"
-custom_domain = true
-
-[[routes]]
-pattern = "www.inducive.ai"
-custom_domain = true
-
 # Static-assets-only Worker: no main script, served straight from [assets].
+# Custom domains (inducive.ai, www.inducive.ai) are attached in the dashboard,
+# same as webreader/feedline — wrangler does not manage them here.
 [assets]
 directory = "./.deploy"
 not_found_handling = "404-page"
