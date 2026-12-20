@@ -1,8 +1,10 @@
-// Deploy the public site to Cloudflare Pages.
+#!/usr/bin/env node
+// Stage the public site into .deploy/ for a Cloudflare Workers static-assets deploy.
 //
 // 1. Regenerate the blog (blog/ + sitemap.xml) from posts/.
 // 2. Stage only the public files into .deploy/ (source and tooling stay out).
-// 3. `wrangler pages deploy` the staged directory.
+//
+// The deploy and preview workflows call this, then run wrangler against .deploy/.
 import { execSync } from 'node:child_process';
 import { cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -30,16 +32,10 @@ const EXCLUDE = new Set([
   'node_modules',
   'README.md',
   '.gitignore',
+  'wrangler.toml',
 ]);
 
 for (const entry of readdirSync(ROOT)) {
   if (EXCLUDE.has(entry)) continue;
   cpSync(join(ROOT, entry), join(STAGE, entry), { recursive: true });
 }
-
-// 3. Deploy.
-execSync('npx wrangler pages deploy .deploy --project-name inducive-site', {
-  cwd: ROOT,
-  stdio: 'inherit',
-  env: { ...process.env },
-});

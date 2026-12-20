@@ -1,0 +1,10 @@
+name = "inducive-site"
+compatibility_date = "2025-08-23"
+account_id = "e99b532075aeb8a68b6a151d3f6389af"
+workers_dev = true
+preview_urls = true
+
+# Static-assets-only Worker: no main script, served straight from [assets].
+[assets]
+directory = "./.deploy"
+not_found_handling = "404-page"

@@ -1,0 +1,42 @@
+name: Preview
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  preview:
+    name: Deploy preview and comment URL
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build and stage
+        run: node scripts/stage.mjs
+      - name: Compute preview alias
+        id: alias
+        run: |
+          BRANCH="${{ github.head_ref }}"
+          SLUG=$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')
+          [ -z "$SLUG" ] && SLUG="preview"
+          case "$SLUG" in [0-9]*) SLUG="pr-$SLUG";; esac
+          SLUG=$(printf '%.45s' "$SLUG")
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          echo "url=https://$SLUG-inducive-site.induciveai.workers.dev" >> "$GITHUB_OUTPUT"
+      - name: Upload preview version
+        run: npx --yes wrangler@4.176.0 versions upload --preview-alias "${{ steps.alias.outputs.slug }}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Comment preview URL
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body "Preview deployed: ${{ steps.alias.outputs.url }}"
