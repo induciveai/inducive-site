@@ -1,5 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="Inducive mark">
-  <rect x="5"   y="19" width="5" height="8"  rx="2.5" fill="#B6E23C"/>
-  <rect x="13.5" y="12" width="5" height="15" rx="2.5" fill="#B6E23C"/>
-  <rect x="22"   y="5"  width="5" height="22" rx="2.5" fill="#B6E23C"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Inducive">
+  <g fill="#1F3BCC"><path d="M16 3v6a7 7 0 1 0 7 7h6A13 13 0 1 1 16 3z"/><circle cx="24.5" cy="7.5" r="4.5"/></g>
 </svg>

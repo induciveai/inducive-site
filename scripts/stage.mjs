@@ -29,6 +29,8 @@ const EXCLUDE = new Set([
   'posts',
   'scripts',
   'smoke',
+  'partials',
+  'qa',
   'node_modules',
   'README.md',
   '.gitignore',

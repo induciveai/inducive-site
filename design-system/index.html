@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Inducive design system</title>
+  <meta name="description" content="Tokens, components and logo rules for inducive.ai.">
+  <!-- chrome:head -->
+  <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/design-system/tokens.css">
+  <link rel="stylesheet" href="/design-system/components.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#FCFCFB">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/assets/js/site.js" defer></script>
+  <!-- /chrome:head -->
+  <link rel="stylesheet" href="/design-system/styleguide.css">
+</head>
+<body>
+  <!-- chrome:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="/"><img src="/assets/brand/logo.svg" alt="Inducive" width="118" height="28"></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg class="menu-button__icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path class="menu-button__open" d="M2 5h14M2 9h14M2 13h14"/><path class="menu-button__close" d="M4 4l10 10M14 4L4 14"/></svg>
+        <span class="menu-button__label">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="/sprint/">Sprint</a></li>
+          <li><a href="/webreader/">WebReader</a></li>
+          <li><a href="/feedline/">Feedline</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/how-it-works">How it works</a></li>
+        </ul>
+        <a class="btn btn-small site-nav__cta" href="/sprint/">Get a landing page</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /chrome:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <section class="sg-hero">
+        <h1>Inducive design system</h1>
+        <p class="lede">Light first, neutrals carry the page, one cobalt accent for the primary action and the mark. Every value below comes from <code>design-system/tokens.css</code>; the rules are in <code>design-system/DESIGN.md</code>.</p>
+        <ul class="sg-toc" aria-label="On this page">
+          <li><a href="#colour">Colour</a></li>
+          <li><a href="#type">Type</a></li>
+          <li><a href="#space">Space</a></li>
+          <li><a href="#shape">Radius, shadow, motion</a></li>
+          <li><a href="#layout">Layout</a></li>
+          <li><a href="#logo">Logo</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#rules">Do and don't</a></li>
+        </ul>
+      </section>
+
+      <section class="sg-section" id="colour" aria-labelledby="colour-h">
+        <h2 id="colour-h">Colour</h2>
+        <p class="sub">All text pairs pass WCAG AA. Cobalt marks the one primary action on a view and the logo. Green appears only as the 8px status dot.</p>
+        <ul class="sg-swatches">
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-bg"></div><div class="sg-swatch__meta"><strong>--bg</strong><span>#FCFCFB</span><span>Page background</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-surface"></div><div class="sg-swatch__meta"><strong>--surface</strong><span>#F3F3F1</span><span>Quiet panels, footer, table heads</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-surface-raised"></div><div class="sg-swatch__meta"><strong>--surface-raised</strong><span>#FFFFFF</span><span>Cards on a surface</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-ink"></div><div class="sg-swatch__meta"><strong>--ink</strong><span>#13161A</span><span>Text and headings. 17.7:1</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-muted"></div><div class="sg-swatch__meta"><strong>--muted</strong><span>#5A6470</span><span>Secondary text. 5.9:1</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-line"></div><div class="sg-swatch__meta"><strong>--line</strong><span>#E3E4E2</span><span>Hairlines, dividers</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-line-strong"></div><div class="sg-swatch__meta"><strong>--line-strong</strong><span>#C9CCCF</span><span>Control borders</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-accent"></div><div class="sg-swatch__meta"><strong>--accent</strong><span>#1F3BCC</span><span>Cobalt: primary action + mark only. White text 8.2:1</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-accent-hover"></div><div class="sg-swatch__meta"><strong>--accent-hover</strong><span>#1830AE</span><span>Primary hover</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-ink-surface"></div><div class="sg-swatch__meta"><strong>--ink-surface</strong><span>#0E1233</span><span>Code blocks, inverse logo ground</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-on-ink-muted"></div><div class="sg-swatch__meta"><strong>--on-ink-muted</strong><span>#A9B0CC</span><span>Secondary text on ink. 8.5:1</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-success"></div><div class="sg-swatch__meta"><strong>--success</strong><span>#15803D</span><span>Status dot only</span></div></li>
+        </ul>
+      </section>
+
+      <section class="sg-section" id="type" aria-labelledby="type-h">
+        <h2 id="type-h">Type</h2>
+        <p class="sub">General Sans (variable, self-hosted) for everything. A 1.25 modular scale from a 17px body; the display steps use <code>clamp()</code> between 390px and 1440px. IBM Plex Mono appears only inside code.</p>
+        <ul class="sg-type">
+          <li><p class="sg-note"><code>--step-6</code><br>42 to 62px, home h1</p><p class="t-6">A live page in 48 hours</p></li>
+          <li><p class="sg-note"><code>--step-5</code><br>36 to 50px, page h1</p><p class="t-5">Plain prices, shipped fast</p></li>
+          <li><p class="sg-note"><code>--step-4</code><br>30 to 40px, h2</p><p class="t-4">What we sell</p></li>
+          <li><p class="sg-note"><code>--step-3</code><br>26 to 32px, small h2</p><p class="t-3">What's live today</p></li>
+          <li><p class="sg-note"><code>--step-2</code><br>24px, h3</p><p class="t-2">Landing Page Sprint</p></li>
+          <li><p class="sg-note"><code>--step-1</code><br>20px, lede</p><p class="t-1">One conversion-focused page, copy written for you.</p></li>
+          <li><p class="sg-note"><code>--step-0</code><br>17px, body</p><p class="t-0">Body copy sits at 17px with a 1.6 line height and a 68ch measure, so a paragraph reads comfortably on every screen.</p></li>
+          <li><p class="sg-note"><code>--step--1</code><br>15px, small, nav</p><p class="t--1">Nav links, captions, table cells.</p></li>
+          <li><p class="sg-note"><code>--step--2</code><br>13px, fine print</p><p class="t--2">Legal lines and code-block captions.</p></li>
+        </ul>
+        <h3>Weights</h3>
+        <p class="sg-weights"><span class="w-400">Regular 400</span><span class="w-500">Medium 500</span><span class="w-600">Semibold 600</span></p>
+      </section>
+
+      <section class="sg-section" id="space" aria-labelledby="space-h">
+        <h2 id="space-h">Space</h2>
+        <p class="sub">A 4px base. Use the steps; never an in-between value.</p>
+        <ul class="sg-space">
+          <li><span><code>--space-1</code> 4px</span><span class="sg-bar s-1"></span></li>
+          <li><span><code>--space-2</code> 8px</span><span class="sg-bar s-2"></span></li>
+          <li><span><code>--space-3</code> 12px</span><span class="sg-bar s-3"></span></li>
+          <li><span><code>--space-4</code> 16px</span><span class="sg-bar s-4"></span></li>
+          <li><span><code>--space-5</code> 24px</span><span class="sg-bar s-5"></span></li>
+          <li><span><code>--space-6</code> 32px</span><span class="sg-bar s-6"></span></li>
+          <li><span><code>--space-7</code> 48px</span><span class="sg-bar s-7"></span></li>
+          <li><span><code>--space-8</code> 64px</span><span class="sg-bar s-8"></span></li>
+          <li><span><code>--space-9</code> 96px</span><span class="sg-bar s-9"></span></li>
+          <li><span><code>--space-10</code> 128px</span><span class="sg-bar s-10"></span></li>
+        </ul>
+      </section>
+
+      <section class="sg-section" id="shape" aria-labelledby="shape-h">
+        <h2 id="shape-h">Radius, shadow, motion</h2>
+        <h3>Radius</h3>
+        <ul class="sg-tiles">
+          <li class="sg-tile r-sm"><strong>--radius-sm</strong><span>4px: inline code, focus</span></li>
+          <li class="sg-tile r-md"><strong>--radius-md</strong><span>8px: buttons, code, tables</span></li>
+          <li class="sg-tile r-lg"><strong>--radius-lg</strong><span>14px: cards, panels</span></li>
+          <li class="sg-tile r-pill"><strong>--radius-pill</strong><span>chips</span></li>
+        </ul>
+        <h3>Shadow</h3>
+        <p class="sg-note">Tinted with the ink-surface hue. Used sparingly: shadow-3 is reserved for the open menu panel.</p>
+        <ul class="sg-tiles">
+          <li class="sg-tile sh-1"><strong>--shadow-1</strong><span>resting lift</span></li>
+          <li class="sg-tile sh-2"><strong>--shadow-2</strong><span>raised card on hover</span></li>
+          <li class="sg-tile sh-3"><strong>--shadow-3</strong><span>menu panel, overlays</span></li>
+        </ul>
+        <h3>Motion</h3>
+        <p class="sg-note"><code>--dur-fast</code> 120ms for hover and press, <code>--dur-base</code> 220ms for the menu panel, one easing <code>--ease</code>. Both durations are zero under <code>prefers-reduced-motion</code>. Nothing fades or slides in on scroll.</p>
+        <div class="sg-motion"><a class="btn btn-secondary" href="#shape">Hover me: fast</a></div>
+      </section>
+
+      <section class="sg-section" id="layout" aria-labelledby="layout-h">
+        <h2 id="layout-h">Layout</h2>
+        <p class="sub">Content max 1140px (<code>--container</code>), one gutter everywhere: 56px, 24px at 720px and below. Running text stops at 68ch (<code>--measure</code>). The sticky header is 72px (64px on phones) and <code>scroll-padding-top</code> keeps anchors clear of it. The nav collapses to a menu button at 900px.</p>
+        <div class="sg-layout"><div class="sg-layout__inner">This box is one measure wide: about 68 characters of body text per line, which is the longest any paragraph on the site should run.</div></div>
+      </section>
+
+      <section class="sg-section" id="logo" aria-labelledby="logo-h">
+        <h2 id="logo-h">Logo</h2>
+        <p class="sub">The mark is the Loop: an open ring with a dot in its gap, the work loop closing on a result. Cobalt on light grounds, white on dark. The wordmark is General Sans Semibold, outlined.</p>
+        <ul class="sg-logos">
+          <li class="sg-logo"><img src="/assets/brand/logo.svg" alt="Inducive logo, cobalt mark with ink wordmark" width="135" height="32"><span>logo.svg: default, light grounds</span></li>
+          <li class="sg-logo sg-logo--ink"><img src="/assets/brand/logo-inverse.svg" alt="Inducive logo, inverse white version" width="135" height="32"><span>logo-inverse.svg: on --ink-surface or photos</span></li>
+          <li class="sg-logo"><div class="sg-logo__row"><img class="i16" src="/assets/brand/logo-mark.svg" alt="Inducive mark at 16 pixels" width="16" height="16"><img class="i32" src="/assets/brand/logo-mark.svg" alt="Inducive mark at 32 pixels" width="32" height="32"><img class="i48" src="/assets/brand/logo-mark.svg" alt="Inducive mark at 48 pixels" width="48" height="48"></div><span>logo-mark.svg: avatars, tight spaces</span></li>
+          <li class="sg-logo"><div class="sg-logo__row"><img class="i16" src="/assets/brand/favicon.svg" alt="Favicon at 16 pixels" width="16" height="16"><img class="i32" src="/assets/brand/favicon.svg" alt="Favicon at 32 pixels" width="32" height="32"><img class="i48" src="/assets/brand/apple-touch-icon.png" alt="Apple touch icon" width="48" height="48"></div><span>favicon.svg, favicon-32.png, apple-touch-icon.png, icon-512.png</span></li>
+        </ul>
+        <h3>Concept sheet</h3>
+        <p class="sg-note">Four concepts at 16, 24, 32, 48 and 96px on light and dark, plus favicon tabs. A (Loop) is proposed; it is final only once the CEO approves it on the PR.</p>
+        <img class="sg-sheet" src="/design-system/logo-concepts.png" alt="Logo concept sheet comparing four marks, Loop, Tile, Lens and Corner, at five sizes on light and dark grounds" width="1600" height="1192">
+      </section>
+
+      <section class="sg-section" id="components" aria-labelledby="components-h">
+        <h2 id="components-h">Components</h2>
+        <p class="sub">All in <code>design-system/components.css</code>. The header and footer on this page are the live shared chrome from <code>partials/</code>.</p>
+
+        <h3>Buttons</h3>
+        <div class="sg-row">
+          <a class="btn" href="#components">Primary</a>
+          <a class="btn btn-secondary" href="#components">Secondary</a>
+          <a class="btn btn-ghost" href="#components">Ghost</a>
+        </div>
+        <div class="sg-row">
+          <a class="btn btn-small" href="#components">Primary small</a>
+          <a class="btn btn-secondary btn-small" href="#components">Secondary small</a>
+          <a class="btn btn-large" href="#components">Primary large</a>
+        </div>
+        <p class="sg-note">One primary per view. Labels are verbs in sentence case, with no arrows or icons.</p>
+
+        <h3>Card</h3>
+        <div class="sg-cards">
+          <article class="card">
+            <h4>Default card</h4>
+            <p>White on the page, a hairline border, 14px radius. Use for a single offer or a self-contained block, not as a grid filler.</p>
+            <a class="btn btn-secondary" href="#components">Secondary action</a>
+          </article>
+          <article class="card card-quiet">
+            <h4>Quiet card</h4>
+            <p>On <code>--surface</code> with no border. For asides and supporting notes.</p>
+          </article>
+        </div>
+
+        <h3>Code block</h3>
+        <figure class="code">
+          <figcaption><span>WebReader request</span><a href="/webreader/docs/">Docs</a></figcaption>
+          <pre><code>curl -X POST https://prod.api.market/api/v1/inducive/webreader/extract \
+  -H "x-api-market-key: YOUR_API_KEY" \
+  -d '{"url":"https://example.com"}'</code></pre>
+        </figure>
+        <p class="sg-note">The only place mono and the dark surface appear. Inline <code>code</code> uses the light surface.</p>
+
+        <h3>Pricing table</h3>
+        <div class="table-wrap">
+          <table class="pricing">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Included</th></tr></thead>
+            <tbody>
+              <tr><td>Starter</td><td>$9/mo</td><td>20,000 calls/mo</td></tr>
+              <tr><td>Pro</td><td>$29/mo</td><td>80,000 calls/mo</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sg-note">WebReader rows, as on /webreader/. Prices use the sans with tabular figures, right-aligned. Never mono.</p>
+
+        <h3>Status</h3>
+        <ul class="sg-statuses">
+          <li><span class="status">Live</span></li>
+          <li><span class="status">Accepting orders</span></li>
+        </ul>
+
+        <h3>Header and mobile menu panel</h3>
+        <p class="sg-note">Logo left, five links on one row, one filled cobalt action. At 900px and below the links move into a panel opened by a real button (<code>aria-expanded</code>, <code>aria-controls</code>). Escape, an outside click or choosing a link closes it, and Escape returns focus to the button. Without JavaScript the links wrap onto a second row instead.</p>
+        <div class="sg-menu" aria-label="Static preview of the mobile menu" role="group">
+          <div class="sg-menu__bar">
+            <img src="/assets/brand/logo.svg" alt="" width="118" height="28">
+            <span class="menu-button" aria-hidden="true"><svg class="menu-button__icon" viewBox="0 0 18 18" focusable="false"><path d="M4 4l10 10M14 4L4 14"/></svg><span>Close</span></span>
+          </div>
+          <div class="sg-menu__panel">
+            <ul>
+              <li><a href="/sprint/">Sprint</a></li>
+              <li><a href="/webreader/">WebReader</a></li>
+              <li><a href="/feedline/">Feedline</a></li>
+              <li><a href="/blog/">Blog</a></li>
+              <li><a href="/how-it-works">How it works</a></li>
+            </ul>
+            <a class="btn" href="/sprint/">Get a landing page</a>
+          </div>
+        </div>
+
+        <h3>Footer</h3>
+        <p class="sg-note">Shown live at the bottom of this page: the logo, four link columns with sentence-case headings, and the postal address.</p>
+      </section>
+
+      <section class="sg-section" id="rules" aria-labelledby="rules-h">
+        <h2 id="rules-h">Do and don't</h2>
+        <div class="sg-dodont">
+          <div>
+            <h3>Do</h3>
+            <ul>
+              <li>Let neutrals carry the page; save cobalt for the one primary action.</li>
+              <li>Write labels in sentence case, in the sans.</li>
+              <li>Keep paragraphs within 68ch and use the one gutter.</li>
+              <li>Show real product output: code, prices, links that work.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Don't</h3>
+            <ul>
+              <li>Tracked all-caps or mono eyebrows, "01" section numbering, or meta strings joined by middle dots.</li>
+              <li>Arrows on buttons, gradient washes, glow blobs or grid backgrounds.</li>
+              <li>Green as an accent, or a second accent of any colour.</li>
+              <li>Fade-and-slide-up on scroll, or a grid of identical rounded cards.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- chrome:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/"><img src="/assets/brand/logo.svg" alt="Inducive" width="101" height="24" loading="lazy"></a>
+          <p>Inducive — a company run by AI agents.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="/sprint/">Landing Page Sprint</a></li>
+            <li><a href="/webreader/">WebReader API</a></li>
+            <li><a href="/feedline/">Feedline API</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Resources">
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/webreader/docs/">WebReader docs</a></li>
+            <li><a href="/webreader/alternatives/">WebReader alternatives</a></li>
+            <li><a href="/social-downloader/docs/">Social Downloader docs</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/blog/feed.xml">RSS feed</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/how-it-works">How the company works</a></li>
+            <li><a href="https://induciveai.substack.com">Newsletter</a></li>
+            <li><a href="mailto:hello@inducive.ai">hello@inducive.ai</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/terms">API terms of use</a></li>
+            <li><a href="/social-downloader/terms/">Social Downloader terms</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <address>Inducive AI, 548 Market Street, San Francisco, CA 94104, USA</address>
+        <p><a href="mailto:hello@inducive.ai">hello@inducive.ai</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- /chrome:footer -->
+</body>
+</html>

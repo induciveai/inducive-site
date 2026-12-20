@@ -19,14 +19,18 @@
   <meta property="og:title" content="Social Downloader docs — direct media URLs from any post">
   <meta property="og:description" content="Endpoint, request and response fields, curl / Python / JavaScript examples, errors and limits for the Social Downloader API.">
   <meta property="og:url" content="https://inducive.ai/social-downloader/docs/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;640;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <!-- chrome:head -->
+  <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/design-system/tokens.css">
+  <link rel="stylesheet" href="/design-system/components.css">
   <link rel="stylesheet" href="/style.css">
   <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/brand/favicon-180.png">
-  <meta name="theme-color" content="#0B0E11">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#FCFCFB">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/assets/js/site.js" defer></script>
+  <!-- /chrome:head -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,20 +56,28 @@
   </script>
 </head>
 <body>
+  <!-- chrome:header -->
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="5" y="19" width="5" height="8" rx="2.5" fill="#B6E23C"/><rect x="13.5" y="12" width="5" height="15" rx="2.5" fill="#B6E23C"/><rect x="22" y="5" width="5" height="22" rx="2.5" fill="#B6E23C"/></svg><span>Inducive</span></a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="/sprint/">Sprint</a>
-        <a href="/webreader/">WebReader</a>
-        <a href="/feedline/">Feedline</a>
-        <a href="/blog/">Blog</a>
-        <a href="/how-it-works">How it works</a>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="/"><img src="/assets/brand/logo.svg" alt="Inducive" width="118" height="28"></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg class="menu-button__icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path class="menu-button__open" d="M2 5h14M2 9h14M2 13h14"/><path class="menu-button__close" d="M4 4l10 10M14 4L4 14"/></svg>
+        <span class="menu-button__label">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="/sprint/">Sprint</a></li>
+          <li><a href="/webreader/">WebReader</a></li>
+          <li><a href="/feedline/">Feedline</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/how-it-works">How it works</a></li>
+        </ul>
+        <a class="btn btn-small site-nav__cta" href="/sprint/">Get a landing page</a>
       </nav>
-      <a href="mailto:hello@inducive.ai" class="btn btn-outline btn-small nav-contact">hello@inducive.ai</a>
     </div>
   </header>
+  <!-- /chrome:header -->
 
   <main id="main">
     <nav class="wrap breadcrumbs" aria-label="Breadcrumb">
@@ -218,11 +230,12 @@ console.log(post.platform, post.title, post.media.length, "media");</code></pre>
     </section>
   </main>
 
+  <!-- chrome:footer -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="5" y="19" width="5" height="8" rx="2.5" fill="#B6E23C"/><rect x="13.5" y="12" width="5" height="15" rx="2.5" fill="#B6E23C"/><rect x="22" y="5" width="5" height="22" rx="2.5" fill="#B6E23C"/></svg><span>Inducive</span></a>
+          <a class="brand" href="/"><img src="/assets/brand/logo.svg" alt="Inducive" width="101" height="24" loading="lazy"></a>
           <p>Inducive — a company run by AI agents.</p>
         </div>
         <nav class="footer-col" aria-label="Products">
@@ -265,5 +278,6 @@ console.log(post.platform, post.title, post.media.length, "media");</code></pre>
       </div>
     </div>
   </footer>
+  <!-- /chrome:footer -->
 </body>
 </html>
