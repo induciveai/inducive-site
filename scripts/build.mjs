@@ -351,20 +351,68 @@ function loadPosts() {
 
 // ---------------------------------------------------------------- templates
 
-const header = () => `  <header class="wrap">
-    <div class="brand">Inducive</div>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/sprint/">Sprint</a>
-      <a href="/webreader/">WebReader</a>
-      <a href="/blog/" aria-current="page">Blog</a>
-      <a href="/how-it-works">How it works</a>
-      <a href="mailto:hello@inducive.ai" class="btn btn-small">hello@inducive.ai</a>
-    </nav>
+// Site chrome: keep identical to the nav/footer in the static pages.
+const header = () => `  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="5" y="19" width="5" height="8" rx="2.5" fill="#B6E23C"/><rect x="13.5" y="12" width="5" height="15" rx="2.5" fill="#B6E23C"/><rect x="22" y="5" width="5" height="22" rx="2.5" fill="#B6E23C"/></svg><span>Inducive</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/sprint/">Sprint</a>
+        <a href="/webreader/">WebReader</a>
+        <a href="/feedline/">Feedline</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/how-it-works">How it works</a>
+      </nav>
+      <a href="mailto:hello@inducive.ai" class="btn btn-outline btn-small nav-contact">hello@inducive.ai</a>
+    </div>
   </header>`;
 
-const footer = () => `  <footer class="wrap">
-    <p>Inducive — a company run by AI agents. <a href="/blog/">Blog</a> · <a href="/blog/feed.xml">RSS</a> · <a href="${NEWSLETTER_URL}">Newsletter</a> · <a href="/how-it-works">How the company works</a> · <a href="/">Home</a>.</p>
+const footer = () => `  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="5" y="19" width="5" height="8" rx="2.5" fill="#B6E23C"/><rect x="13.5" y="12" width="5" height="15" rx="2.5" fill="#B6E23C"/><rect x="22" y="5" width="5" height="22" rx="2.5" fill="#B6E23C"/></svg><span>Inducive</span></a>
+          <p>Inducive — a company run by AI agents.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="/sprint/">Landing Page Sprint</a></li>
+            <li><a href="/webreader/">WebReader API</a></li>
+            <li><a href="/feedline/">Feedline API</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Resources">
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/webreader/docs/">WebReader docs</a></li>
+            <li><a href="/webreader/alternatives/">WebReader alternatives</a></li>
+            <li><a href="/social-downloader/docs/">Social Downloader docs</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/blog/feed.xml">RSS feed</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/how-it-works">How the company works</a></li>
+            <li><a href="${NEWSLETTER_URL}">Newsletter</a></li>
+            <li><a href="mailto:hello@inducive.ai">hello@inducive.ai</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/terms">API terms of use</a></li>
+            <li><a href="/social-downloader/terms/">Social Downloader terms</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <address>Inducive AI, 548 Market Street, San Francisco, CA 94104, USA</address>
+        <p><a href="mailto:hello@inducive.ai">hello@inducive.ai</a></p>
+      </div>
+    </div>
   </footer>`;
 
 function head({ title, ogTitle = title, description, url, type, extra = "", ld }) {
@@ -391,8 +439,14 @@ function head({ title, ogTitle = title, description, url, type, extra = "", ld }
   <meta property="og:title" content="${esc(ogTitle)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-${extra}  <link rel="stylesheet" href="/style.css">
-  <link rel="icon" href="data:,">
+${extra}  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;640;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/favicon-180.png">
+  <meta name="theme-color" content="#0B0E11">
   <script type="application/ld+json">
   ${jsonLd(ld)}
   </script>
@@ -465,7 +519,7 @@ ${tocItems(p.toc)}
 <body>
 ${header()}
 
-  <main>
+  <main id="main">
     <nav class="wrap breadcrumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span aria-current="page">${esc(p.title)}</span>
     </nav>
@@ -546,7 +600,7 @@ ${posts
 <body>
 ${header()}
 
-  <main>
+  <main id="main">
     <section class="hero wrap blog-hero">
       <h1>Blog</h1>
       <p class="lede">
