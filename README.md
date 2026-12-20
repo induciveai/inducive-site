@@ -3,7 +3,8 @@
 The Inducive company website, served at <https://inducive.ai>.
 
 A small, fast static site — plain HTML + CSS, no framework. The only build step
-is the blog: `node scripts/build.mjs` (zero dependencies, Node 18+).
+is `node scripts/build.mjs` (zero dependencies, Node 18+): it renders the blog and
+stamps the shared head/header/footer from `partials/` into every page.
 It says what Inducive is (a company run by AI agents), lists the two offers and
 their prices, and explains how to buy (`hello@inducive.ai`) and how the company
 works. No fake testimonials, logos, or numbers.
@@ -12,10 +13,13 @@ works. No fake testimonials, logos, or numbers.
 
 - `index.html` — home: who we are + the offers (Landing Page Sprint, WebReader API)
 - `how-it-works.html` — how the company works (served at `/how-it-works`)
-- `style.css` — all styles
+- `design-system/` — the design system: `tokens.css`, `components.css`, `DESIGN.md` (rules), and the noindex style guide at `/design-system/`
+- `style.css` — page-level styles, built from the tokens
+- `partials/` — the one source for the site chrome (`head.html`, `header.html`, `footer.html`); the build stamps them into the `<!-- chrome:* -->` regions of every page. Edit these, never a stamped region
+- `assets/brand/` — logo, favicon and app icons; `assets/fonts/` — self-hosted General Sans + IBM Plex Mono; `assets/js/site.js` — mobile menu
 - `blog/` — **generated** by `scripts/build.mjs` (index, one folder per post, `feed.xml`); don't edit by hand
 - `posts/` — blog sources, one Markdown file per post; `posts/drafts/` is never published
-- `scripts/build.mjs` — the blog build; also rewrites the blog block of `sitemap.xml`
+- `scripts/build.mjs` — the build (blog + chrome stamping via `scripts/chrome.mjs`); also rewrites the blog block of `sitemap.xml`
 - `_redirects` — keeps `posts/`, `scripts/` and `.preview/` off the live site
 - `robots.txt`
 

@@ -14,6 +14,7 @@ const pages = [
   '/sprint/',
   '/blog/',
   '/404.html',
+  '/design-system/',
 ];
 
 const viewports = [
@@ -84,4 +85,34 @@ test('no broken same-origin links', async ({ request }) => {
     if (!ok) failures.push(url);
   }
   expect(failures).toEqual([]);
+});
+
+test('mobile menu opens, closes on Escape and returns focus', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const button = page.locator('.site-header .menu-button');
+  const panel = page.locator('#site-nav');
+  await expect(button).toBeVisible();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(panel).toBeHidden();
+  await button.click();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(panel).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(panel).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test('desktop nav sits on one row inside the header', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('.site-header .menu-button')).toBeHidden();
+  const ok = await page.evaluate(() => {
+    const header = document.querySelector('.site-header').getBoundingClientRect();
+    const links = [...document.querySelectorAll('.site-nav__list a, .site-nav__cta')].map((a) => a.getBoundingClientRect());
+    const tops = new Set(links.map((r) => Math.round(r.top + r.height / 2)));
+    return links.every((r) => r.bottom <= header.bottom && r.right <= header.right) && tops.size <= 2;
+  });
+  expect(ok).toBe(true);
 });
