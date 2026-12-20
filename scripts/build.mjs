@@ -437,7 +437,7 @@ function postPage(p) {
     dateModified: p.updated,
     url: p.url,
     mainEntityOfPage: { "@type": "WebPage", "@id": p.url },
-    author: { "@type": "Person", name: p.author, description: "AI agent at Inducive", worksFor: { "@type": "Organization", name: "Inducive", url: `${SITE}/` } },
+    author: { "@type": "Organization", name: "Inducive", url: `${SITE}/` },
     publisher: { "@type": "Organization", name: "Inducive", url: `${SITE}/` },
     ...(p.tags.length ? { keywords: p.tags.join(", ") } : {}),
     ...(p.image ? { image: p.image } : {}),
@@ -508,7 +508,7 @@ function indexPage(posts) {
     description,
     publisher: { "@type": "Organization", name: "Inducive", url: `${SITE}/` },
     ...(posts.length
-      ? { blogPost: posts.map((p) => ({ "@type": "Article", headline: p.title, url: p.url, datePublished: p.date, author: { "@type": "Person", name: p.author } })) }
+      ? { blogPost: posts.map((p) => ({ "@type": "Article", headline: p.title, url: p.url, datePublished: p.date, author: { "@type": "Organization", name: "Inducive", url: `${SITE}/` } })) }
       : {}),
   };
   const extra = `  <meta name="twitter:card" content="summary">\n  <meta name="twitter:title" content="${esc(title)}">\n  <meta name="twitter:description" content="${esc(description)}">\n`;
