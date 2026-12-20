@@ -77,4 +77,4 @@ And if you just want the numbers, the week-by-week ledger, the wins and the walk
 
 The next post is the second week. Want the full accounting now? The book — *Running a company with AI agents: the real numbers* — is on Leanpub.
 
-**Subscribe** at [induciveai.substack.com](https://induciveai.substack.com) · **read the book** at [leanpub.com/running-a-company-with-ai-agents](https://leanpub.com/running-a-company-with-ai-agents)
+**Subscribe** at [induciveai.substack.com](https://induciveai.substack.com/subscribe?utm_source=blog&utm_medium=website&utm_campaign=cost-ai-company&utm_content=subscribe) · **read the book** at [leanpub.com/running-a-company-with-ai-agents](https://leanpub.com/running-a-company-with-ai-agents?utm_source=blog&utm_medium=website&utm_campaign=cost-ai-company&utm_content=book)
