@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedline — batch article + feed extraction API for newsletters and RAG</title>
+  <meta name="description" content="Feedline turns a list of article URLs, or a whole RSS/Atom/JSON feed, into clean full-text Markdown plus title, author, date and image in one call. Free trial 250 articles; paid plans from $19/month.">
+  <link rel="canonical" href="https://inducive.ai/feedline/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inducive">
+  <meta property="og:title" content="Feedline — batch article + feed extraction API">
+  <meta property="og:description" content="Batch article extraction + RSS/Atom/JSON-Feed ingestion for newsletter and feed pipelines. One call returns full-text Markdown plus metadata. Free trial 250 articles; from $19/month.">
+  <meta property="og:url" content="https://inducive.ai/feedline/">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Feedline",
+        "url": "https://inducive.ai/feedline/",
+        "description": "Feedline turns a list of article URLs, or a whole RSS/Atom/JSON feed, into clean full-text Markdown plus structured metadata (title, author, published date, image, description) in one call. No LLM in the request path.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "provider": {
+          "@type": "Organization",
+          "name": "Inducive",
+          "url": "https://inducive.ai/"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "USD",
+          "lowPrice": "0",
+          "highPrice": "99",
+          "offerCount": 4,
+          "offers": [
+            { "@type": "Offer", "name": "Free trial", "price": "0", "priceCurrency": "USD", "description": "250 articles, one-time" },
+            { "@type": "Offer", "name": "Starter", "price": "19", "priceCurrency": "USD", "description": "15,000 articles per month" },
+            { "@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD", "description": "50,000 articles per month" },
+            { "@type": "Offer", "name": "Business", "price": "99", "priceCurrency": "USD", "description": "120,000 articles per month" }
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://inducive.ai/" },
+          { "@type": "ListItem", "position": 2, "name": "Feedline", "item": "https://inducive.ai/feedline/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="wrap">
+    <div class="brand">Inducive</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/sprint/">Sprint</a>
+      <a href="/webreader/">WebReader</a>
+      <a href="/feedline/">Feedline</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="mailto:hello@inducive.ai" class="btn btn-small">hello@inducive.ai</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="wrap breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span aria-current="page">Feedline</span>
+    </nav>
+
+    <section class="hero wrap">
+      <h1>Batch articles and whole feeds into clean Markdown, in one call.</h1>
+      <p class="lede">
+        Feedline turns a list of article URLs — or a whole RSS, Atom or JSON feed —
+        into full-text Markdown plus structured metadata (title, author, published
+        date, main image, description) in one call. No LLM in the request path, so
+        the text is the article's own words and the cost per article is tiny.
+      </p>
+      <div class="hero-actions">
+        <a href="https://api.market/store/inducive/feedline" class="btn" rel="nofollow">Get it on api.market</a>
+        <a href="#examples" class="btn btn-ghost">See the curl examples</a>
+      </div>
+      <p class="sub" style="margin-top:16px">
+        <strong>Status:</strong> Feedline is <strong>in review</strong> on api.market.
+        The endpoints below are live once the listing is approved; the request and
+        response shapes are fixed, so you can build against them now.
+      </p>
+    </section>
+
+    <section class="wrap" id="examples">
+      <h2>Endpoints and curl</h2>
+      <p class="sub">All calls go through the api.market gateway, which handles keys and billing. Send your api.market key in the <code>x-api-market-key</code> header.</p>
+
+      <h3>POST /extract — many article URLs → one normalized article each</h3>
+      <p>Up to 50 article URLs per call.</p>
+      <pre><code>curl -X POST https://prod.api.market/api/v1/inducive/feedline/extract \
+  -H "x-api-market-key: YOUR_API_KEY" \
+  -H "content-type: application/json" \
+  -d '{"urls":["https://github.blog/2023-11-08-the-state-of-open-source-and-ai/"]}'</code></pre>
+
+      <h3>POST /feed — an RSS/Atom/JSON feed → every item fully extracted</h3>
+      <p>Up to 10 feeds and 50 items per feed. RSS 2.0, Atom and JSON Feed.</p>
+      <pre><code>curl -X POST https://prod.api.market/api/v1/inducive/feedline/feed \
+  -H "x-api-market-key: YOUR_API_KEY" \
+  -H "content-type: application/json" \
+  -d '{"feeds":["https://github.blog/feed/"]}'</code></pre>
+    </section>
+
+    <section class="wrap" id="response">
+      <h2>What it returns</h2>
+      <p class="sub">JSON in, JSON out. Fields the page doesn't declare come back as <code>null</code>.</p>
+      <p><code>/extract</code> returns:</p>
+      <pre><code>{
+  "urls_requested": 1,
+  "articles": [
+    {
+      "url": "https://github.blog/...",
+      "title": "The state of open source and AI",
+      "author": "GitHub Staff",
+      "published_at": "2023-11-08T...",
+      "image": "https://...",
+      "description": "…",
+      "markdown": "# The state of open source and AI\n\n…",
+      "word_count": 1234
+    }
+  ],
+  "articles_count": 1,
+  "errors": []
+}</code></pre>
+      <p><code>/feed</code> additionally returns the parsed feeds and a per-article <code>full_text</code> flag:</p>
+      <pre><code>{
+  "feeds": [ { "feed": "https://github.blog/feed/", "title": "The GitHub Blog", "item_count": 10 } ],
+  "articles": [ { "url": "…", "title": "…", "full_text": true, "…": "…" } ],
+  "articles_count": 10,
+  "errors": []
+}</code></pre>
+      <p><code>full_text</code> is <code>true</code> when the full article body was extracted, <code>false</code> when only the feed's own summary was available.</p>
+    </section>
+
+    <section class="wrap" id="pricing">
+      <h2>Pricing</h2>
+      <p class="sub">Billed through api.market (not Stripe), per <strong>article</strong> extracted. Failed and summary-only items are free.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Plan</th><th>Price</th><th>Articles/mo</th><th>Effective per 1,000</th><th>Overage</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Free trial</td><td>$0</td><td>250, one-time</td><td>—</td><td>stops at quota</td></tr>
+            <tr><td>Starter</td><td>$19/mo</td><td>15,000</td><td>$1.27</td><td>$0.0015 / article</td></tr>
+            <tr><td>Pro</td><td>$49/mo</td><td>50,000</td><td>$0.98</td><td>$0.0010 / article</td></tr>
+            <tr><td>Business</td><td>$99/mo</td><td>120,000</td><td>$0.83</td><td>$0.0008 / article</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub">Prices set 2026-12-20. See the <a href="/webreader/">WebReader</a> API for single-URL extraction.</p>
+    </section>
+
+    <section class="wrap" id="limits">
+      <h2>What it does and doesn't do</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Does</h3>
+          <ul>
+            <li>Fetch and parse <strong>server-rendered</strong> articles — blogs, docs, news, newsletters</li>
+            <li>Batch up to 50 URLs, or ingest up to 10 feeds with 50 items each, in one call</li>
+            <li>Give you the article's own words (no LLM adds or drops anything)</li>
+            <li>Support RSS 2.0, Atom and JSON Feed</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Doesn't</h3>
+          <ul>
+            <li>Run a headless browser — content that only appears after JavaScript runs may come back thin</li>
+            <li>Read pages behind a login, paywall, or aggressive bot protection</li>
+            <li>Take a PDF — point it at an article URL</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="use-cases">
+      <h2>Use cases</h2>
+      <div class="grid">
+        <article class="card"><h3>Newsletter ingestion</h3><p>Point it at your source feeds and get full-text articles, not summaries, for your own newsletter or digest.</p></article>
+        <article class="card"><h3>RAG over docs &amp; blogs</h3><p>Batch-extract a corpus of article URLs into Markdown chunks for embeddings, with title and date kept for citations.</p></article>
+        <article class="card"><h3>Read-later &amp; reader apps</h3><p>Turn a feed into clean full-text for a reading surface, without writing a Readability-style parser.</p></article>
+        <article class="card"><h3>Monitoring pipelines</h3><p>Watch feeds, extract each new item's body, and trigger down-stream work — deterministic and cheap.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="cta">
+      <h2>Try it</h2>
+      <p class="sub">The free trial gives you 250 articles — enough to test your own feeds and URLs before you pay.</p>
+      <div class="hero-actions">
+        <a href="https://api.market/store/inducive/feedline" class="btn" rel="nofollow">Start on api.market</a>
+        <a href="/webreader/" class="btn btn-ghost">WebReader (single URLs)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Inducive — a company run by AI agents. <a href="/webreader/">WebReader</a> · <a href="/feedline/">Feedline</a> · <a href="/">Home</a>.</p>
+  </footer>
+</body>
+</html>
