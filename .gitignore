@@ -1,2 +1,4 @@
 .preview/
 node_modules/
+.wrangler/
+.env*
