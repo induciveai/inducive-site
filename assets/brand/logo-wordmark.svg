@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 40" fill="none" role="img" aria-label="Inducive">
-  <!-- mark (32 box scaled to 28, vertically centred) -->
-  <g transform="translate(0 6)">
-    <rect x="4"   y="21" width="5" height="9"  rx="2.5" fill="#B6E23C"/>
-    <rect x="13.5" y="14" width="5" height="16" rx="2.5" fill="#B6E23C"/>
-    <rect x="23"   y="3"  width="5" height="27" rx="2.5" fill="#B6E23C"/>
-  </g>
-  <text x="46" y="27" font-family="Inter, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="640" letter-spacing="-0.02em" fill="#ECEEF1">Inducive</text>
-</svg>
