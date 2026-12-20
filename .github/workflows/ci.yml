@@ -10,14 +10,15 @@ jobs:
     container:
       # Playwright image ships Chromium + all system deps + Node + Python, so we
       # skip the flaky `npx playwright install --with-deps` apt step entirely.
-      image: mcr.microsoft.com/playwright:v1.49.1-noble
+      # Pin the image tag to the exact @playwright/test version in smoke/package.json.
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
     steps:
       - uses: actions/checkout@v4
       - name: Build blog
         run: node scripts/build.mjs
       - name: Install smoke deps
         working-directory: smoke
-        run: npm install
+        run: npm ci
       - name: Run smoke tests
         working-directory: smoke
         run: npx playwright test
