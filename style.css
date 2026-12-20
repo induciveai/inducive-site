@@ -86,6 +86,8 @@ section { padding: 40px 0; }
 .card .note { font-size: 13px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px; }
 .card .btn { margin-top: auto; text-align: center; }
 .card a { color: var(--accent); }
+.card a.btn { color: #08101f; }
+.card a.btn-ghost { color: var(--text); }
 
 pre {
   background: var(--bg-soft);
