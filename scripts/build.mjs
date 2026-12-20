@@ -374,6 +374,14 @@ function head({ title, ogTitle = title, description, url, type, extra = "", ld }
   ${GENERATED_MARK}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics 4 — GA4 anonymizes IP by default; Google Signals + ads personalization off (no ad features) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2FFBD9T5H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z2FFBD9T5H', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
+  </script>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${url}">
