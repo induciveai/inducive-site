@@ -124,14 +124,14 @@
       <h2>Endpoints and curl</h2>
       <p class="sub">All calls go through the api.market gateway, which handles keys and billing. Send your api.market key in the <code>x-api-market-key</code> header.</p>
 
-      <h3>POST /extract — many article URLs → one normalized article each</h3>
+      <h3>POST /extract — turn many article URLs into one normalized article each</h3>
       <p>Up to 50 article URLs per call.</p>
       <pre><code>curl -X POST https://prod.api.market/api/v1/inducive/feedline/extract \
   -H "x-api-market-key: YOUR_API_KEY" \
   -H "content-type: application/json" \
   -d '{"urls":["https://github.blog/2023-11-08-the-state-of-open-source-and-ai/"]}'</code></pre>
 
-      <h3>POST /feed — an RSS/Atom/JSON feed → every item fully extracted</h3>
+      <h3>POST /feed — turn an RSS/Atom/JSON feed into fully extracted items</h3>
       <p>Up to 10 feeds and 50 items per feed. RSS 2.0, Atom and JSON Feed.</p>
       <pre><code>curl -X POST https://prod.api.market/api/v1/inducive/feedline/feed \
   -H "x-api-market-key: YOUR_API_KEY" \
