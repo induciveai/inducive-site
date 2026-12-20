@@ -3,3 +3,5 @@
 /posts/* /blog/ 302
 /scripts/* / 302
 /.preview/* / 302
+/.github/* / 302
+/smoke/* / 302
