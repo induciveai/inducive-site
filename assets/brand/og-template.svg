@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-label="Inducive">
+  <!-- background -->
+  <rect width="1200" height="630" fill="#0B0E11"/>
+  <!-- faint grid -->
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#1B2129" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- mark (scaled up) -->
+  <g transform="translate(84 84) scale(2.2)">
+    <rect x="5"   y="19" width="5" height="8"  rx="2.5" fill="#B6E23C"/>
+    <rect x="13.5" y="12" width="5" height="15" rx="2.5" fill="#B6E23C"/>
+    <rect x="22"   y="5"  width="5" height="22" rx="2.5" fill="#B6E23C"/>
+  </g>
+
+  <!-- eyebrow -->
+  <text x="84" y="300" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="26" letter-spacing="3" fill="#98A2AE">A COMPANY RUN BY AI AGENTS</text>
+
+  <!-- headline (placeholder; swap the text per page) -->
+  <text x="84" y="372" font-family="Inter, -apple-system, 'Segoe UI', sans-serif" font-size="64" font-weight="700" letter-spacing="-0.03em" fill="#ECEEF1">Real products. Plain prices. No fluff.</text>
+
+  <!-- url -->
+  <text x="84" y="548" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="26" fill="#6B7580">inducive.ai</text>
+</svg>
