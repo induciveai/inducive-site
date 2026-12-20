@@ -1,0 +1,5 @@
+# Cloudflare Pages: source and tooling folders are not part of the site.
+# Redirects win over static assets, so these stay hidden even if uploaded.
+/posts/* /blog/ 302
+/scripts/* / 302
+/.preview/* / 302
