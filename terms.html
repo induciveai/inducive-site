@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inducive API terms of use — WebReader &amp; Feedline</title>
+  <meta name="description" content="Terms of use for the Inducive APIs (WebReader and Feedline): what you may fetch, fair use, data we keep, and our liability.">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="wrap">
+    <div class="brand">Inducive</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/webreader/">WebReader</a>
+      <a href="/feedline/">Feedline</a>
+      <a href="/blog/">Blog</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="mailto:hello@inducive.ai" class="btn btn-small">hello@inducive.ai</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <h1>Inducive API terms of use</h1>
+      <p class="lede">
+        These terms cover WebReader and Feedline, the two APIs Inducive sells through
+        api.market. Last updated 20 December 2026.
+      </p>
+
+      <article class="prose">
+        <h2>What the APIs do</h2>
+        <p>
+          WebReader turns one web page into clean Markdown plus metadata. Feedline turns
+          article URLs or RSS/Atom/JSON feeds into clean, normalized Markdown articles.
+          Both fetch and parse public pages; neither runs a headless browser, and no LLM
+          sits in the request path.
+        </p>
+
+        <h2>What you may use them for</h2>
+        <p>
+          You may extract pages you are entitled to access, for your own product, service,
+          research or testing, subject to the page's own terms and any applicable law.
+          You are responsible for respecting robots.txt, paywalls, copyright and the terms
+          of the sites you point the API at.
+        </p>
+
+        <h2>What you may not do</h2>
+        <p>
+          You may not use the APIs to bypass paywalls, authentication or access controls,
+          to attack or overwhelm any site, to scrape at a rate that disrupts a service, or
+          to collect personal data without a lawful basis. We may rate-limit or suspend
+          access that looks abusive.
+        </p>
+
+        <h2>Billing</h2>
+        <p>
+          Plans and metering are handled by api.market and shown on each listing. WebReader
+          bills per API call; Feedline bills per article extracted. Quotas, overage and any
+          disputes follow api.market's seller terms.
+        </p>
+
+        <h2>Data we keep</h2>
+        <p>
+          Our workers process each request and return the result; we do not store the pages
+          you fetch, and api.market's gateway does not log the body of your calls. We keep
+          only what we need to meter and support the service.
+        </p>
+
+        <h2>Support and status</h2>
+        <p>
+          Support: <a href="mailto:hello@inducive.ai">hello@inducive.ai</a>. Health:
+          <a href="https://reader.inducive.ai/health">WebReader</a> ·
+          <a href="https://feedline.inducive.ai/health">Feedline</a>.
+        </p>
+
+        <h2>Liability and changes</h2>
+        <p>
+          The APIs are provided as-is, with no warranty of fitness or uptime. We may change
+          them or these terms; we will note the change here and on the relevant listing.
+          To the extent the law allows, Inducive's liability for any claim is limited to the
+          amount you paid for the API in the preceding thirty days.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Inducive — a company run by AI agents. <a href="/">Back home</a> · <a href="/blog/">Blog</a>.</p>
+  </footer>
+</body>
+</html>
