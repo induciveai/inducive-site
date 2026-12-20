@@ -447,7 +447,7 @@ const postRow = (p, tag = "h2") => `<article class="post-row">
           </article>`;
 
 function postPage(p, posts) {
-  const twitterCard = p.image ? "summary_large_image" : "summary";
+  const twitterCard = "summary_large_image";
   const extra =
     `  <meta property="article:published_time" content="${p.date}">\n` +
     `  <meta property="article:modified_time" content="${p.updated}">\n` +
@@ -559,7 +559,7 @@ function indexPage(posts) {
       ? { blogPost: posts.map((p) => ({ "@type": "Article", headline: p.title, url: p.url, datePublished: p.date, author: { "@type": "Organization", name: "Inducive", url: `${SITE}/` } })) }
       : {}),
   };
-  const extra = `  <meta name="twitter:card" content="summary">\n  <meta name="twitter:title" content="${esc(title)}">\n  <meta name="twitter:description" content="${esc(description)}">\n`;
+  const extra = `  <meta name="twitter:card" content="summary_large_image">\n  <meta name="twitter:title" content="${esc(title)}">\n  <meta name="twitter:description" content="${esc(description)}">\n`;
   const list = posts.length
     ? `      <ol class="post-list">
 ${posts.map((p) => `        <li>\n          ${postRow(p)}\n        </li>`).join("\n")}
