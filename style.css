@@ -336,10 +336,49 @@ main > section.flush { padding-top: 0; }
 .toc a { text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
 
-.post-cta { margin-top: var(--space-7); }
-.post-cta h2 { font-size: var(--step-2); }
-.post-cta .hero-actions { margin-top: var(--space-2); }
-.post-cta .btn { margin-top: 0; }
+/* Post reading column: slightly larger type, fills the measure. */
+.post .prose { font-size: 18px; }
+
+/* Code block header label ("$ shell") — the one bit of chrome on a dark block. */
+pre[data-lang] { padding-top: 0; }
+pre[data-lang]::before {
+  content: attr(data-lang);
+  display: block;
+  margin: 0 calc(-1 * var(--space-5)) var(--space-4);
+  padding: var(--space-2) var(--space-5);
+  border-bottom: 1px solid var(--ink-line);
+  color: var(--on-ink-muted);
+  font-size: var(--step--2);
+  letter-spacing: 0.02em;
+}
+pre[data-lang="shell"]::before { content: "$ shell"; }
+
+/* Syntax colours (Prism token classes). Two soft, code-only tints on the dark
+   --ink-surface; comments stay muted. No rainbow, no reuse of the brand accent. */
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: var(--on-ink-muted); font-style: italic; }
+.token.punctuation, .token.operator { color: var(--on-ink-muted); }
+.token.keyword, .token.atrule, .token.important, .token.selector, .token.tag, .token.builtin, .token.function, .token.class-name { color: var(--syntax-kw); font-weight: 500; }
+.token.string, .token.char, .token.attr-value, .token.regex, .token.template-string, .token.url, .token.number, .token.boolean, .token.constant, .token.symbol, .token.inserted { color: var(--syntax-str); }
+.token.attr-name, .token.property, .token.parameter, .token.variable { color: var(--on-ink); }
+.token.deleted { color: var(--syntax-del); }
+.token.interpolation-punctuation { color: var(--on-ink-muted); }
+
+/* End of post: newsletter card + sprint line + related posts. */
+.post-end { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.newsletter h2 { font-size: var(--step-2); }
+.post-sprint { margin: var(--space-5) 0 0; color: var(--muted); font-size: var(--step--1); }
+
+.related { margin-top: var(--space-8); }
+.related-title { margin: 0 0 var(--space-3); font-size: var(--step-1); }
+.post-list .post-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--space-2) var(--space-6); }
+.post-list .post-row-date { margin: 0; padding-top: 4px; color: var(--muted); font-size: var(--step--1); }
+.post-list .post-row-body { min-width: 0; }
+.post-list .post-row h2, .post-list .post-row h3 { margin: 0 0 var(--space-1); }
+.post-list .post-row-summary { margin: 0 0 var(--space-1); color: var(--muted); }
+.post-list .post-row .post-meta { margin: 0; }
+.post-list-compact .post-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.post-list-compact .post-row-date { padding-top: 0; }
+.post-list-compact .post-row h3 { font-size: var(--step-1); }
 
 /* ---------------------------------------------------------------- small screens */
 
@@ -351,4 +390,7 @@ main > section.flush { padding-top: 0; }
   .cta-band .hero-actions, .cta-band .hero-actions .btn { width: 100%; }
   .callout { padding: var(--space-5); }
   pre { font-size: var(--step--2); }
+  .post-list .post-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .post-list .post-row-date { padding-top: 0; }
+  .post .prose { font-size: 17px; }
 }

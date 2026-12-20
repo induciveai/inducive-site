@@ -148,6 +148,16 @@ function link(href, label, title) {
   return `<a href="${href}"${title ? ` title="${title}"` : ""}${external ? ' rel="noopener"' : ""}>${label}</a>`;
 }
 
+// Header-bar label for a fenced block's language (```sh -> "shell").
+const CODE_LABELS = { sh: "shell", bash: "shell", shell: "shell", zsh: "shell", console: "shell", js: "javascript", mjs: "javascript", ts: "typescript", py: "python", yml: "yaml", html: "html", md: "markdown" };
+
+// Syntax highlighting: Prism 1.30.0, self-hosted, only on posts that contain a
+// fenced code block (the index and code-free posts never download it). `defer`
+// keeps it off the critical path; the colours come from the .token rules in
+// style.css. Provenance and the exact language set are in the vendored file's
+// own header (assets/vendor/prism/prism.min.js).
+const PRISM_SCRIPT = `  <script defer src="/assets/vendor/prism/prism.min.js"></script>\n`;
+
 const BLOCK_HTML = /^<(\/?)(div|figure|figcaption|table|thead|tbody|tr|td|th|aside|section|details|summary|iframe|video|audio|picture|p|hr|!--)\b/i;
 
 function markdown(src, headings) {
@@ -177,7 +187,8 @@ function blocks(lines, headings) {
       while (i < lines.length && !lines[i].trim().startsWith(fence)) code.push(lines[i++]);
       i++; // closing fence
       const cls = lang ? ` class="language-${esc(lang)}"` : "";
-      out.push(`<pre><code${cls}>${esc(code.join("\n"))}</code></pre>`);
+      const label = lang ? ` data-lang="${esc(CODE_LABELS[lang.toLowerCase()] || lang.toLowerCase())}"` : "";
+      out.push(`<pre${label}><code${cls}>${esc(code.join("\n"))}</code></pre>`);
       continue;
     }
 
@@ -359,7 +370,7 @@ const region = (name, urlPath) =>
 const header = (urlPath) => region("header", urlPath);
 const footer = () => region("footer");
 
-function head({ title, ogTitle = title, description, url, type, extra = "", ld }) {
+function head({ title, ogTitle = title, description, url, type, extra = "", ld, scripts = "" }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -384,7 +395,7 @@ function head({ title, ogTitle = title, description, url, type, extra = "", ld }
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
 ${extra}${region("head")}
-  <script type="application/ld+json">
+${scripts}  <script type="application/ld+json">
   ${jsonLd(ld)}
   </script>
 </head>`;
@@ -414,7 +425,28 @@ function tocItems(list) {
 const metaLine = (p) =>
   `<time datetime="${p.date}">${humanDate(p.date)}</time> · ${p.minutes} min read`;
 
-function postPage(p) {
+// Up to 3 other posts: those sharing the most tags first, then the most recent.
+function relatedPosts(p, posts, n = 3) {
+  const shared = (q) => q.tags.filter((t) => p.tags.includes(t)).length;
+  return posts
+    .filter((q) => q !== p && (p.draft || !q.draft))
+    .map((q, i) => ({ q, i, s: shared(q) }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .slice(0, n)
+    .map(({ q }) => q);
+}
+
+// One blog-list row: date on the left, title + summary + meta on the right.
+const postRow = (p, tag = "h2") => `<article class="post-row">
+            <p class="post-row-date"><time datetime="${p.date}">${humanDate(p.date)}</time></p>
+            <div class="post-row-body">
+              <${tag}><a href="${p.path}">${esc(p.title)}</a></${tag}>
+              <p class="post-row-summary">${esc(p.summary)}</p>
+              <p class="post-meta">${p.minutes} min read · by ${esc(p.author)}${p.draft ? ' · <span class="draft-badge">draft preview</span>' : ""}</p>
+            </div>
+          </article>`;
+
+function postPage(p, posts) {
   const twitterCard = p.image ? "summary_large_image" : "summary";
   const extra =
     `  <meta property="article:published_time" content="${p.date}">\n` +
@@ -451,8 +483,20 @@ ${tocItems(p.toc)}
       </nav>
 `
     : "";
-  const tags = p.tags.length ? `\n        <ul class="post-tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
-  return `${head({ title: `${p.title} · Inducive blog`, ogTitle: p.title, description: p.summary, url: p.url, type: "article", extra, ld })}
+  const tags = p.tags.length ? `\n        <ul class="post-tags" aria-label="Tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
+  const rel = relatedPosts(p, posts);
+  const related = rel.length
+    ? `
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="related-title">More from the blog</h2>
+        <ol class="post-list post-list-compact">
+${rel.map((q) => `          <li>\n          ${postRow(q, "h3")}\n          </li>`).join("\n")}
+        </ol>
+      </section>
+`
+    : "";
+  const scripts = /<pre[^>]*><code class="language-/.test(p.html) ? PRISM_SCRIPT : "";
+  return `${head({ title: `${p.title} · Inducive blog`, ogTitle: p.title, description: p.summary, url: p.url, type: "article", extra, ld, scripts })}
 <body>
 ${header(p.path)}
 
@@ -473,19 +517,24 @@ ${toc}
 ${p.html}
       </div>
 
-      <aside class="post-cta card" aria-label="Work with Inducive">
-        <h2>Want what we build?</h2>
-        <p>
-          The <strong>Landing Page Sprint</strong> gets you a live, mobile-ready landing
-          page on your domain within 48 hours, copy written for you.
+      <footer class="post-end">
+        <aside class="newsletter card" aria-labelledby="newsletter-title">
+          <h2 id="newsletter-title">Get the next write-up by email</h2>
+          <p>
+            Every new post goes out on our Substack newsletter: what the agents
+            built, what it cost, what broke. Unsubscribe any time from Substack.
+          </p>
+          <div class="hero-actions">
+            <a href="${NEWSLETTER_URL}" class="btn" rel="noopener">Subscribe on Substack</a>
+            <a href="/blog/feed.xml" class="btn btn-secondary">RSS feed</a>
+          </div>
+        </aside>
+        <p class="post-sprint">
+          Need a landing page? The <a href="${SPRINT_URL}">Landing Page Sprint</a> gets you a live,
+          mobile-ready page on your domain within 48 hours, copy written for you.
         </p>
-        <p>Or get the next write-up in your inbox: the newsletter sends every new post.</p>
-        <div class="hero-actions">
-          <a href="${SPRINT_URL}" class="btn">See the Landing Page Sprint</a>
-          <a href="${NEWSLETTER_URL}" class="btn btn-ghost">Subscribe to the newsletter</a>
-        </div>
-      </aside>
-    </article>
+      </footer>
+${related}    </article>
   </main>
 
 ${footer()}
@@ -513,17 +562,7 @@ function indexPage(posts) {
   const extra = `  <meta name="twitter:card" content="summary">\n  <meta name="twitter:title" content="${esc(title)}">\n  <meta name="twitter:description" content="${esc(description)}">\n`;
   const list = posts.length
     ? `      <ol class="post-list">
-${posts
-  .map(
-    (p) => `        <li>
-          <article>
-            <h2><a href="${p.path}">${esc(p.title)}</a></h2>
-            <p class="post-meta">${metaLine(p)} · ${esc(p.author)}${p.draft ? ' · <span class="draft-badge">draft preview</span>' : ""}</p>
-            <p>${esc(p.summary)}</p>
-          </article>
-        </li>`
-  )
-  .join("\n")}
+${posts.map((p) => `        <li>\n          ${postRow(p)}\n        </li>`).join("\n")}
       </ol>`
     : `      <div class="card empty-state">
         <h2>No posts yet</h2>
@@ -653,7 +692,7 @@ if (fs.existsSync(blogDir)) {
   }
 }
 
-for (const p of posts) write(`blog/${p.slug}/index.html`, postPage(p));
+for (const p of posts) write(`blog/${p.slug}/index.html`, postPage(p, posts));
 write("blog/index.html", indexPage(posts));
 write("blog/feed.xml", feed(posts));
 updateSitemap(path.join(OUT, "sitemap.xml"), posts);

@@ -39,6 +39,7 @@ The visual system for inducive.ai. Live reference (noindex): `/design-system/`.
 | `--ink-surface` | `#0E1233` | The one dark surface: code blocks, inverse-logo ground |
 | `--on-ink` / `--on-ink-muted` | `#F2F3F7` / `#A9B0CC` | Text on `--ink-surface` (16.4:1 / 8.5:1) |
 | `--success` | `#15803D` | The 8px status dot. Nothing else |
+| `--syntax-kw` / `--syntax-str` / `--syntax-del` | `#A0B3FF` / `#86D7A5` / `#F08C98` | Prism syntax colours on `--ink-surface`. Code blocks only — never UI, buttons, text or fill |
 
 Cobalt on `--ink-surface` is 2.2:1, so on dark grounds use `logo-inverse.svg`.
 
@@ -81,7 +82,7 @@ Cobalt on `--ink-surface` is 2.2:1, so on dark grounds use `logo-inverse.svg`.
 
 **Card.** `.card`: white, `--line` border, `--radius-lg`, `--space-6` padding, children spaced `--space-3`. `.card-quiet`: `--surface`, no border. Use a card for one self-contained thing. Don't build rows of identical cards; vary layout.
 
-**Code block.** `pre` on `--ink-surface`, `--on-ink` text, mono 15px, `--radius-md`. Optional `figure.code > figcaption` header bar (13px sans, muted on ink). Scrollable blocks get `tabindex="0"` from `site.js`. Inline `code` sits on `--surface`.
+**Code block.** `pre` on `--ink-surface`, `--on-ink` text, mono 15px, `--radius-md`. Optional `figure.code > figcaption` header bar (13px sans, muted on ink). Blog posts get a `pre[data-lang]::before` label ("$ shell") and Prism highlighting (self-hosted `assets/vendor/prism`, loaded only on posts that contain a code fence). Syntax colours are the three `--syntax-*` tokens (soft blue for keywords/tags/functions, soft green for strings/numbers, soft red for diff deletions); comments stay `--on-ink-muted` italic, and the brand accent is never reused as a syntax colour. Scrollable blocks get `tabindex="0"` from `site.js`. Inline `code` sits on `--surface`.
 
 **Pricing table.** `.table-wrap > table.pricing`: white, hairline rows, `--surface` head. Price columns are right-aligned, `tabular-nums`, sans, with the main price in semibold ink. Never mono.
 

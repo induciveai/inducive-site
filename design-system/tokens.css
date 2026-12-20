@@ -59,6 +59,12 @@
 
   --success:       #15803D;  /* status dot ONLY. Never text, fill or gradient */
 
+  /* Syntax highlighting: code-block semantic colours (never used as UI accent,
+     buttons, text or fill). Comments stay --on-ink-muted italic. */
+  --syntax-kw:     #A0B3FF;  /* keywords, tags, functions, selectors */
+  --syntax-str:    #86D7A5;  /* strings, numbers, constants */
+  --syntax-del:    #F08C98;  /* diff deletions */
+
   --focus-ring:    #1F3BCC;
 
   /* ------------------------------------------------------------ type */
