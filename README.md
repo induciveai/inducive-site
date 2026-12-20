@@ -20,19 +20,24 @@ works. No fake testimonials, logos, or numbers.
 - `blog/` — **generated** by `scripts/build.mjs` (index, one folder per post, `feed.xml`); don't edit by hand
 - `posts/` — blog sources, one Markdown file per post; `posts/drafts/` is never published
 - `scripts/build.mjs` — the build (blog + chrome stamping via `scripts/chrome.mjs`); also rewrites the blog block of `sitemap.xml`
-- `_redirects` — keeps `posts/`, `scripts/` and `.preview/` off the live site
+- `scripts/stage.mjs` — builds the blog and stages public files into `.deploy/` (source and tooling stay out)
+- `wrangler.toml` — Workers static-assets config (the site is a static-assets-only Worker)
+- `_redirects` — keeps `posts/`, `scripts/` and `.preview/` off the live site (parsed natively by Workers static assets)
 - `robots.txt`
 
 ## Hosting
 
-Cloudflare Pages (Direct Upload), behind the existing Cloudflare zone for
-`inducive.ai`. Project: `inducive-site`.
+Cloudflare **Workers** (static assets), behind the existing Cloudflare zone for
+`inducive.ai`. Worker name: `inducive-site` (assets-only, no script).
 
-- `inducive.ai` and `www.inducive.ai` are CNAMEs to `inducive-site.pages.dev`
-  (proxied / orange-cloud).
+- `inducive.ai` and `www.inducive.ai` are custom domains attached to the Worker.
 - `www.inducive.ai` 301-redirects to the apex via a Cloudflare Single Redirect rule
   (phase `http_request_dynamic_redirect`, `http.host eq "www.inducive.ai"`).
+- The Worker is also reachable at `inducive-site.induciveai.workers.dev`.
 - Email records (MX, TXT) and `vm.inducive.ai` are untouched.
+- Deploy goes through GitHub Actions (`deploy.yml` on push to main); every pull
+  request gets a preview at `<branch-slug>-inducive-site.induciveai.workers.dev`
+  (`preview.yml`), posted as a PR comment.
 
 ## Publishing a post
 
@@ -86,38 +91,25 @@ Only real, verified results go in a post: no invented customers, numbers or quot
 
 ## Deploying
 
-Run `node scripts/build.mjs` first if anything in `posts/` changed (the
-generated `blog/` and `sitemap.xml` are committed, so a deploy is still just
-the repo files). Don't upload `posts/`, `scripts/`, `.preview/`, `.git/` or
-`README.md`. `_redirects` hides the first three if they do get uploaded, but it
-only works when it's sent as the `_redirects` file (wrangler does this; the raw
-API takes it as a separate multipart field, not as an asset). To ship a change, push the updated files to a Pages deployment
-via Cloudflare's Direct Upload API (the same flow `wrangler pages deploy` uses).
+Deploys are automatic and need no manual wrangler step:
 
-The asset store is content-addressed:
+- **Production**: pushing to `main` runs `.github/workflows/deploy.yml`, which
+  runs `node scripts/stage.mjs` (blog build + stage `.deploy/`) then
+  `wrangler deploy`. The Worker serves `.deploy/` (see `wrangler.toml`:
+  `not_found_handling = "404-page"` and `_redirects`).
+- **Previews**: every pull request runs `.github/workflows/preview.yml`, which
+  runs `wrangler versions upload --preview-alias <branch-slug>` and posts the
+  preview URL (`<branch-slug>-inducive-site.induciveai.workers.dev`) as a PR
+  comment. The URL is stable per branch and always points at the latest commit.
 
-1. Create the project (idempotent) and fetch an upload token:
-   ```
-   POST /accounts/{account_id}/pages/projects          {"name":"inducive-site","production_branch":"main"}
-   GET  /accounts/{account_id}/pages/projects/inducive-site/upload-token   # -> .result.jwt
-   ```
-2. Upload each asset keyed by its content hash (32-char lowercase hex is fine;
-   `md5(content)` works), value base64-encoded:
-   ```
-   POST /pages/assets/upload        # Authorization: Bearer <upload-token jwt>
-   [{"key":"<md5>","value":"<base64>","metadata":{"contentType":"text/html"},"base64":true}, ...]
-   ```
-3. Register the hashes, then create the deployment with a manifest mapping
-   each URL path (leading slash) to its hash:
-   ```
-   POST /pages/assets/upsert-hashes    {"hashes":["<md5>", ...]}
-   POST /accounts/{account_id}/pages/projects/inducive-site/deployments
-     # multipart/form-data; field "manifest" = {"index": "/path": "<md5>", ...}
-   ```
+Staging is content-addressed by Cloudflare under the hood; you never upload
+`posts/`, `scripts/`, `.preview/`, `.git/` or `README.md` — `stage.mjs` excludes
+them. To ship a change locally: `node scripts/build.mjs` (if `posts/` changed),
+then open a PR (preview) or merge to `main` (production).
 
-A ready-to-run script that does steps 2–3 is not committed here (it would need the
-upload token); the exact same flow is what `npx wrangler pages deploy .` automates
-when you have a Cloudflare API token or are logged in with Wrangler.
+CI (`.github/workflows/ci.yml`) runs a Playwright smoke test on every push/PR
+from a prebuilt Playwright container (no fragile apt installs), loading the main
+pages at 1280px and 390px and failing on console errors, overflow or broken links.
 
 ## Contact
 

@@ -1,0 +1,12 @@
+name = "inducive-site"
+compatibility_date = "2025-08-23"
+account_id = "e99b532075aeb8a68b6a151d3f6389af"
+workers_dev = true
+preview_urls = true
+
+# Static-assets-only Worker: no main script, served straight from [assets].
+# Custom domains (inducive.ai, www.inducive.ai) are attached in the dashboard,
+# same as webreader/feedline — wrangler does not manage them here.
+[assets]
+directory = "./.deploy"
+not_found_handling = "404-page"
