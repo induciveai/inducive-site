@@ -11,9 +11,14 @@
     gtag('js', new Date());
     gtag('config', 'G-Z2FFBD9T5H', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
   </script>
-  <title>Landing page demos — Inducive</title>
-  <meta name="description" content="Six demo landing pages for fictional local businesses, built by Inducive: HVAC, plumbing, roofing, dental, med spa and a law firm.">
+  <title>Landing pages for 6 business types · Inducive</title>
+  <meta name="description" content="Live landing pages we built for HVAC, plumbing, roofing, dental, med spa and law businesses. Fictional companies, real sales depth — get one for yours.">
   <link rel="canonical" href="https://inducive.ai/work/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inducive">
+  <meta property="og:title" content="Landing pages for 6 business types · Inducive">
+  <meta property="og:description" content="Live landing pages we built for HVAC, plumbing, roofing, dental, med spa and law businesses. Fictional companies, real sales depth.">
+  <meta property="og:url" content="https://inducive.ai/work/">
   <!-- chrome:head -->
   <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/design-system/tokens.css">
@@ -33,6 +38,27 @@
   <script>document.documentElement.classList.add("js");</script>
   <script src="/assets/js/site.js" defer></script>
   <!-- /chrome:head -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Landing pages for 6 business types",
+    "url": "https://inducive.ai/work/",
+    "description": "Live landing pages built by Inducive for six types of local business, each for a fictional company.",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "HVAC — Arbor Heating & Air", "url": "https://inducive.ai/work/hvac/"},
+        {"@type": "ListItem", "position": 2, "name": "Plumbing — Copperline Plumbing", "url": "https://inducive.ai/work/plumbing/"},
+        {"@type": "ListItem", "position": 3, "name": "Roofing — Slateridge Roofing", "url": "https://inducive.ai/work/roofing/"},
+        {"@type": "ListItem", "position": 4, "name": "Dental — Briarwood Family Dental", "url": "https://inducive.ai/work/dental/"},
+        {"@type": "ListItem", "position": 5, "name": "Med spa — Solace Med Spa", "url": "https://inducive.ai/work/med-spa/"},
+        {"@type": "ListItem", "position": 6, "name": "Law firm — Meridian & Cole LLP", "url": "https://inducive.ai/work/law-firm/"}
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
   <!-- chrome:header -->
@@ -47,6 +73,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul class="site-nav__list">
           <li><a href="/sprint/">Sprint</a></li>
+          <li><a href="/work/" aria-current="page">Work</a></li>
           <li><a href="/webreader/">WebReader</a></li>
           <li><a href="/feedline/">Feedline</a></li>
           <li><a href="/blog/">Blog</a></li>
@@ -59,22 +86,211 @@
   <!-- /chrome:header -->
 
   <main id="main">
-    <section class="hero wrap">
-      <h1>Landing page demos</h1>
+    <section class="hero wrap work-hero">
+      <p class="eyebrow">Proof you can click</p>
+      <h1>See the work before you pay for it.</h1>
       <p class="lede">
-        Six standalone landing pages for fictional local businesses, each written and designed
-        for one vertical. Every business, phone number and address is made up.
+        Six complete landing pages, one per type of local business we build for. Each is
+        live and browsable. Each is for a made-up company, because we don't publish a real
+        client's page without permission — but the copy, pricing and structure are exactly
+        what we'd ship.
       </p>
-      <ul class="sub">
-        <li><a href="/work/hvac/">Arbor Heating &amp; Air</a> — HVAC, Columbus, OH</li>
-        <li><a href="/work/plumbing/">Copperline Plumbing</a> — plumbing, Austin, TX</li>
-        <li><a href="/work/roofing/">Slateridge Roofing</a> — roofing, Charlotte, NC</li>
-        <li><a href="/work/dental/">Briarwood Family Dental</a> — dental, Portland, OR</li>
-        <li><a href="/work/med-spa/">Solace Med Spa</a> — med spa, Scottsdale, AZ</li>
-        <li><a href="/work/law-firm/">Meridian &amp; Cole LLP</a> — personal injury law, Denver, CO</li>
-      </ul>
       <div class="hero-actions">
-        <a href="/sprint/" class="btn">Get a landing page</a>
+        <a href="/sprint/" class="btn btn-large">Get a landing page like these</a>
+        <a href="#work" class="btn btn-secondary btn-large">Browse the work</a>
+      </div>
+      <p class="hero-note">Every business, phone number and address below is fictional. No testimonials, no made-up ratings, no invented numbers.</p>
+    </section>
+
+    <section class="wrap" id="work" aria-label="Work by vertical">
+      <div class="section-head">
+        <h2>Six verticals, six bespoke pages</h2>
+        <p class="sub">
+          Pick the one that looks like your business. Each card names the page's headline
+          formula, its proof block and its call to action — the three things that do the selling.
+        </p>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card">
+          <a class="work-card__thumb" href="/work/hvac/" tabindex="-1" aria-hidden="true">
+            <img src="/assets/img/work/hvac.jpg" width="800" height="600" loading="lazy" alt="">
+          </a>
+          <div class="work-card__body">
+            <p class="work-card__vertical">HVAC · furnace repair</p>
+            <h2 class="work-card__title">Arbor Heating &amp; Air</h2>
+            <p class="work-card__meta">Columbus, OH · <span class="work-card__speed">Lighthouse 78</span></p>
+            <dl class="work-card__why">
+              <div><dt>Headline</dt><dd>Outcome + time + trust — “your heat back on tonight, whichever way costs you less.”</dd></div>
+              <div><dt>Proof</dt><dd>License, insurance and a written-price guarantee. No fabricated reviews.</dd></div>
+              <div><dt>CTA</dt><dd>Tap-to-call for the emergency, plus a free second-opinion form.</dd></div>
+            </dl>
+            <div class="work-card__actions">
+              <a href="/work/hvac/" class="btn btn-secondary">Open the page</a>
+              <a href="/sprint/" class="btn">Get your HVAC page</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <a class="work-card__thumb" href="/work/plumbing/" tabindex="-1" aria-hidden="true">
+            <img src="/assets/img/work/plumbing.jpg" width="800" height="600" loading="lazy" alt="">
+          </a>
+          <div class="work-card__body">
+            <p class="work-card__vertical">Plumbing · leak repair</p>
+            <h2 class="work-card__title">Copperline Plumbing</h2>
+            <p class="work-card__meta">Austin, TX · <span class="work-card__speed">Lighthouse 84</span></p>
+            <dl class="work-card__why">
+              <div><dt>Headline</dt><dd>Done today + price before work — “at a price you saw in writing first.”</dd></div>
+              <div><dt>Proof</dt><dd>An itemized written work order and a public flat-rate price list.</dd></div>
+              <div><dt>CTA</dt><dd>Tap-to-call, plus text-a-photo for a free ballpark.</dd></div>
+            </dl>
+            <div class="work-card__actions">
+              <a href="/work/plumbing/" class="btn btn-secondary">Open the page</a>
+              <a href="/sprint/" class="btn">Get your plumbing page</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <a class="work-card__thumb" href="/work/roofing/" tabindex="-1" aria-hidden="true">
+            <img src="/assets/img/work/roofing.jpg" width="800" height="600" loading="lazy" alt="">
+          </a>
+          <div class="work-card__body">
+            <p class="work-card__vertical">Roofing · storm &amp; insurance</p>
+            <h2 class="work-card__title">Slateridge Roofing</h2>
+            <p class="work-card__meta">Charlotte, NC · <span class="work-card__speed">Lighthouse 87</span></p>
+            <dl class="work-card__why">
+              <div><dt>Headline</dt><dd>Teach before you file — “know what insurance should pay before you file.”</dd></div>
+              <div><dt>Proof</dt><dd>A six-step claim timeline and a no-signature inspection policy.</dd></div>
+              <div><dt>CTA</dt><dd>Free inspection, plus a printable storm checklist.</dd></div>
+            </dl>
+            <div class="work-card__actions">
+              <a href="/work/roofing/" class="btn btn-secondary">Open the page</a>
+              <a href="/sprint/" class="btn">Get your roofing page</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <a class="work-card__thumb" href="/work/dental/" tabindex="-1" aria-hidden="true">
+            <img src="/assets/img/work/dental.jpg" width="800" height="600" loading="lazy" alt="">
+          </a>
+          <div class="work-card__body">
+            <p class="work-card__vertical">Dental · new patients</p>
+            <h2 class="work-card__title">Briarwood Family Dental</h2>
+            <p class="work-card__meta">Portland, OR · <span class="work-card__speed">Lighthouse 82</span></p>
+            <dl class="work-card__why">
+              <div><dt>Headline</dt><dd>Price transparency — “the price before you're in the chair.”</dd></div>
+              <div><dt>Proof</dt><dd>Itemized first visit with billing codes, $395 total, no surprises.</dd></div>
+              <div><dt>CTA</dt><dd>Book a first visit, plus a free second-opinion review.</dd></div>
+            </dl>
+            <div class="work-card__actions">
+              <a href="/work/dental/" class="btn btn-secondary">Open the page</a>
+              <a href="/sprint/" class="btn">Get your dental page</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <a class="work-card__thumb" href="/work/med-spa/" tabindex="-1" aria-hidden="true">
+            <img src="/assets/img/work/med-spa.jpg" width="800" height="600" loading="lazy" alt="">
+          </a>
+          <div class="work-card__body">
+            <p class="work-card__vertical">Med spa · injectables</p>
+            <h2 class="work-card__title">Solace Med Spa</h2>
+            <p class="work-card__meta">Scottsdale, AZ · <span class="work-card__speed">Lighthouse 90</span></p>
+            <dl class="work-card__why">
+              <div><dt>Headline</dt><dd>Natural outcome + price up front — “still look like you… price before the first unit.”</dd></div>
+              <div><dt>Proof</dt><dd>Nurse injectors, physician oversight and a four-step consult.</dd></div>
+              <div><dt>CTA</dt><dd>Free consult, plus a concern-to-treatment price tool.</dd></div>
+            </dl>
+            <div class="work-card__actions">
+              <a href="/work/med-spa/" class="btn btn-secondary">Open the page</a>
+              <a href="/sprint/" class="btn">Get your med spa page</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <a class="work-card__thumb" href="/work/law-firm/" tabindex="-1" aria-hidden="true">
+            <img src="/assets/img/work/law-firm.jpg" width="800" height="600" loading="lazy" alt="">
+          </a>
+          <div class="work-card__body">
+            <p class="work-card__vertical">Law firm · personal injury</p>
+            <h2 class="work-card__title">Meridian &amp; Cole LLP</h2>
+            <p class="work-card__meta">Denver, CO · <span class="work-card__speed">Lighthouse 83</span></p>
+            <dl class="work-card__why">
+              <div><dt>Headline</dt><dd>Contingency — “get your bills covered… pay us nothing unless we win.”</dd></div>
+              <div><dt>Proof</dt><dd>Credentials and process promises. No case-result claims.</dd></div>
+              <div><dt>CTA</dt><dd>Tap-to-call, plus a case-review form.</dd></div>
+            </dl>
+            <div class="work-card__actions">
+              <a href="/work/law-firm/" class="btn btn-secondary">Open the page</a>
+              <a href="/sprint/" class="btn">Get your law firm page</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="work-footnote">
+        Speed is Lighthouse performance (mobile, simulated 4G) measured on the live pages
+        21&nbsp;December&nbsp;2026; scores drift by roughly ±10 between runs on shared hosting.
+      </p>
+    </section>
+
+    <section class="wrap" aria-label="More verticals coming">
+      <div class="section-head">
+        <h2>More verticals in the works</h2>
+        <p class="sub">
+          We build one vertical at a time and publish each as a live page. The rest of the
+          roadmap, in rough order of demand:
+        </p>
+      </div>
+      <ul class="work-roadmap">
+        <li>Auto repair</li>
+        <li>Residential cleaning</li>
+        <li>Landscaping</li>
+        <li>Real estate agent</li>
+        <li>Restaurant</li>
+        <li>Hair salon</li>
+        <li>Pet grooming</li>
+        <li>Tutoring</li>
+        <li>Moving &amp; relocation</li>
+        <li>Pest control</li>
+        <li>Electrical</li>
+        <li>House painting</li>
+        <li>Garage door</li>
+        <li>Pressure washing</li>
+        <li>Window cleaning</li>
+        <li>Tree service</li>
+        <li>Concrete &amp; paving</li>
+        <li>Portrait photography</li>
+      </ul>
+    </section>
+
+    <section class="wrap" aria-label="How these pages are made">
+      <div class="callout">
+        <h2>Every page is real work, not a screenshot of a mockup.</h2>
+        <p>
+          Each one starts from a written brief — who the buyer is, the job they're trying to
+          finish, and the exact objection it has to answer — then plain HTML and CSS, no page
+          builder, no template marketplace. You can open any page, read the copy, tap the phone
+          number and resize it to a phone. What you see is what you'd get, in your vertical and
+          with your name on it. <a href="/sprint/">See the Landing Page Sprint</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Get yours">
+      <div class="cta-band">
+        <div>
+          <h2>Want one of these, for your business?</h2>
+          <p class="sub">A live landing page on your domain in 48 hours, copy written for your buyer. $299, flat.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="/sprint/" class="btn btn-large">Get a landing page</a>
+        </div>
       </div>
     </section>
   </main>
@@ -98,6 +314,7 @@
         <nav class="footer-col" aria-label="Resources">
           <h2>Resources</h2>
           <ul>
+            <li><a href="/work/">Work gallery</a></li>
             <li><a href="/webreader/docs/">WebReader docs</a></li>
             <li><a href="/webreader/alternatives/">WebReader alternatives</a></li>
             <li><a href="/social-downloader/docs/">Social Downloader docs</a></li>
