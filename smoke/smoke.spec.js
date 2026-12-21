@@ -12,6 +12,7 @@ const pages = [
   '/webreader/',
   '/feedline/',
   '/sprint/',
+  '/lead-response/',
   '/blog/',
   '/404.html',
   '/design-system/',
