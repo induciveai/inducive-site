@@ -23,6 +23,8 @@ const pages = [
   '/work/dental/',
   '/work/med-spa/',
   '/work/law-firm/',
+  '/templates/',
+  '/templates/download/',
 ];
 
 const viewports = [
