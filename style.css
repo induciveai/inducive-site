@@ -480,3 +480,117 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
   color: var(--muted);
   font-size: var(--step--1);
 }
+
+/* ---------------------------------------------------------------- lead response (/lead-response/)
+   Offer page for the trades missed-call product. Flat rows and hairlines,
+   tokens only. Prices and arithmetic use the sans with tabular figures. */
+
+.lr-hero h1 { max-width: 22ch; }
+.lr-text { max-width: var(--measure); color: var(--muted); }
+.lr-text strong { color: var(--ink); }
+.lr-src { color: var(--muted); font-size: var(--step--1); }
+.lr-h3 { margin: var(--space-7) 0 var(--space-3); font-size: var(--step-2); }
+
+/* Sourced facts: one per row, hairline separated. */
+.lr-facts { max-width: var(--measure); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.lr-facts li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.lr-facts strong { font-variant-numeric: tabular-nums; }
+.lr-facts .lr-src { display: block; margin-top: var(--space-1); }
+
+/* The formula + worked example: label left, arithmetic right. */
+.lr-formula {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+.lr-steps { max-width: var(--measure); margin: 0 0 var(--space-5); padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.lr-steps li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-5);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.lr-steps li > :first-child { color: var(--muted); }
+.lr-steps li > :last-child { font-variant-numeric: tabular-nums; text-align: right; }
+.lr-steps li:last-child { border-bottom-color: var(--ink); }
+
+.lr-narrow { max-width: 640px; }
+.lr-narrow + .lr-src { margin: calc(-1 * var(--space-3)) 0 var(--space-5); }
+
+.lr-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); max-width: 1000px; margin: var(--space-6) 0; }
+.lr-notes h4 { margin: 0 0 var(--space-2); font-size: var(--step-0); }
+.lr-notes p { margin: 0; color: var(--muted); font-size: var(--step--1); }
+
+/* Say vs do. */
+.lr-gap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); max-width: 880px; margin-bottom: var(--space-6); }
+.lr-gap p { margin: 0; padding-top: var(--space-4); border-top: 1px solid var(--ink); }
+.lr-gap__num {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--ink);
+  font-size: var(--step-4);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.lr-gap .lr-src { display: block; margin-top: var(--space-1); }
+
+.lr-quotes { display: grid; gap: var(--space-5); max-width: var(--measure); }
+.lr-quotes blockquote { margin: 0; padding-left: var(--space-5); border-left: 3px solid var(--line-strong); }
+.lr-quotes p { margin: 0 0 var(--space-2); }
+.lr-quotes footer { color: var(--muted); font-size: var(--step--1); }
+
+/* Proof: flat list, two columns on wide screens. */
+.lr-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-7); margin: 0; padding: 0; list-style: none; }
+.lr-proof li { padding: var(--space-5) 0; border-top: 1px solid var(--line); }
+.lr-proof h3 { margin: 0 0 var(--space-2); font-size: var(--step-1); }
+.lr-proof p { margin: 0; color: var(--muted); }
+
+/* Teardown table: scrolls inside its frame on narrow screens. */
+.lr-teardown table { min-width: 900px; }
+.lr-teardown th[scope="row"] { color: var(--ink); font-weight: var(--weight-semibold); white-space: nowrap; }
+.lr-teardown th[scope="row"] span,
+.lr-price td:first-child span { display: block; color: var(--muted); font-size: var(--step--2); font-weight: var(--weight-regular); white-space: normal; }
+.lr-teardown td:nth-child(2) { font-variant-numeric: tabular-nums; }
+.lr-teardown td:last-child { color: var(--ink); }
+.lr-teardown tbody tr:last-child th { border-bottom: 0; }
+.lr-scroll-hint { display: none; }
+
+.lr-sides h3 { margin: 0 0 var(--space-3); font-size: var(--step-1); }
+.lr-sides ul { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-2); color: var(--muted); }
+
+/* Price table: the checkout buttons sit in the last column. */
+.lr-price-wrap { max-width: 820px; }
+.lr-price td:first-child { width: 45%; }
+.lr-price td { vertical-align: middle; }
+.lr-price td:first-child { font-weight: var(--weight-semibold); }
+.lr-price td:nth-child(2) { font-size: var(--step-1); }
+.lr-price .btn { white-space: nowrap; }
+.lr-rationale { margin-top: var(--space-6); }
+.lr-rationale h3 { margin-top: 0; }
+
+.lr-faq h3 { font-size: var(--step-1); }
+
+.lr-trust { max-width: var(--measure); margin-top: var(--space-6); color: var(--muted); font-size: var(--step--1); }
+.lr-trust p { margin: 0 0 var(--space-2); }
+
+@media (max-width: 720px) {
+  .lr-notes, .lr-gap, .lr-proof { grid-template-columns: minmax(0, 1fr); }
+  .lr-gap { gap: var(--space-5); }
+  .lr-scroll-hint { display: block; margin-top: calc(-1 * var(--space-3)); }
+  .lr-steps li > :last-child { text-align: left; }
+  /* Price table stacks: one row per item, button full width. */
+  .lr-price thead { display: none; }
+  .lr-price tr { display: grid; gap: var(--space-2); padding: var(--space-4); border-bottom: 1px solid var(--line); }
+  .lr-price tr:last-child { border-bottom: 0; }
+  .lr-price td { padding: 0; border: 0; text-align: left; white-space: normal; }
+  .lr-price td:not(:first-child) { text-align: left; }
+  .lr-price .btn { width: 100%; white-space: normal; }
+}
