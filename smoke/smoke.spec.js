@@ -15,6 +15,13 @@ const pages = [
   '/blog/',
   '/404.html',
   '/design-system/',
+  '/work/',
+  '/work/hvac/',
+  '/work/plumbing/',
+  '/work/roofing/',
+  '/work/dental/',
+  '/work/med-spa/',
+  '/work/law-firm/',
 ];
 
 const viewports = [
