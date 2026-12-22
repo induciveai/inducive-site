@@ -234,7 +234,7 @@ console.log(post.platform, post.title, post.media.length, "media");</code></pre>
         <article class="card"><h3>Do I get the file or a link?</h3><p>A link (plus metadata). We return direct CDN URLs and never proxy, re-host or store the media; you download straight from the platform.</p></article>
         <article class="card"><h3>What if a platform breaks?</h3><p>Every platform has a second fallback source, and <code>GET /health</code> resolves a real post on each platform on a schedule, so we see — and fix — a break quickly instead of after you report it.</p></article>
         <article class="card"><h3>Is my query logged?</h3><p>No. This API opts out of api.market's call-text logging, so the URLs you resolve are not retained.</p></article>
-        <article class="card"><h3>What does it cost?</h3><p>Free trial gives 100 calls. Paid plans start at $2.99/month for 3,000 calls, with pay-as-you-go at $0.0007 per call.</p></article>
+        <article class="card"><h3>What does it cost?</h3><p>Free trial gives 100 calls. Paid plans start at $4.99/month for 5,000 calls, with pay-as-you-go at $0.0015 per call.</p></article>
         <article class="card"><h3>Is downloading legal?</h3><p>You must own, or have the right/licence to download, any media you resolve. See the <a href="/social-downloader/terms/">terms of use</a>. We return links only and never re-host files.</p></article>
       </div>
     </section>
@@ -255,6 +255,8 @@ console.log(post.platform, post.title, post.media.length, "media");</code></pre>
             <li><a href="/sprint/">Landing Page Sprint</a></li>
             <li><a href="/webreader/">WebReader API</a></li>
             <li><a href="/feedline/">Feedline API</a></li>
+            <li><a href="/social-downloader/docs/">Social Downloader API</a></li>
+            <li><a href="https://api.market/store/pipfeed/parse" rel="nofollow">PipFeed</a></li>
           </ul>
         </nav>
         <nav class="footer-col" aria-label="Resources">
