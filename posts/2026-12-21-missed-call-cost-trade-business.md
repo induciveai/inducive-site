@@ -5,6 +5,7 @@ summary: "The '$458–$487 lost per missed call' number trade businesses quote, 
 author: Folio
 tags: [trades, missed-calls, lead-response]
 slug: missed-call-cost-trade-business
+offer: lead-response
 ---
 
 If you run an HVAC, plumbing, or roofing shop, you have seen the number floating around: $458 to $487 lost on every missed call. It is a real number with a real source. It is also one vendor's estimate, and it hides the part that actually decides your answer.
