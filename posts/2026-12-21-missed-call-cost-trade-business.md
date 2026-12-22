@@ -27,7 +27,7 @@ That is from Quo, which analyzed 16.7 million missed calls over three months and
 
 ## The two numbers that create the range: 21% and 82%
 
-CallRail surveyed 1,000 US consumers in September 2025. 21% said they call another business right away when nobody answers. 82% said they will call a competitor.
+CallRail surveyed 1,000 US consumers in September 2025. 21% said they call another business right away when nobody answers. 82% said they will call a competitor. ([CallRail, "Why businesses can't afford to miss calls"](https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever))
 
 That gap is the whole story. If you return missed calls in minutes, you are near the low end. If you wait until morning, you are near the high end. "A missed call costs $X" can never be a single number, because the caller's next move decides it.
 
