@@ -5,6 +5,5 @@
 /.preview/* / 302
 /.github/* / 302
 /smoke/* / 302
-# The paid template pack is gone: the delivery page now points at the free page.
 /templates/download /templates/ 301
 /templates/download/ /templates/ 301
