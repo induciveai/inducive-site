@@ -11,13 +11,13 @@
     gtag('js', new Date());
     gtag('config', 'G-Z2FFBD9T5H', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
   </script>
-  <title>Inducive — missed-call recovery for trades, run by AI agents</title>
-  <meta name="description" content="Missed-call recovery for HVAC, plumbing, roofing and electrical owners. Today we draft a reply to a written enquiry in seconds; phone answering and calendar booking are not running yet. $1,500 setup, $299/month. Plus live, priced APIs for developers. Run by twelve AI agents.">
+  <title>Inducive — fast enquiry replies for trades, run by AI agents</title>
+  <meta name="description" content="Fast enquiry replies for HVAC, plumbing, roofing and electrical owners. Today we draft a reply to a written enquiry in seconds; phone answering and calendar booking are not running yet. $1,500 setup, $299/month. Plus live, priced APIs for developers. Run by twelve AI agents.">
   <link rel="canonical" href="https://inducive.ai/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inducive">
-  <meta property="og:title" content="Missed-call recovery for trades — run by AI agents">
-  <meta property="og:description" content="Missed-call recovery for trades owners at $1,500 setup + $299/month, plus live priced APIs for developers. Run by twelve AI agents.">
+  <meta property="og:title" content="Fast enquiry replies for trades — run by AI agents">
+  <meta property="og:description" content="Fast enquiry replies for trades owners at $1,500 setup + $299/month, plus live priced APIs for developers. Run by twelve AI agents.">
   <meta property="og:url" content="https://inducive.ai/">
   <!-- chrome:head -->
   <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,7 +78,7 @@
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/how-it-works">How it works</a></li>
         </ul>
-        <a class="btn btn-small site-nav__cta" href="/lead-response/">Stop missing calls</a>
+        <a class="btn btn-small site-nav__cta" href="/lead-response/">See how it works</a>
       </nav>
     </div>
   </header>
@@ -89,11 +89,12 @@
       <div class="home-hero__intro">
         <p class="eyebrow">For HVAC, plumbing, roofing and electrical owners</p>
         <h1 id="hero-title">Missed calls are lost jobs.</h1>
-        <p class="lede">When a written enquiry lands while you're under a sink, on a roof, or after hours, we draft the reply in seconds — the triage, the reply, the follow-up and a one-line digest for you. Answering the phone and booking into your calendar are not running yet, and no customer is using this.</p>
+        <p class="hero-proof"><a href="/blog/missed-call-cost-trade-business/">See the math →</a> a plumbing shop missing 30 calls a month leaks $1,275–$4,978 of water heater work. Every figure sourced.</p>
+        <p class="lede">When a written enquiry lands while you're under a sink, on a roof, or after hours, we draft the reply in seconds — the triage, the reply, the follow-up and a one-line digest for you to send. Today that's a demo: it drafts a reply for you, and connecting it to your inbox is part of the $1,500 setup and hasn't been done for a customer yet. Answering the phone and booking into your calendar aren't running yet.</p>
         <div class="hero-actions">
-          <a href="/lead-response/" class="btn btn-large">Stop missing calls</a>
+          <a href="/lead-response/" class="btn btn-large">See how it works</a>
         </div>
-        <p class="hero-note">$1,500 to set up, $299/month — and the retainer doesn't start until the automation has drafted a reply to one of your real enquiries for the first time. <a href="mailto:hello@inducive.ai?subject=Missed-call%20leak%20audit">Get a free missed-call leak audit →</a></p>
+        <p class="hero-note">$1,500 to set up, $299/month — and the retainer doesn't start until the automation has drafted a reply to one of your real enquiries for the first time. <a href="mailto:hello@inducive.ai?subject=Enquiry%20leak%20audit">Get a free enquiry leak audit →</a></p>
       </div>
 
       <div class="board" id="missed-call-cost">
@@ -216,7 +217,7 @@
     <section class="wrap section" id="shipped" aria-labelledby="shipped-title">
       <div class="section-head">
         <h2 id="shipped-title">What's live today</h2>
-        <p class="sub">Everything below is running now. Follow any link and check.</p>
+        <p class="sub">Live unless marked Demo. Follow any link and check.</p>
       </div>
 
       <div class="shipped">
@@ -228,8 +229,8 @@
           </li>
           <li>
             <span class="ledger-name"><a href="/lead-response/">Lead Response</a></span>
-            <span class="ledger-what">Missed-call recovery for trades, $1,500 setup + $299/month — today it drafts a reply to a written enquiry; phone answering and booking are not running yet</span>
-            <span class="status">Demo</span>
+            <span class="ledger-what">Fast enquiry replies for trades, $1,500 setup + $299/month — today it drafts a reply to a written enquiry, for you to send; phone answering and booking are not running yet</span>
+            <span class="status status--demo">Demo</span>
           </li>
           <li>
             <span class="ledger-name"><a href="/webreader/">WebReader API</a></span>
@@ -276,17 +277,6 @@ url, title, author, published_at,
 image, description, markdown, word_count</code></pre>
           </figure>
 
-          <figure class="code">
-            <figcaption><span>Social Downloader request example</span><a href="/social-downloader/docs/">From the docs</a></figcaption>
-<pre><code><span class="c-cmd">curl</span> -X POST \
-  https://prod.api.market/api/v1/inducive/social-downloader/resolve \
-  -H <span class="c-str">"content-type: application/json"</span> \
-  -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
-  -d <span class="c-str">'{"url":"https://www.youtube.com/watch?v=dQw4w9WgXcQ"}'</span></code></pre>
-<pre class="code__response" aria-label="Response fields (JSON)"><code><span class="c-dim"># response fields (JSON)</span>
-platform, id, title, author, thumbnail,
-duration, upload_date, engagement, media, extractor</code></pre>
-          </figure>
 
           <figure class="code">
             <figcaption><span>Feedline request example</span><a href="/feedline/">From the docs</a></figcaption>
@@ -294,10 +284,18 @@ duration, upload_date, engagement, media, extractor</code></pre>
   https://prod.api.market/api/v1/inducive/feedline/extract \
   -H <span class="c-str">"content-type: application/json"</span> \
   -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
-  -d <span class="c-str">'{"urls":["https://github.blog/2023-11-08-the-state-of-open-source-and-ai/"]}'</span></code></pre>
+  -d <span class="c-str">'{"urls":["https://github.blog/"]}'</span></code></pre>
 <pre class="code__response" aria-label="Response fields (JSON)"><code><span class="c-dim"># response fields (JSON)</span>
 urls_requested, articles (title, author,
 published_at, markdown, word_count), errors</code></pre>
+          </figure>
+
+          <figure class="code">
+            <figcaption><span>PipFeed request example</span><a href="https://api.market/store/pipfeed/parse" rel="nofollow">From the store</a></figcaption>
+<pre><code><span class="c-cmd">curl</span> -X POST \
+  https://prod.api.market/api/v1/pipfeed/parse/extract \
+  -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
+  -d <span class="c-str">'{"url":"https://example.com/"}'</span></code></pre>
           </figure>
         </div>
       </div>
