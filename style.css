@@ -218,6 +218,7 @@ main > section.flush { padding-top: 0; }
 /* ---------------------------------------------------------------- what's live (ledger) */
 
 .shipped { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); align-items: start; }
+.shipped-code { min-width: 0; }
 @media (max-width: 960px) { .shipped { grid-template-columns: minmax(0, 1fr); } }
 .ledger { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .ledger li {
