@@ -599,6 +599,8 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
 
 /* reviewer fixes (ENG-14 round 3): Demo status dot differs from Live; hero proof link */
 .ledger .status--demo::before { background: var(--muted); }
+.board__dot--demo { background: var(--muted); }
+#more .btn { margin-top: var(--space-5); }
 .hero-proof { margin: var(--space-2) 0 var(--space-4); max-width: 60ch; font-size: var(--step--1); color: var(--muted); }
 .hero-proof a { color: var(--ink); font-weight: var(--weight-semibold); text-decoration: underline; text-underline-offset: 3px; }
 
