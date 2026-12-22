@@ -55,3 +55,41 @@
     if (e.matches && isOpen()) setOpen(false);
   });
 })();
+
+// 3. Outbound clicks to the places we sell or publish.
+// Links get utm_source so the other side can see us; a click sends GA4
+// `outbound_click` with the destination. Internal links and cited sources are
+// left alone on purpose: tagging our own pages would overwrite the visitor's
+// real source in GA4.
+(() => {
+  const DESTINATIONS = [
+    "api.market", "buy.stripe.com", "sedo.com", "leanpub.com",
+    "thegeeklabs.com", "pipfeed.com", "hackiteasy.com", "induciveai.substack.com",
+  ];
+  const destinationOf = (link) => {
+    const host = link.hostname.replace(/^www\./, "");
+    return DESTINATIONS.includes(host) ? host : null;
+  };
+
+  for (const link of document.querySelectorAll("a[href^='https://']")) {
+    if (!destinationOf(link)) continue;
+    const url = new URL(link.href);
+    if (!url.searchParams.has("utm_source")) url.searchParams.set("utm_source", "inducive.ai");
+    link.href = url.href;
+  }
+
+  const track = (event) => {
+    // auxclick also fires for the right button, which opens a menu, not the link.
+    if (event.type === "auxclick" && event.button !== 1) return;
+    const link = event.target.closest("a[href]");
+    const destination = link && destinationOf(link);
+    if (!destination || typeof window.gtag !== "function") return;
+    window.gtag("event", "outbound_click", {
+      destination,
+      link_url: link.href,
+      page_path: window.location.pathname,
+    });
+  };
+  document.addEventListener("click", track);
+  document.addEventListener("auxclick", track);
+})();

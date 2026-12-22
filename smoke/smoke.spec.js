@@ -24,6 +24,7 @@ const pages = [
   '/work/med-spa/',
   '/work/law-firm/',
   '/templates/',
+  '/everything/',
 ];
 
 const viewports = [
@@ -124,4 +125,29 @@ test('desktop nav sits on one row inside the header', async ({ page }) => {
     return links.every((r) => r.bottom <= header.bottom && r.right <= header.right) && tops.size <= 2;
   });
   expect(ok).toBe(true);
+});
+
+// The buying clicks are the only way we see a buyer, so a silent break matters.
+test('outbound clicks are tagged and sent to GA4; internal links are not', async ({ page, context }) => {
+  await context.route(/^https:\/\//, (route) => route.abort());
+  await page.goto('/everything/');
+  // Read events through a stub: the real tag is blocked above.
+  await page.evaluate(() => {
+    window.__events = [];
+    window.gtag = (...args) => window.__events.push(args);
+    document.addEventListener('click', (e) => e.preventDefault());
+  });
+  const hosts = ['api.market', 'buy.stripe.com', 'sedo.com', 'leanpub.com', 'thegeeklabs.com'];
+  for (const host of hosts) {
+    await page.locator(`main a[href^="https://${host}/"]`).first().click();
+  }
+  await page.locator('main a[href="/work/"]').click();
+  const events = await page.evaluate(() => window.__events);
+  expect(events.map((e) => e[2].destination)).toEqual(hosts);
+  for (const [, name, params] of events) {
+    expect(name).toBe('outbound_click');
+    expect(params.link_url).toContain('utm_source=inducive.ai');
+  }
+  const internal = await page.$$eval('a[href^="/"]', (links) => links.map((a) => a.getAttribute('href')));
+  expect(internal.filter((h) => h.includes('utm_'))).toEqual([]);
 });

@@ -601,3 +601,23 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
 .ledger .status--demo::before { background: var(--muted); }
 .hero-proof { margin: var(--space-2) 0 var(--space-4); max-width: 60ch; font-size: var(--step--1); color: var(--muted); }
 .hero-proof a { color: var(--ink); font-weight: var(--weight-semibold); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------------- everything (/everything/)
+   The full list: group heading on the left, the priced rows on the right. */
+.all-hero { padding-bottom: var(--space-5); }
+.all-hero h1 { max-width: 22ch; }
+.all-jump { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.all-group {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+.all-group__head h2 { margin-bottom: var(--space-3); font-size: var(--step-3); }
+.all-group__head .sub { margin: 0; }
+.all-group__list { border-top: 1px solid var(--ink); }
+.all-group .board__row { grid-template-columns: 8px minmax(0, 1fr) auto 5.75rem; }
+@media (max-width: 1080px) { .all-group { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } }
+@media (max-width: 560px) {
+  .all-group .board__row { grid-template-columns: 8px minmax(0, 1fr) auto; }
+}
