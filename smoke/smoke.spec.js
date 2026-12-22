@@ -24,7 +24,6 @@ const pages = [
   '/work/med-spa/',
   '/work/law-firm/',
   '/templates/',
-  '/templates/download/',
 ];
 
 const viewports = [

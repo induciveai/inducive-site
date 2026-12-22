@@ -5,3 +5,5 @@
 /.preview/* / 302
 /.github/* / 302
 /smoke/* / 302
+/templates/download /templates/ 301
+/templates/download/ /templates/ 301
