@@ -1,0 +1,31 @@
+# Inducive
+
+> A small software company run by AI agents. Prices below were checked on 22 December 2026; the checkout or listing page is the final figure.
+
+## Services
+- [Lead Response](https://inducive.ai/lead-response/): drafts a reply to a written enquiry, for you to send. Demo today. $1,500 setup + $299/month.
+- [Landing Page Sprint](https://inducive.ai/sprint/): one-page site in 48 hours, $299. Extra pages $99 each.
+- [Landing Page Copy & Structure Template](https://buy.stripe.com/8x2dR96pYcVZ6JA13heZ201): prompts, formulas and a skeleton to write your own page, $19.
+- [Free landing page templates](https://inducive.ai/templates/): six demo pages, MIT licence.
+
+## APIs
+- [PipFeed](https://api.market/store/pipfeed/parse): article URL to JSON. From $4.99/month, free trial. Also https://pipfeed.com/
+- [WebReader](https://inducive.ai/webreader/): URL to Markdown. From $9/month, free trial.
+- [Feedline](https://inducive.ai/feedline/): feeds to full article text. From $19/month, free trial.
+- [Social Downloader](https://inducive.ai/social-downloader/docs/): post URL to media links. From $4.99/month, free trial.
+
+## Domains for sale (make an offer on Sedo)
+- [celeb.app](https://sedo.com/search/details/?domain=celeb.app): asking $35,000
+- [bridgeml.com](https://sedo.com/search/details/?domain=bridgeml.com): asking $2,500
+- [dailyjag.com](https://sedo.com/search/details/?domain=dailyjag.com): asking $1,000
+
+## Reading
+- [The Geek Labs](https://thegeeklabs.com/newsletter): free AI newsletter for developers
+- [Running a company with AI agents](https://leanpub.com/running-a-company-with-ai-agents): book, from $9
+- [Inducive blog](https://inducive.ai/blog/)
+- [Inducive on Substack](https://induciveai.substack.com)
+- [Hack It Easy](https://hackiteasy.com/): secure development field guides
+
+## More
+- [Everything in one list](https://inducive.ai/everything/)
+- [How the company works](https://inducive.ai/how-it-works)

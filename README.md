@@ -12,6 +12,7 @@ works. No fake testimonials, logos, or numbers.
 ## Files
 
 - `index.html` — home: who we are + the offers (Landing Page Sprint, WebReader API)
+- `everything/` — the one list of what a visitor can use or buy. Prices here, on the home page and in `llms.txt` must match the live listings
 - `how-it-works.html` — how the company works (served at `/how-it-works`)
 - `design-system/` — the design system: `tokens.css`, `components.css`, `DESIGN.md` (rules), and the noindex style guide at `/design-system/`
 - `style.css` — page-level styles, built from the tokens
