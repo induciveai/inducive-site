@@ -29,6 +29,7 @@ const EXCLUDE = new Set([
   'posts',
   'scripts',
   'smoke',
+  'worker',
   'partials',
   'qa',
   'node_modules',
