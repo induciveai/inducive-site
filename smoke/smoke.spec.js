@@ -28,6 +28,8 @@ const pages = [
   '/working-files-kit/sample/',
   '/everything/',
   '/email-check/',
+  '/cross-stitch-pattern-from-photo.html',
+  '/privacy.html',
 ];
 
 const viewports = [
@@ -317,3 +319,59 @@ test('email check: form and result area are in the first screen at 390px, menu w
   await page.keyboard.press('Escape');
   await expect(page.locator('#site-nav')).toBeHidden();
 });
+
+const CS = '/cross-stitch-pattern-from-photo.html';
+
+async function openCrossStitch(page, status, sent = []) {
+  await page.route(/googletagmanager\.com/, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  await page.route('**/api/cross-stitch/signup', (route) => {
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({ status, contentType: 'application/json', body: '{}' });
+  });
+  await page.goto(CS);
+}
+
+test('cross-stitch: sign-up shows success, flags an automated visit and records one event', async ({ page }) => {
+  const sent = [];
+  await openCrossStitch(page, 200, sent);
+  await page.fill('#email-top', 'jane@example.com');
+  await page.click('#email-top + button');
+  await expect(page.locator('#status-top')).toContainText('Saved');
+  expect(sent).toEqual([{ email: 'jane@example.com', company_url: '', internal: true }]);
+  expect(await page.evaluate(() => window['ga-disable-G-Z2FFBD9T5H'])).toBe(true);
+  expect((await events(page)).map((e) => e[1])).toEqual(['sign_up']);
+});
+
+test('cross-stitch: bad address is refused without a request, server failure is shown', async ({ page }) => {
+  const sent = [];
+  await openCrossStitch(page, 500, sent);
+  for (const bad of ['', 'jane@', 'jane example.com']) {
+    await page.fill('#email-end', bad);
+    await page.click('#email-end + button');
+    await expect(page.locator('#status-end')).toContainText('Enter a full email address');
+  }
+  expect(sent).toEqual([]);
+  await page.fill('#email-end', 'jane@example.com');
+  await page.click('#email-end + button');
+  await expect(page.locator('#status-end')).toContainText('That did not save');
+  expect(await events(page)).toEqual([]);
+});
+
+test('cross-stitch: sample download is recorded and the file is served', async ({ page, request }) => {
+  await openCrossStitch(page, 200);
+  await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()));
+  await page.click('[data-sample]');
+  expect((await events(page)).map((e) => e[1])).toEqual(['sample_download']);
+  const file = await request.get('/assets/cross-stitch/dog-cross-stitch-pattern.pdf');
+  expect(file.headers()['content-type']).toBe('application/pdf');
+});
+
+for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) {
+  test(`cross-stitch: "Not on sale yet" and the price are in the first screen at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await openCrossStitch(page, 200);
+    const box = await page.locator('.cs-price').boundingBox();
+    expect(box.y + box.height).toBeLessThan(height);
+    await expect(page.locator('.cs-price')).toHaveText('Not on sale yet. Planned price $4.99, once.');
+  });
+}

@@ -47,11 +47,17 @@ function fillKeeps(html, keeps) {
   return html.replace(/^[ \t]*\{\{keep:([\w-]+)\}\}\n?/gm, (_, name) => (keeps[name] ? `${keeps[name]}\n` : ""));
 }
 
+const PAGE_CTA = {
+  "/cross-stitch-pattern-from-photo.html": '<a class="btn btn-small site-nav__cta" href="#notify">Tell me when it opens</a>',
+};
+
+const useCta = (html, cta) => (cta ? html.replace(/<a class="btn btn-small site-nav__cta"[^>]*>[^<]*<\/a>/, () => cta) : html);
+
 // Render one region. `urlPath` is the page's public path ("/blog/"), `keeps` maps
 // slot names to the preserved markup (including its keep markers).
 export function chrome(partials, region, { urlPath = "", keeps = {} } = {}) {
   let html = fillKeeps(partials[region], keeps);
-  if (region === "header") html = markCurrent(html, urlPath);
+  if (region === "header") html = useCta(markCurrent(html, urlPath), PAGE_CTA[urlPath]);
   return html;
 }
 
@@ -106,7 +112,7 @@ function htmlFiles(dir, root, skip) {
 // Stamp every static page under `root` that has chrome markers.
 // Returns [{ rel, changed, regions }].
 export function stampPages(root, partials, { skip = [] } = {}) {
-  const skipSet = new Set(["node_modules", "partials", "posts", "scripts", "smoke", "qa", ...skip]);
+  const skipSet = new Set(["node_modules", "partials", "posts", "scripts", "smoke", "worker", "qa", ...skip]);
   const results = [];
   for (const rel of htmlFiles(root, root, skipSet)) {
     const file = path.join(root, rel);
