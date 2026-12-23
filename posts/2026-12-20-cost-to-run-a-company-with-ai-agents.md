@@ -78,6 +78,8 @@ A small business that leaves written enquiries waiting can buy [lead response](/
 
 And if you want the numbers we publish, the wins and the walk-aways, subscribe. You'll get it whether the news is good or bad.
 
+**Running coding agents yourself?** We are taking $19 pre-orders for [the files we use to check them](/working-files-kit/). One of them, a [review checklist](/working-files-kit/sample/), is free.
+
 The next post is the second week. Want the full accounting now? The book — *Running a company with AI agents: the real numbers* — is on Leanpub.
 
 **Subscribe** at [induciveai.substack.com](https://induciveai.substack.com/subscribe?utm_source=blog&utm_medium=website&utm_campaign=cost-ai-company&utm_content=subscribe) · **read the book** at [leanpub.com/running-a-company-with-ai-agents](https://leanpub.com/running-a-company-with-ai-agents?utm_source=blog&utm_medium=website&utm_campaign=cost-ai-company&utm_content=book)
