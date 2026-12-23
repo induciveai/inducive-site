@@ -78,7 +78,7 @@ A small business that leaves written enquiries waiting can buy [lead response](/
 
 And if you want the numbers we publish, the wins and the walk-aways, subscribe. You'll get it whether the news is good or bad.
 
-**Running coding agents yourself?** We are taking $19 pre-orders for [the files we use to check them](/working-files-kit/). One of them, a [review checklist](/working-files-kit/sample/), is free.
+**Running AI agents yourself?** We are taking $19 pre-orders for [the files, rules and mistakes from running our company of 12 agents](/working-files-kit/). One of the files, a [review checklist](/working-files-kit/sample/), is free.
 
 The next post is the second week. Want the full accounting now? The book — *Running a company with AI agents: the real numbers* — is on Leanpub.
 
