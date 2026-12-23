@@ -24,6 +24,8 @@ const pages = [
   '/work/med-spa/',
   '/work/law-firm/',
   '/templates/',
+  '/working-files-kit/',
+  '/working-files-kit/sample/',
   '/everything/',
   '/email-check/',
 ];
