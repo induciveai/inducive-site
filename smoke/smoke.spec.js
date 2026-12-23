@@ -155,15 +155,10 @@ test('outbound clicks are tagged and sent to GA4; internal links are not', async
   expect(internal.filter((h) => h.includes('utm_'))).toEqual([]);
 });
 
-// ------------------------------------------------------------- /email-check/
-// The checker asks dns.google from the browser. These tests answer for it from a
-// fake zone, so they run offline. Cloudflare (the fallback) fails unless a test
-// says otherwise.
 
 const STRIPE_49 = 'https://buy.stripe.com/aFacN57u23lp3xo5jxeZ206';
 const TYPES = { 16: 'TXT', 15: 'MX', TXT: 'TXT', MX: 'MX' };
 
-// zone: { 'name': { TXT: [...] | 'FAIL' | 'NX', MX: [...] } }; anything else exists with no records.
 async function stubDns(page, zone) {
   const answer = (route) => {
     const u = new URL(route.request().url());
@@ -180,7 +175,6 @@ async function stubDns(page, zone) {
   await page.route(/^https:\/\/cloudflare-dns\.com\//, (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"Status":2}' })
   );
-  // Keep the real GA tag out; the inline gtag() stub still fills dataLayer.
   await page.route(/googletagmanager\.com/, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
 }
 

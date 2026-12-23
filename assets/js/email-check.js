@@ -1,12 +1,7 @@
-// /email-check/ page: form, results and analytics. The logic is in
-// email-check-core.mjs. Every string that came from DNS is untrusted and goes
-// into the page through textContent only (el() below never parses HTML).
-// Nothing is stored and the domain never goes to analytics or into the URL.
 import { parseDomainInput, checkDomain, makeDohQuery, policyWords, LOOKUP_LIMIT } from "./email-check-core.mjs";
 
 const GOOGLE_DMARC_URL = "https://support.google.com/a/answer/81126";
 
-// Build an element. Children are nodes or strings (strings become text nodes).
 function el(tag, cls, ...children) {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
@@ -47,7 +42,6 @@ function copyButton(value) {
   return button;
 }
 
-// The copyable host / type / value of one DNS record.
 function dnsRecord({ host, type, value }) {
   const value_ = el("dd", "ec-value", record(value), copyButton(value));
   const host_ = el("dd", "ec-value", record(host), copyButton(host));
@@ -73,8 +67,6 @@ const fix = (...body) => el("div", "ec-fix", el("h4", null, "Free fix"), ...body
 
 const couldNotCheck = (what) =>
   `We could not check this. The DNS service did not give a clear answer for ${what}, so we cannot say whether a record exists. Try again in a minute.`;
-
-// ------------------------------------------------------------- SPF
 
 function lookupsTable(items) {
   const rows = items.map((it) =>
@@ -158,7 +150,6 @@ function spfBlock(domain, spf) {
     );
   }
 
-  // One record.
   const lk = spf.lookups;
   const parts = [el("div", "ec-records", records)];
   let status;
@@ -215,8 +206,6 @@ function spfBlock(domain, spf) {
   return block("SPF", status, ...parts);
 }
 
-// ------------------------------------------------------------- DMARC
-
 function googleNote() {
   return el(
     "p",
@@ -257,7 +246,6 @@ function dmarcBlock(domain, dmarc) {
       )
     );
   }
-  // none
   return block(
     "DMARC",
     `No DMARC record found at ${dmarc.name}${dmarc.parent ? ` or at ${dmarc.parent.name}` : ""}.`,
@@ -284,8 +272,6 @@ function mxNote(domain, mx) {
   if (mx.status === "error") return el("p", "ec-note", "Note: we could not check the MX records, so the SPF suggestion below does not use them.");
   return null;
 }
-
-// ------------------------------------------------------------- summary
 
 const FAULT_WORDS = {
   spf_none: "no SPF record",
@@ -327,8 +313,6 @@ function render(result) {
   out.push(spfBlock(result.domain, result.spf), dmarcBlock(result.domain, result.dmarc), dkimBlock());
   return out;
 }
-
-// ------------------------------------------------------------- wiring
 
 function track(name, params) {
   if (typeof window.gtag === "function") window.gtag("event", name, params);

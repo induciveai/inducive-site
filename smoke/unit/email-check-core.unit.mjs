@@ -1,5 +1,3 @@
-// Unit tests for assets/js/email-check-core.mjs. Offline: every lookup goes to
-// a fake resolver. Run: node --test smoke/unit/email-check-core.unit.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -16,8 +14,6 @@ import {
   SPF_PLACEHOLDER,
 } from "../../assets/js/email-check-core.mjs";
 
-// zone: { "name": { TXT: [...] | "NX" | "FAIL", MX: [...] | "NX" | "FAIL" } }
-// A name or type not listed exists with no records.
 function fake(zone) {
   const calls = [];
   const query = async (name, type) => {
@@ -34,8 +30,6 @@ function fake(zone) {
 const MX_GOOGLE = ["1 smtp.google.com."];
 const DMARC_OK = { TXT: ["v=DMARC1; p=none; rua=mailto:d@example.com"] };
 
-// ------------------------------------------------------------- input
-
 test("input: domains, URLs and email addresses reduce to the domain", () => {
   const cases = {
     "example.com": "example.com",
@@ -46,7 +40,7 @@ test("input: domains, URLs and email addresses reduce to the domain", () => {
     "http://shop.example.co.uk:8080/": "shop.example.co.uk",
     "jane@Example.com": "example.com",
     "mailto:jane@example.com": "example.com",
-    "Jane <jane@example.com>": null, // junk around it is rejected, not guessed
+    "Jane <jane@example.com>": null,
     "bücher.de": "xn--bcher-kva.de",
     "mail.example.com": "mail.example.com",
     "www.com": "www.com",
@@ -74,13 +68,11 @@ test("organisational domain handles co.uk-style suffixes", () => {
   assert.equal(organisationalDomain("example.co.uk"), "example.co.uk");
 });
 
-// ------------------------------------------------------------- DoH parsing
-
 test("split TXT strings are joined with no separator", () => {
   assert.equal(joinTxtData('"v=spf1 include:a.example " "include:b.example ~all"'), "v=spf1 include:a.example include:b.example ~all");
   assert.equal(joinTxtData('"v=spf1 ip4:1.2.3.4" "ip4:5.6.7.8 -all"'), "v=spf1 ip4:1.2.3.4ip4:5.6.7.8 -all");
   assert.equal(joinTxtData('"say \\"hi\\" \\059"'), 'say "hi" ;');
-  assert.equal(joinTxtData("v=spf1 -all"), "v=spf1 -all"); // Google style: already joined
+  assert.equal(joinTxtData("v=spf1 -all"), "v=spf1 -all");
 });
 
 test("DoH JSON: NXDOMAIN, SERVFAIL and answers", () => {
@@ -113,8 +105,6 @@ test("makeDohQuery falls back to Cloudflare when Google fails, and SERVFAIL on b
   });
   assert.deepEqual(await offline("example.com", "TXT"), { status: "error" });
 });
-
-// ------------------------------------------------------------- SPF
 
 test("no SPF: fault, suggestion from MX, service-list fix", async () => {
   const q = fake({ "example.com": { TXT: ["google-site-verification=abc"], MX: MX_GOOGLE }, "_dmarc.example.com": DMARC_OK });
@@ -167,21 +157,19 @@ test("the worked example on the page matches what mergeSpf builds", () => {
   assert.equal(mergeSpf(["v=spf1 include:_spf.google.com ~all", "v=spf1 include:servers.mcsv.net -all"]).value, shown);
 });
 
-// 11 lookups: nested, with the same record included twice (counted twice).
 function elevenZone() {
   return {
     "example.com": { TXT: ["v=spf1 a mx include:shared.example.net include:shared.example.net include:big.example.org ~all"], MX: MX_GOOGLE },
     "_dmarc.example.com": DMARC_OK,
-    "shared.example.net": { TXT: ["v=spf1 include:leaf.example.net ip4:1.1.1.1 -all"] }, // 1 + 1 = 2 each time
+    "shared.example.net": { TXT: ["v=spf1 include:leaf.example.net ip4:1.1.1.1 -all"] },
     "leaf.example.net": { TXT: ["v=spf1 ip4:2.2.2.2 -all"] },
-    "big.example.org": { TXT: ["v=spf1 exists:%{i}.x.example.org ptr ?a:mail.example.org -mx:example.org ~all"] }, // 1 + 4 = 5
+    "big.example.org": { TXT: ["v=spf1 exists:%{i}.x.example.org ptr ?a:mail.example.org -mx:example.org ~all"] },
   };
 }
 
 test("11 lookups (nested, duplicate include counted twice) is a fault", async () => {
   const q = fake(elevenZone());
   const r = await checkDomain("example.com", q);
-  // a(1) + mx(1) + shared(2) + shared(2) + big(5) = 11
   assert.equal(r.spf.lookups.count, 11);
   assert.equal(r.spf.lookups.atLeast, false);
   assert.deepEqual(r.spf.faults, ["spf_too_many_lookups"]);
@@ -241,7 +229,6 @@ test("an include loop is caught and reported, not followed forever", async () =>
 
 test("recursion stops after 30 evaluations", async () => {
   const zone = { "_dmarc.example.com": DMARC_OK };
-  // A binary tree of includes: each level includes the next one twice.
   zone["example.com"] = { TXT: ["v=spf1 include:l1.example.net ~all"] };
   for (let i = 1; i < 12; i++) zone[`l${i}.example.net`] = { TXT: [`v=spf1 include:l${i + 1}.example.net include:l${i + 1}.example.net ~all`] };
   zone["l12.example.net"] = { TXT: ["v=spf1 -all"] };
@@ -308,8 +295,6 @@ test("SPF prefix: case-insensitive, needs a space or the end", async () => {
   assert.equal(r.spf.records.length, 2);
 });
 
-// ------------------------------------------------------------- DMARC
-
 test("no DMARC: fault with a p=none fix", async () => {
   const r = await checkDomain("example.com", fake({ "example.com": { TXT: ["v=spf1 -all"] }, "_dmarc.example.com": { TXT: "NX" } }));
   assert.equal(r.dmarc.status, "none");
@@ -347,8 +332,6 @@ test("subdomain with no DMARC anywhere is a fault", async () => {
   assert.deepEqual(r.dmarc.faults, ["dmarc_none"]);
   assert.equal(r.dmarc.parent.domain, "example.com");
 });
-
-// ------------------------------------------------------------- whole domain
 
 test("clean domain", async () => {
   const q = fake({
@@ -395,7 +378,6 @@ test("XSS string in a record comes back as plain, unchanged text", async () => {
   assert.equal(r.spf.records[0], evil);
   assert.ok(r.spf.fix.value.includes("<img src=x onerror=alert(1)>"));
   assert.equal(r.dmarc.records[0], "v=DMARC1; p=<script>alert(1)</script>");
-  // The page script must never use innerHTML/insertAdjacentHTML/document.write.
   const ui = readFileSync(new URL("../../assets/js/email-check.js", import.meta.url), "utf8");
   assert.doesNotMatch(ui, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
 });

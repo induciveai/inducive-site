@@ -1,32 +1,9 @@
-// SPF / DMARC checker: the pure logic behind /email-check/.
-//
-// Nothing here touches the page. Every DNS lookup goes through an injected
-// `query(name, type)` function, so the tests can run offline with a fake
-// resolver. In the browser, makeDohQuery(fetch) builds one that asks
-// dns.google and falls back to Cloudflare.
-//
-// query(name, "TXT" | "MX") resolves to one of:
-//   { status: "ok", records: [string] }   (records may be empty: the name exists, no data)
-//   { status: "nxdomain" }                 (the name does not exist)
-//   { status: "error" }                    (failed, timed out, SERVFAIL, bad answer)
-// It must never throw; checkDomain() also guards against that.
-//
-// All record text is untrusted. This module returns it unchanged; the page
-// must render it with textContent only.
-
 export const LOOKUP_LIMIT = 10;
 export const MAX_EVALUATIONS = 30;
 
-// ------------------------------------------------------------- input
-
-// Second-level labels under a two-letter country code that act as a public
-// suffix (example.co.uk, example.com.au). Not the full public suffix list, but
-// it covers the common cases.
 const CC_SECOND_LEVEL = new Set(["co", "com", "net", "org", "gov", "edu", "ac", "ltd", "plc", "me", "sch", "ne", "or", "go", "gob", "nic", "mil"]);
 const EXTRA_SUFFIXES = new Set(["us.com", "uk.com", "eu.com", "co.com"]);
 
-// The organisational domain: the registrable part of a name
-// (mail.shop.example.co.uk -> example.co.uk).
 export function organisationalDomain(domain) {
   const labels = domain.split(".");
   if (labels.length <= 2) return domain;
@@ -39,8 +16,6 @@ export function organisationalDomain(domain) {
 
 const LABEL = /^(?!-)[a-z0-9-]{1,63}(?<!-)$/;
 
-// Accept a domain, a URL or an email address and reduce it to the domain.
-// Returns { ok: true, domain } or { ok: false, error }.
 export function parseDomainInput(raw) {
   const fail = (error) => ({ ok: false, error });
   let s = String(raw ?? "").trim();
@@ -53,7 +28,6 @@ export function parseDomainInput(raw) {
   } else if (/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) {
     s = s.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "");
   }
-  // Drop any path, query, fragment, user info or port.
   s = s.split(/[/?#]/)[0];
   if (s.includes("@")) s = s.slice(s.lastIndexOf("@") + 1);
   s = s.replace(/:\d*$/, "");
@@ -64,7 +38,6 @@ export function parseDomainInput(raw) {
     return fail("That does not look like a domain. Type just the domain, for example yourbusiness.com.");
   }
 
-  // IDN: let the URL parser turn it into its ASCII (punycode) form.
   let host;
   try {
     host = new URL(`http://${s}/`).hostname;
@@ -88,10 +61,6 @@ export function parseDomainInput(raw) {
   return { ok: true, domain: labels.join(".") };
 }
 
-// ------------------------------------------------------------- DNS over HTTPS
-
-// Join the quoted strings of one TXT record (Cloudflare style: "a" "b") with no
-// separator. Google's JSON already joins them and drops the quotes.
 export function joinTxtData(data) {
   const s = String(data ?? "");
   if (!s.startsWith('"')) return s;
@@ -101,7 +70,6 @@ export function joinTxtData(data) {
     while (i < s.length && s[i] === " ") i++;
     if (i >= s.length) break;
     if (s[i] !== '"') {
-      // Unquoted leftovers: keep them as they are.
       out += s.slice(i);
       break;
     }
@@ -120,18 +88,17 @@ export function joinTxtData(data) {
         out += s[i++];
       }
     }
-    i++; // closing quote
+    i++;
   }
   return out;
 }
 
 const TYPE_CODES = { TXT: 16, MX: 15 };
 
-// Turn one DoH JSON answer into the query() result shape.
 export function parseDohJson(json, type) {
   if (!json || typeof json !== "object" || typeof json.Status !== "number") return { status: "error" };
   if (json.Status === 3) return { status: "nxdomain" };
-  if (json.Status !== 0) return { status: "error" }; // SERVFAIL, REFUSED, ...
+  if (json.Status !== 0) return { status: "error" };
   if (json.TC) return { status: "error" };
   const code = TYPE_CODES[type];
   const answers = Array.isArray(json.Answer) ? json.Answer.filter((a) => a && a.type === code) : [];
@@ -148,9 +115,6 @@ export const DOH_SERVICES = [
   },
 ];
 
-// A query() that asks Google, then Cloudflare if Google fails. Answers are
-// cached for the life of the returned function (one check), so a record that
-// is included twice is fetched once but still counted twice.
 export function makeDohQuery(fetchFn, { timeoutMs = 8000 } = {}) {
   const cache = new Map();
   async function ask(service, name, type) {
@@ -185,18 +149,13 @@ export function makeDohQuery(fetchFn, { timeoutMs = 8000 } = {}) {
 }
 
 async function safeQuery(query, name, type) {
-  try {
-    const r = await query(name, type);
-    if (r && (r.status === "ok" || r.status === "nxdomain")) {
-      return r.status === "ok" ? { status: "ok", records: Array.isArray(r.records) ? r.records.map(String) : [] } : r;
-    }
-  } catch {
-    /* fall through */
-  }
+  const r = await Promise.resolve()
+    .then(() => query(name, type))
+    .catch(() => null);
+  if (r?.status === "nxdomain") return r;
+  if (r?.status === "ok") return { status: "ok", records: Array.isArray(r.records) ? r.records.map(String) : [] };
   return { status: "error" };
 }
-
-// ------------------------------------------------------------- SPF
 
 export const isSpf = (txt) => /^v=spf1(\s|$)/i.test(String(txt).trim());
 export const isDmarc = (txt) => /^v=dmarc1(\s|;|$)/i.test(String(txt).trim());
@@ -220,8 +179,6 @@ function parseTerm(term) {
   return { kind: "mechanism", name, value };
 }
 
-// Count the DNS lookups an SPF record costs, following include: and redirect=.
-// Every evaluation counts, so including the same record twice counts it twice.
 async function countLookups(domain, record, query) {
   const ctx = { evaluations: 0, failed: [], broken: [], loop: [], truncated: false };
 
@@ -283,7 +240,6 @@ async function countLookups(domain, record, query) {
     broken: ctx.broken,
     loop: ctx.loop,
     truncated: ctx.truncated,
-    // True when the real number may be higher than `count`.
     atLeast: ctx.failed.length > 0 || ctx.truncated,
   };
 }
@@ -292,8 +248,6 @@ export function hasRedirect(record) {
   return spfTerms(record).some((t) => parseTerm(t).kind === "modifier" && parseTerm(t).name === "redirect");
 }
 
-// One SPF record built from several: mechanisms deduplicated, in order, one ~all.
-// Returns { ok: true, value } or { ok: false, reason: "redirect" }.
 export function mergeSpf(records) {
   if (records.some(hasRedirect)) return { ok: false, reason: "redirect" };
   const seen = new Set();
@@ -312,7 +266,6 @@ export function mergeSpf(records) {
 
 export const SPF_PLACEHOLDER = "v=spf1 include:<YOUR-MAIL-PROVIDER-SPF-DOMAIN> ~all";
 
-// The SPF record to suggest when there is none, based on the MX hosts.
 export function suggestSpf(mxHosts) {
   const hosts = (mxHosts || []).map((h) => h.toLowerCase().replace(/\.$/, ""));
   const ends = (suffix) => hosts.some((h) => h === suffix || h.endsWith(`.${suffix}`));
@@ -366,8 +319,6 @@ async function checkSpf(domain, txt, mx, query) {
   return out;
 }
 
-// ------------------------------------------------------------- DMARC
-
 export function parseDmarcTags(record) {
   const tags = {};
   for (const part of String(record).split(";")) {
@@ -415,7 +366,6 @@ async function checkDmarc(domain, query) {
     return out;
   }
 
-  // None here. A subdomain is covered by its organisational domain's record.
   const org = organisationalDomain(domain);
   if (org !== domain) {
     const parent = await readDmarc(org, query);
@@ -443,8 +393,6 @@ async function checkDmarc(domain, query) {
   return out;
 }
 
-// ------------------------------------------------------------- MX
-
 function parseMx(records) {
   const hosts = [];
   let nullMx = false;
@@ -458,8 +406,6 @@ function parseMx(records) {
   }
   return { hosts, nullMx };
 }
-
-// ------------------------------------------------------------- the check
 
 export async function checkDomain(domain, query) {
   const [txt, mxr] = await Promise.all([safeQuery(query, domain, "TXT"), safeQuery(query, domain, "MX")]);
@@ -484,7 +430,6 @@ export async function checkDomain(domain, query) {
   return result;
 }
 
-// The one analytics label for a run: clean / spf_fault / dmarc_missing / error.
 export function categorize(result) {
   if (!result || result.status !== "ok") return "error";
   if (result.spf.faults.length) return "spf_fault";
