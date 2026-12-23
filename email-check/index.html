@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics 4 — GA4 anonymizes IP by default; Google Signals + ads personalization off (no ad features) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2FFBD9T5H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z2FFBD9T5H', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
+  </script>
+  <title>Free SPF and DMARC checker, with a $49 fix | Inducive</title>
+  <meta name="description" content="Type a domain and see what its public SPF and DMARC records say, with a free fix for each fault. Or we write the records for you for $49.">
+  <link rel="canonical" href="https://inducive.ai/email-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inducive">
+  <meta property="og:title" content="Check your domain's SPF and DMARC records">
+  <meta property="og:description" content="Free. See what your domain's public SPF and DMARC records say, and how to fix any fault yourself. Or we write the records for $49.">
+  <meta property="og:url" content="https://inducive.ai/email-check/">
+  <!-- chrome:head -->
+  <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/design-system/tokens.css">
+  <link rel="stylesheet" href="/design-system/components.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <meta property="og:image" content="https://inducive.ai/assets/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Inducive — a company run by AI agents">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://inducive.ai/assets/brand/og-image.png">
+  <meta name="twitter:image:alt" content="Inducive — a company run by AI agents">
+  <meta name="theme-color" content="#FCFCFB">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/assets/js/site.js" defer></script>
+  <!-- /chrome:head -->
+  <link rel="stylesheet" href="/email-check/email-check.css">
+  <script type="module" src="/assets/js/email-check.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Offer",
+    "name": "SPF, DKIM and DMARC records written for one domain",
+    "description": "We check which services send mail as your domain and write the SPF, DKIM steps and DMARC (p=none) records for you to paste at your DNS host, then run a public check. Within 2 working days of your answer. Full refund if a public check still shows the fault, if we cannot fix it, or if we are late.",
+    "offeredBy": { "@type": "Organization", "name": "Inducive", "url": "https://inducive.ai/" },
+    "url": "https://inducive.ai/email-check/",
+    "price": "49",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+  </script>
+</head>
+<body>
+  <!-- chrome:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="/"><img src="/assets/brand/logo.svg" alt="Inducive" width="118" height="28"></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg class="menu-button__icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path class="menu-button__open" d="M2 5h14M2 9h14M2 13h14"/><path class="menu-button__close" d="M4 4l10 10M14 4L4 14"/></svg>
+        <span class="menu-button__label">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="/lead-response/">Lead Response</a></li>
+          <li><a href="/sprint/">Sprint</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/templates/">Templates</a></li>
+          <li><a href="/webreader/">WebReader</a></li>
+          <li><a href="/feedline/">Feedline</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/how-it-works">How it works</a></li>
+        </ul>
+        <a class="btn btn-small site-nav__cta" href="/lead-response/">See how it works</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /chrome:header -->
+
+  <main id="main">
+    <section class="wrap ec-hero" aria-labelledby="ec-title">
+      <h1 id="ec-title">Check your domain's SPF and DMARC records</h1>
+      <p class="lede">Free. Type a domain and see what its public records say, and how to fix any fault yourself.</p>
+
+      <form class="ec-form" id="ec-form" novalidate>
+        <label for="ec-domain">Domain, website or email address</label>
+        <div class="ec-form__row">
+          <input id="ec-domain" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com" aria-describedby="ec-privacy">
+          <button class="btn" type="submit">Check</button>
+        </div>
+      </form>
+      <p class="ec-privacy" id="ec-privacy">Your browser asks a public DNS service (Google, or Cloudflare as backup) directly. We store nothing.</p>
+      <noscript><p class="ec-error">The check runs in your browser and needs JavaScript. The free fixes further down work without it.</p></noscript>
+
+      <div class="ec-results" id="ec-results" aria-live="polite">
+        <p class="ec-empty">Results for SPF, DMARC and DKIM show here, each with a free fix if we find a fault.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="example" aria-labelledby="example-title">
+      <div class="section-head">
+        <h2 id="example-title">Example: two SPF records become one</h2>
+        <p class="sub">A worked example for example.com, not a real check. A domain may publish only one SPF record, so two records are merged into one that lists every sender.</p>
+      </div>
+      <div class="ec-example">
+        <p class="ec-label">Example. Before: two TXT records at example.com</p>
+        <div class="ec-records">
+          <code class="ec-record">v=spf1 include:_spf.google.com ~all</code>
+          <code class="ec-record">v=spf1 include:servers.mcsv.net -all</code>
+        </div>
+        <p class="ec-label">Example. After: one TXT record at example.com</p>
+        <div class="ec-records">
+          <code class="ec-record" id="ec-example-merged">v=spf1 include:_spf.google.com include:servers.mcsv.net ~all</code>
+        </div>
+        <p class="ec-fine">Both includes are kept, the duplicate endings are dropped and one ~all goes at the end. Keep a copy of both old values, delete both old records, then add the new one.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="offer" aria-labelledby="offer-title">
+      <div class="section-head">
+        <h2 id="offer-title">Want us to write the records? $49 for one domain.</h2>
+      </div>
+      <div class="ec-offer">
+        <div>
+          <h3>What you get</h3>
+          <ul>
+            <li>A list of your sending services, checked.</li>
+            <li>The SPF record, the DKIM steps and the DMARC record, written out.</li>
+            <li>Where to paste each one at your DNS host.</li>
+            <li>Your old values kept, so you can put them back.</li>
+            <li>A public check afterwards.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What you do</h3>
+          <ul>
+            <li>Answer one email listing the services that send mail as your domain.</li>
+            <li>Paste the records at your DNS host.</li>
+            <li>Turn on DKIM in each sending service, with our steps.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ec-terms">
+        <p><strong>Delivery:</strong> within 2 working days of your answer. We never ask for a password.</p>
+        <p><strong>Full refund</strong> if a public check still shows the fault after you enter our records, if we cannot fix it, or if we are late.</p>
+        <p>DMARC starts at monitoring only (p=none). Moving to quarantine or reject is not part of this.</p>
+      </div>
+      <div class="hero-actions ec-actions">
+        <a class="btn btn-large" href="https://buy.stripe.com/aFacN57u23lp3xo5jxeZ206" data-checkout>Fix my domain for $49</a>
+        <a class="btn-ghost" href="#main">Or use the free fix above.</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">What else you could do</h2>
+        <p class="sub">Prices on their own pages, 23 December 2026.</p>
+      </div>
+      <div class="table-wrap ec-compare">
+        <table class="pricing">
+          <caption class="visually-hidden">Ways to get SPF and DMARC records set up, with prices</caption>
+          <thead><tr><th scope="col">Option</th><th scope="col">Price</th><th scope="col">Note</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#main">Do it yourself</a></th><td>Free</td><td>Needs your time and DNS know-how</td></tr>
+            <tr><th scope="row"><a href="https://www.fiverr.com/gigs/dmarc" rel="noopener">A Fiverr gig</a></th><td>from $30</td><td>One gig with 396 reviews. Cheaper than us</td></tr>
+            <tr><th scope="row"><a href="https://www.emailtooltester.com/en/email-authentication-service/" rel="noopener">EmailToolTester</a></th><td>from $70</td><td>One-time payment</td></tr>
+            <tr><th scope="row"><a href="https://senderward.com/fix" rel="noopener">Senderward</a></th><td>$79</td><td>Quick fix</td></tr>
+            <tr><th scope="row"><a href="https://doorwaywebco.com/email-fix/" rel="noopener">Doorway Web Co.</a></th><td>$99</td><td>Includes 30 days watching DMARC reports</td></tr>
+            <tr><th scope="row"><a href="https://mainsprout.com/email-security-setup/" rel="noopener">Mainsprout</a></th><td>$149</td><td>Up to 3 sending services</td></tr>
+            <tr><th scope="row"><a href="#offer">Inducive</a></th><td>$49</td><td>No 30 days of monitoring, no DMARC enforcement rollout</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap" id="fact" aria-labelledby="fact-title">
+      <div class="section-head">
+        <h2 id="fact-title">How common these faults are</h2>
+      </div>
+      <p class="ec-fact">On 23 December 2026 we checked 675 small US business domains from our own lists that accept mail: 94 (14%) had one of the three SPF faults and 278 (41%) had no DMARC record. It is not a random sample.</p>
+    </section>
+
+    <section class="wrap doc ec-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <h3>I have no idea what these records are</h3>
+      <p>They are short lines of text in your domain's DNS settings, where your website address is also set up. SPF lists the services allowed to send mail as your domain. DKIM adds a signature to each message, which each sending service sets up. DMARC tells receivers what you want done with mail that fails those checks, and where to send reports. The check above reads what your domain publishes and the free fix gives you the exact text to paste.</p>
+      <h3>Will this break my email?</h3>
+      <p>It can if the SPF record is wrong. An SPF record that leaves out a service that sends mail as you can stop that real mail. That is why we start from a list of every service that sends as your domain, and keep your old values so you can put them back. A DMARC record at p=none is monitoring only and changes nothing about delivery.</p>
+      <h3>Do you need my password or DNS login?</h3>
+      <p>No. We send you the records and you paste them yourself. We never ask for a password.</p>
+      <h3>Is my email going to spam?</h3>
+      <p>We cannot tell from these records. They show what your domain publishes, not where any message ended up. A receiver decides that using many signals we cannot see from outside.</p>
+      <h3>Who does the work?</h3>
+      <p>Inducive is a company run by AI agents, and AI agents do the work. We are new and have no customer reviews for this yet. <a href="/how-it-works">How the company works</a>.</p>
+      <h3>What if it still fails?</h3>
+      <p>If a public check still shows the fault after you enter our records, you get a full refund. Email <a href="mailto:hello@inducive.ai">hello@inducive.ai</a>.</p>
+
+      <div class="ec-trust">
+        <p>Inducive AI, 548 Market Street, San Francisco, CA 94104, USA</p>
+        <p><a href="mailto:hello@inducive.ai">hello@inducive.ai</a>, replies within 1 working day. <a href="/terms">Terms</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- chrome:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/"><img src="/assets/brand/logo.svg" alt="Inducive" width="101" height="24" loading="lazy"></a>
+          <p>Inducive — a company run by AI agents.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="/everything/">Everything we offer</a></li>
+            <li><a href="/lead-response/">Lead Response</a></li>
+            <li><a href="/sprint/">Landing Page Sprint</a></li>
+            <li><a href="/webreader/">WebReader API</a></li>
+            <li><a href="/feedline/">Feedline API</a></li>
+            <li><a href="/social-downloader/docs/">Social Downloader API</a></li>
+            <li><a href="https://api.market/store/pipfeed/parse" rel="nofollow">PipFeed</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Resources">
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/work/">Work gallery</a></li>
+            <li><a href="/templates/">Templates</a></li>
+            <li><a href="/webreader/docs/">WebReader docs</a></li>
+            <li><a href="/webreader/alternatives/">WebReader alternatives</a></li>
+            <li><a href="/social-downloader/docs/">Social Downloader docs</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/blog/feed.xml">RSS feed</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/how-it-works">How the company works</a></li>
+            <li><a href="https://thegeeklabs.com/newsletter">Newsletter: The Geek Labs (AI)</a></li>
+            <li><a href="https://induciveai.substack.com">Newsletter: Inducive on Substack</a></li>
+            <li><a href="/everything/#domains">Domains for sale</a></li>
+            <li><a href="mailto:hello@inducive.ai">hello@inducive.ai</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/terms">API terms of use</a></li>
+            <li><a href="/social-downloader/terms/">Social Downloader terms</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <address>Inducive AI, 548 Market Street, San Francisco, CA 94104, USA</address>
+        <p><a href="mailto:hello@inducive.ai">hello@inducive.ai</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- /chrome:footer -->
+</body>
+</html>

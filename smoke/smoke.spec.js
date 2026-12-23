@@ -25,6 +25,7 @@ const pages = [
   '/work/law-firm/',
   '/templates/',
   '/everything/',
+  '/email-check/',
 ];
 
 const viewports = [
@@ -150,4 +151,163 @@ test('outbound clicks are tagged and sent to GA4; internal links are not', async
   }
   const internal = await page.$$eval('a[href^="/"]', (links) => links.map((a) => a.getAttribute('href')));
   expect(internal.filter((h) => h.includes('utm_'))).toEqual([]);
+});
+
+// ------------------------------------------------------------- /email-check/
+// The checker asks dns.google from the browser. These tests answer for it from a
+// fake zone, so they run offline. Cloudflare (the fallback) fails unless a test
+// says otherwise.
+
+const STRIPE_49 = 'https://buy.stripe.com/aFacN57u23lp3xo5jxeZ206';
+const TYPES = { 16: 'TXT', 15: 'MX', TXT: 'TXT', MX: 'MX' };
+
+// zone: { 'name': { TXT: [...] | 'FAIL' | 'NX', MX: [...] } }; anything else exists with no records.
+async function stubDns(page, zone) {
+  const answer = (route) => {
+    const u = new URL(route.request().url());
+    const name = u.searchParams.get('name');
+    const type = TYPES[u.searchParams.get('type')];
+    const v = zone[name]?.[type];
+    let body;
+    if (v === 'FAIL') body = { Status: 2 };
+    else if (v === 'NX') body = { Status: 3 };
+    else body = { Status: 0, Answer: (v || []).map((data) => ({ name: `${name}.`, type: type === 'TXT' ? 16 : 15, data })) };
+    return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });
+  };
+  await page.route(/^https:\/\/dns\.google\/resolve/, answer);
+  await page.route(/^https:\/\/cloudflare-dns\.com\//, (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"Status":2}' })
+  );
+  // Keep the real GA tag out; the inline gtag() stub still fills dataLayer.
+  await page.route(/googletagmanager\.com/, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+}
+
+async function check(page, zone, input) {
+  await stubDns(page, zone);
+  await page.goto('/email-check/');
+  await page.fill('#ec-domain', input);
+  await page.click('#ec-form button[type="submit"]');
+  await expect(page.locator('#ec-results')).not.toHaveAttribute('aria-busy', 'true');
+  await expect(page.locator('#ec-results .ec-summary')).toBeVisible();
+  return page.locator('#ec-results');
+}
+
+const events = (page) =>
+  page.evaluate(() => window.dataLayer.map((a) => Array.from(a)).filter((a) => a[0] === 'event'));
+
+const GOOGLE_MX = { MX: ['1 smtp.google.com.'] };
+
+test('email check: no SPF and no DMARC show both faults, free fixes and the Stripe link', async ({ page }) => {
+  const results = await check(page, { 'example.com': { TXT: ['google-site-verification=x'], ...GOOGLE_MX }, '_dmarc.example.com': { TXT: 'NX' } }, 'https://www.Example.com/contact');
+  await expect(results).toContainText('Checked: example.com');
+  await expect(results).toContainText('No SPF record found at example.com.');
+  await expect(results).toContainText('List every service that sends mail as your domain. A record that leaves one out can stop real mail.');
+  await expect(results).toContainText('v=spf1 include:_spf.google.com ~all');
+  await expect(results).toContainText('No DMARC record found at _dmarc.example.com.');
+  await expect(results).toContainText('v=DMARC1; p=none');
+  await expect(results).toContainText('it changes nothing about how your mail is delivered');
+  await expect(results).toContainText('5,000 or more messages a day');
+  await expect(results.locator('a[href="https://support.google.com/a/answer/81126"]')).toBeVisible();
+  await expect(results).toContainText('DKIM cannot be fully checked from outside: each service picks its own selector name, which is not public.');
+  await expect(results).not.toContainText(/spam|rejected|broken/i);
+  await expect(page.locator(`a[href^="${STRIPE_49}"]`)).toHaveText('Fix my domain for $49');
+});
+
+test('email check: two SPF records show one merged record', async ({ page }) => {
+  const results = await check(page, {
+    'example.com': { TXT: ['v=spf1 include:_spf.google.com ~all', 'v=spf1 include:servers.mcsv.net -all'], ...GOOGLE_MX },
+    '_dmarc.example.com': { TXT: ['v=DMARC1; p=none'] },
+  }, 'example.com');
+  await expect(results).toContainText('2 SPF records found at example.com');
+  await expect(results.locator('.ec-fix')).toContainText('v=spf1 include:_spf.google.com include:servers.mcsv.net ~all');
+  await expect(results).toContainText('delete both old records');
+});
+
+test('email check: more than 10 lookups lists each include with its cost', async ({ page }) => {
+  const zone = { 'example.com': { TXT: ['v=spf1 a mx include:s.example.net include:s.example.net include:b.example.net ~all'] }, '_dmarc.example.com': { TXT: ['v=DMARC1; p=none'] } };
+  zone['s.example.net'] = { TXT: ['v=spf1 include:l.example.net -all'] };
+  zone['l.example.net'] = { TXT: ['v=spf1 ip4:1.1.1.1 -all'] };
+  zone['b.example.net'] = { TXT: ['v=spf1 a ptr mx exists:x.example.net -all'] };
+  const results = await check(page, zone, 'example.com');
+  await expect(results).toContainText('This record needs 11 DNS lookups. The limit is 10');
+  await expect(results.locator('.ec-lookups tbody tr')).toHaveCount(5);
+  await expect(results.locator('.ec-lookups')).toContainText('include:b.example.net');
+  await expect(results).toContainText('move one sender');
+});
+
+test('email check: two DMARC records are a fault', async ({ page }) => {
+  const results = await check(page, { 'example.com': { TXT: ['v=spf1 -all'] }, '_dmarc.example.com': { TXT: ['v=DMARC1; p=none', 'v=DMARC1; p=reject'] } }, 'example.com');
+  await expect(results).toContainText('2 DMARC records found at _dmarc.example.com. Receivers ignore DMARC when there is more than one.');
+});
+
+test('email check: failed lookups say "could not check", never "no record"', async ({ page }) => {
+  const results = await check(page, { 'example.com': { TXT: 'FAIL', MX: 'FAIL' }, '_dmarc.example.com': { TXT: 'FAIL' } }, 'example.com');
+  await expect(results.locator('.ec-block').first()).toContainText('We could not check this.');
+  await expect(results).not.toContainText('No SPF record');
+  await expect(results).not.toContainText('No DMARC record');
+  expect((await events(page)).find((e) => e[1] === 'email_check_run')[2]).toEqual({ result_category: 'error' });
+});
+
+test('email check: a domain that does not exist', async ({ page }) => {
+  const results = await check(page, { 'nope-example.com': { TXT: 'NX', MX: 'NX' } }, 'nope-example.com');
+  await expect(results).toContainText('This domain does not exist.');
+});
+
+test('email check: a clean domain says no fault of the four kinds, nothing to pay', async ({ page }) => {
+  const results = await check(page, { 'example.com': { TXT: ['v=spf1 include:_spf.google.com ~all'], ...GOOGLE_MX }, '_spf.google.com': { TXT: ['v=spf1 ip4:1.2.3.0/24 ~all'] }, '_dmarc.example.com': { TXT: ['v=DMARC1; p=none'] } }, 'jane@example.com');
+  await expect(results).toContainText('We found no fault of the four kinds this page checks');
+  await expect(results).toContainText('You do not need to pay us for these.');
+  await expect(results).toContainText('p=none: monitoring only');
+});
+
+test('email check: record text is shown as text, never run as HTML', async ({ page }) => {
+  let dialog = false;
+  page.on('dialog', (d) => { dialog = true; d.dismiss(); });
+  const evil = 'v=spf1 include:<img src=x onerror=alert(1)>.example.net ~all';
+  const results = await check(page, { 'example.com': { TXT: [evil, 'v=spf1 -all'] }, '_dmarc.example.com': { TXT: ['v=DMARC1; p=<b>bold</b><script>alert(2)</script>'] } }, 'example.com');
+  await expect(results).toContainText(evil);
+  await expect(results).toContainText('<script>alert(2)</script>');
+  expect(await results.locator('img, script, b').count()).toBe(0);
+  expect(dialog).toBe(false);
+});
+
+test('email check: bad input gets a clear message and no lookup', async ({ page }) => {
+  let lookups = 0;
+  await page.route(/dns\.google|cloudflare-dns\.com/, (route) => { lookups++; return route.abort(); });
+  await page.goto('/email-check/');
+  await page.fill('#ec-domain', 'not a domain');
+  await page.click('#ec-form button[type="submit"]');
+  await expect(page.locator('#ec-results .ec-error')).toContainText('does not look like a domain');
+  expect(lookups).toBe(0);
+});
+
+test('email check: analytics get only a category, the domain stays out of the URL and storage', async ({ page }) => {
+  const results = await check(page, { 'secret-example.com': { TXT: ['v=spf1 -all'] }, '_dmarc.secret-example.com': { TXT: 'NX' } }, 'secret-example.com');
+  await expect(results).toContainText('No DMARC record');
+  const run = (await events(page)).filter((e) => e[1] === 'email_check_run');
+  expect(run).toEqual([['event', 'email_check_run', { result_category: 'dmarc_missing' }]]);
+  expect(JSON.stringify(await page.evaluate(() => window.dataLayer.map((a) => Array.from(a))))).not.toContain('secret-example');
+  expect(page.url()).not.toContain('secret');
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, '']);
+
+  await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()));
+  await page.locator(`a[href^="${STRIPE_49}"]`).click();
+  const checkout = (await events(page)).filter((e) => e[1] === 'begin_checkout');
+  expect(checkout).toHaveLength(1);
+  expect(checkout[0][2]).toMatchObject({ currency: 'USD', value: 49 });
+});
+
+test('email check: form and result area are in the first screen at 390px, menu works', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await stubDns(page, {});
+  await page.goto('/email-check/');
+  for (const sel of ['h1', '#ec-domain', '#ec-form button', '#ec-results']) {
+    const box = await page.locator(sel).boundingBox();
+    expect(box.y, sel).toBeLessThan(844);
+  }
+  const button = page.locator('.site-header .menu-button');
+  await button.click();
+  await expect(page.locator('#site-nav')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#site-nav')).toBeHidden();
 });

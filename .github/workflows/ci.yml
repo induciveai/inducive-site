@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build blog
         run: node scripts/build.mjs
+      - name: Unit tests (email checker, offline)
+        run: node --test smoke/unit/email-check-core.unit.mjs
       - name: Install smoke deps
         working-directory: smoke
         run: npm ci
