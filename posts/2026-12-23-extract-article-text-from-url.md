@@ -11,7 +11,7 @@ offer: pipfeed
 
 To get the article text from a URL, fetch the HTML yourself, then run a content extractor over it: [Mozilla Readability](https://github.com/mozilla/readability) with [jsdom](https://github.com/jsdom/jsdom) in Node.js, or [trafilatura](https://trafilatura.readthedocs.io/en/latest/) in Python. Both are free and run on your own machine. Neither one runs the page's JavaScript.
 
-I ran both on live article pages on 23 December 2026, along with [PipFeed](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=extract-article-text), our own paid extraction API. The free libraries did as well or better on the things I counted.
+I ran both on live article pages on 23 December 2026, along with [PipFeed](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=extract-article-text), our own paid extraction API. Readability did as well or better than PipFeed on both counts. trafilatura returned more dates but found fewer paragraphs.
 
 ## Node.js: Mozilla Readability and jsdom
 
@@ -148,7 +148,7 @@ Part of the real reply, with long values cut:
   "title": "Highlights from Git 2.98",
   "author": "Elijah Newren",
   "date": "2026-12-21T17:30:16.000Z",
-  "length": "16993",
+  "length": 16993,
   "text": "The open source Git project just released Git 2.98. The release includes ...",
   "markdown": "The open source Git project just [released Git 2.98](...)"
 }

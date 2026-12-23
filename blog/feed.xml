@@ -18,7 +18,7 @@
       <category>python</category>
       <description>In Node.js, fetch the page, load it into jsdom and run Mozilla Readability. In Python, use trafilatura. Tested code, results and limits.</description>
       <content:encoded><![CDATA[<p>To get the article text from a URL, fetch the HTML yourself, then run a content extractor over it: <a href="https://github.com/mozilla/readability" rel="noopener">Mozilla Readability</a> with <a href="https://github.com/jsdom/jsdom" rel="noopener">jsdom</a> in Node.js, or <a href="https://trafilatura.readthedocs.io/en/latest/" rel="noopener">trafilatura</a> in Python. Both are free and run on your own machine. Neither one runs the page&#39;s JavaScript.</p>
-<p>I ran both on live article pages on 23 December 2026, along with <a href="https://api.market/store/pipfeed/parse?utm_source=inducive-blog&amp;utm_medium=article&amp;utm_campaign=extract-article-text" rel="noopener">PipFeed</a>, our own paid extraction API. The free libraries did as well or better on the things I counted.</p>
+<p>I ran both on live article pages on 23 December 2026, along with <a href="https://api.market/store/pipfeed/parse?utm_source=inducive-blog&amp;utm_medium=article&amp;utm_campaign=extract-article-text" rel="noopener">PipFeed</a>, our own paid extraction API. Readability did as well or better than PipFeed on both counts. trafilatura returned more dates but found fewer paragraphs.</p>
 <h2 id="nodejs-mozilla-readability-and-jsdom">Node.js: Mozilla Readability and jsdom</h2>
 <p>Readability is the library behind Firefox Reader View. It needs a DOM, which Node does not have, so jsdom provides one.</p>
 <pre data-lang="shell"><code class="language-bash">npm install @mozilla/readability jsdom</code></pre>
@@ -112,7 +112,7 @@ def extract(url):
   &quot;title&quot;: &quot;Highlights from Git 2.98&quot;,
   &quot;author&quot;: &quot;Elijah Newren&quot;,
   &quot;date&quot;: &quot;2026-12-21T17:30:16.000Z&quot;,
-  &quot;length&quot;: &quot;16993&quot;,
+  &quot;length&quot;: 16993,
   &quot;text&quot;: &quot;The open source Git project just released Git 2.98. The release includes ...&quot;,
   &quot;markdown&quot;: &quot;The open source Git project just [released Git 2.98](...)&quot;
 }</code></pre>
