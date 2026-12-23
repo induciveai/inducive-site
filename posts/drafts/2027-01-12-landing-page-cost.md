@@ -55,13 +55,15 @@ These are our service and five others that post a price and a turnaround on thei
 What each page states about timing, words, changes and refunds:
 
 - **[WeBuildYours](https://webuildyours.com/):** 48 hours. Writes the words if you want. 2 revision rounds. Full refund before work starts, half during the build.
-- **[Fast & Simple Studio](https://fastsimple.studio/):** 1 to 2 business days. Copy included. 1 design round and 1 build round. Full refund only before design starts.
-- **[All the Possibles](https://allthepossibles.com/rebuild):** 48 hours from your copy and assets. You supply the words. 1 round. Full refund if late.
-- **[Landing Lab](https://landinglab.net/):** 48 hours. Copy included. 30 days of revisions. 7-day money-back guarantee.
+- **[Fast & Simple Studio](https://fastsimple.studio/):** 1 to 2 business days. Copy included. 1 design round and 1 build round. Full refund only before design starts. Hosting and domain fees not included (its FAQ says Webflow site plans usually start from around $14 a month).
+- **[All the Possibles](https://allthepossibles.com/rebuild):** Rebuilds a page you already have, 48 hours from your copy and assets. You supply the words. 1 round. You get a hosted preview and a zip of the code, not a page live at your address; ongoing hosting is not included. Full refund if late.
+- **[Landing Lab](https://landinglab.net/):** 48 hours. Copy included. 30 days of revisions. 7-day money-back guarantee [if you are not satisfied after a reasonable revision attempt](https://landinglab.net/terms).
 - **[Inducive](/sprint/):** 48 hours from a complete brief. Copy included. 1 round. Full refund if late.
 - **[Shipday Studio](https://shipdaystudio.com/services/landing-page-design/):** 48 hours. Copy included. 1 round. Domain and hosting fees not included.
 
-If you already have good copy and only need it to look right, All the Possibles costs $100 less than we do. If price matters most, WeBuildYours is $199 less than we are and includes one more revision round.
+If you already have a page with good copy and only need it to look right, All the Possibles rebuilds it for $100 less than we charge, and you put it live yourself.
+
+If price matters most, WeBuildYours is $199 less than we are and includes one more revision round. The difference you can check is the refund. [WeBuildYours' terms](https://webuildyours.com/terms) give a full refund before work starts, 50% during the build and none after delivery, and we found no refund for lateness in them. We refund the full $299 if there is no live page within 48 hours of your complete brief.
 
 ## Is it cheaper to build it yourself?
 
@@ -81,7 +83,7 @@ Count all of it: choosing a template, writing the headline, finding photos, fixi
 
 ## What should you check before you pay anyone?
 
-1. **Who writes the words?** A cheap price often assumes you supply them.
+1. **Who writes the words?** Some prices assume you supply them.
 2. **When does the clock start?** Usually when your brief or assets arrive, not when you pay.
 3. **Is it live at your address?** A preview link or a design file is not a page customers can reach.
 4. **Who owns the domain and the files?** Register the domain in your own name.
