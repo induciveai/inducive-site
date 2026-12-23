@@ -4,6 +4,7 @@
 
 ## Services
 - [Lead Response](https://inducive.ai/lead-response/): drafts a reply to a written enquiry, for you to send. Demo today. $1,500 setup + $299/month.
+- [Company lists](https://inducive.ai/company-lists/): 100 companies that match who you want to reach, each with a link that proves the match. $99 once, first 10 rows free.
 - [Landing Page Sprint](https://inducive.ai/sprint/): one-page site in 48 hours, $299. Extra pages $99 each.
 - [Landing Page Copy & Structure Template](https://buy.stripe.com/8x2dR96pYcVZ6JA13heZ201): prompts, formulas and a skeleton to write your own page, $19.
 - [Free landing page templates](https://inducive.ai/templates/): six demo pages, MIT licence.

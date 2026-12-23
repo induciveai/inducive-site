@@ -25,6 +25,7 @@ const pages = [
   '/work/law-firm/',
   '/templates/',
   '/everything/',
+  '/company-lists/',
 ];
 
 const viewports = [
@@ -150,4 +151,41 @@ test('outbound clicks are tagged and sent to GA4; internal links are not', async
   }
   const internal = await page.$$eval('a[href^="/"]', (links) => links.map((a) => a.getAttribute('href')));
   expect(internal.filter((h) => h.includes('utm_'))).toEqual([]);
+});
+
+test('company lists page shows three real sample lists of 5 rows', async ({ page }) => {
+  await page.goto('/company-lists/');
+  const html = await page.content();
+  expect(html).not.toContain('{{');
+  const lists = page.locator('#samples .cl-sample');
+  await expect(lists).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    const rows = lists.nth(i).locator('.cl-sample__row');
+    await expect(rows).toHaveCount(5);
+    for (let j = 0; j < 5; j++) {
+      const row = rows.nth(j);
+      const proof = row.locator('a', { hasText: 'Proof' });
+      await expect(proof).toHaveCount(1);
+      expect(await proof.getAttribute('href')).toMatch(/^https:\/\/[^\s]+$/);
+      await expect(row).toContainText(/Checked \S/);
+    }
+  }
+});
+
+test('free rows mailto clicks send free_rows_click to GA4', async ({ page, context }) => {
+  await context.route(/^https:\/\//, (route) => route.abort());
+  await page.goto('/company-lists/');
+  await page.evaluate(() => {
+    window.__events = [];
+    window.gtag = (...args) => window.__events.push(args);
+    document.addEventListener('click', (e) => e.preventDefault());
+  });
+  const free = page.locator('main a[href^="mailto:bosun@inducive.ai?subject=10%20free%20rows"]');
+  await expect(free).toHaveCount(2);
+  await free.first().click();
+  await page.locator('main a[href^="https://buy.stripe.com/cNi3cvcOmcVZ5FwdQ3eZ205"]').first().click();
+  await page.locator('main a[href="mailto:bosun@inducive.ai"]').click();
+  const events = await page.evaluate(() => window.__events.map((e) => [e[1], e[2]]));
+  expect(events.map((e) => e[0])).toEqual(['free_rows_click', 'outbound_click']);
+  expect(events[1][1].destination).toBe('buy.stripe.com');
 });

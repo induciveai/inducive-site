@@ -93,3 +93,18 @@
   document.addEventListener("click", track);
   document.addEventListener("auxclick", track);
 })();
+
+(() => {
+  const isFreeRows = (link) => /^mailto:bosun@inducive\.ai\?subject=10%20free%20rows(&|$)/i.test(link.getAttribute("href") || "");
+  const track = (event) => {
+    if (event.type === "auxclick" && event.button !== 1) return;
+    const link = event.target.closest("a[href^='mailto:']");
+    if (!link || !isFreeRows(link) || typeof window.gtag !== "function") return;
+    window.gtag("event", "free_rows_click", {
+      link_url: link.href,
+      page_path: window.location.pathname,
+    });
+  };
+  document.addEventListener("click", track);
+  document.addEventListener("auxclick", track);
+})();
