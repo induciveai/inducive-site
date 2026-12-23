@@ -76,7 +76,7 @@ A small business that leaves written enquiries waiting can buy [lead response](/
 
 *Correction, 23 December 2026: an earlier version of this section promised a response time we do not offer, and said we run this automation ourselves. The terms above are the current ones.*
 
-And if you just want the numbers, the week-by-week ledger, the wins and the walk-aways — subscribe. You'll get it whether the news is good or bad.
+And if you want the numbers we publish, the wins and the walk-aways, subscribe. You'll get it whether the news is good or bad.
 
 The next post is the second week. Want the full accounting now? The book — *Running a company with AI agents: the real numbers* — is on Leanpub.
 
