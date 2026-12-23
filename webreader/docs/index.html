@@ -138,7 +138,7 @@
             <tr><td><code>published_at</code></td><td>string | null</td><td>ISO 8601 timestamp when the page declares one</td></tr>
             <tr><td><code>image</code></td><td>string | null</td><td>Main / hero image URL when the page declares one</td></tr>
             <tr><td><code>description</code></td><td>string | null</td><td>Meta description or <code>og:description</code> when present</td></tr>
-            <tr><td><code>markdown</code></td><td>string</td><td>The main article as Markdown: headings, links, lists, code blocks and tables preserved; nav, ads and boilerplate removed</td></tr>
+            <tr><td><code>markdown</code></td><td>string</td><td>The main content as Markdown, with headings, links, lists, code blocks and tables; navigation, ads and most boilerplate removed. See the <a href="#errors">limits</a> for what can be lost</td></tr>
             <tr><td><code>word_count</code></td><td>integer</td><td>Words in the extracted Markdown</td></tr>
           </tbody>
         </table>
@@ -221,6 +221,9 @@ console.log(page.title, "—", page.word_count, "words");
         <li>One URL per request. No batch endpoint yet.</li>
         <li>Public pages only. Login, paywall, or aggressive bot protection may return an upstream error.</li>
         <li>WebReader fetches and parses the HTML; it does not run a headless browser. Content that only appears after JavaScript runs may come back thin.</li>
+        <li>Some headings and sections are dropped when their HTML class or id contains a word such as "pagination", "cookie", "search", "login" or "header". On 23 December 2026, Django's pagination docs page returned only its title.</li>
+        <li>Every <code>.dev</code> address (for example go.dev), and cloudflare.com with its subdomains (including the Cloudflare docs), is refused with a 403.</li>
+        <li>Code blocks and tables inside list items, and code blocks inside table cells, lose their layout and come back as one line. Nested list items are joined into their parent line.</li>
         <li>Typical response under 1 second; very large pages take longer.</li>
         <li>Rate limit: 10 requests per second per customer by default (the plan's TPS). Raise it on request.</li>
       </ul>

@@ -147,7 +147,7 @@
             <tr><td><code>published_at</code></td><td>ISO 8601 timestamp when declared</td></tr>
             <tr><td><code>image</code></td><td>Main / hero image URL when declared</td></tr>
             <tr><td><code>description</code></td><td>Meta description or <code>og:description</code></td></tr>
-            <tr><td><code>markdown</code></td><td>The main article as Markdown — headings, links, lists, code and tables kept; nav, ads and boilerplate removed</td></tr>
+            <tr><td><code>markdown</code></td><td>The main content as Markdown, with headings, links, lists, code blocks and tables; navigation, ads and most boilerplate removed. <a href="/webreader/docs/#errors">Some content can be lost</a></td></tr>
             <tr><td><code>word_count</code></td><td>Words in the extracted Markdown</td></tr>
           </tbody>
         </table>
@@ -196,6 +196,7 @@
             <li>Read pages behind a login, paywall, or aggressive bot protection</li>
             <li>Take a PDF — point it at an HTML URL</li>
             <li>Batch URLs — one URL per request for now</li>
+            <li>Keep every section and layout, or fetch <code>.dev</code> and cloudflare.com addresses: see the <a href="/webreader/docs/#errors">limits</a></li>
           </ul>
         </article>
       </div>
