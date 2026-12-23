@@ -27,6 +27,16 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://inducive.ai/working-files-kit/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inducive.ai/working-files-kit/sample/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://inducive.ai/templates/</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
