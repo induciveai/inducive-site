@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { signup } from '../../worker/signup.js';
+import { createHash } from 'node:crypto';
+import { admin, signup } from '../../worker/signup.js';
 
 function fakeEnv({ fail = false, allow = true } = {}) {
   const rows = [];
@@ -50,4 +51,19 @@ test('drops bots, other origins, other methods and floods', async () => {
 
 test('reports a storage failure as a failure', async () => {
   assert.equal((await signup(post({ email: 'a@example.com' }), fakeEnv({ fail: true }))).status, 500);
+});
+
+test('count and delete need the token', async () => {
+  const calls = [];
+  const env = {
+    SIGNUP_ADMIN_SHA256: createHash('sha256').update('right').digest('hex'),
+    DB: { prepare: (sql) => ({ bind: (...values) => ({ first: async () => ({ counted: 2, internal: 1 }), run: async () => { calls.push(values); return { meta: { changes: 1 } }; } }) }) },
+  };
+  const call = (method, token, body) =>
+    admin(new Request('https://inducive.ai/api/cross-stitch/signups', { method, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body }), env);
+  assert.equal((await call('GET', 'wrong')).status, 401);
+  assert.equal((await call('DELETE', '', '{"email":"a@example.com"}')).status, 401);
+  assert.deepEqual(await (await call('GET', 'right')).json(), { ok: true, counted: 2, internal: 1 });
+  assert.deepEqual(await (await call('DELETE', 'right', '{"email":"A@example.com"}')).json(), { ok: true, deleted: 1 });
+  assert.deepEqual(calls, [['a@example.com', 'cross-stitch']]);
 });

@@ -16,6 +16,28 @@ async function readJson(request) {
   }
 }
 
+async function sha256(text) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export async function admin(request, env) {
+  const token = (request.headers.get('authorization') || '').replace(/^Bearer /, '');
+  if (!token || (await sha256(token)) !== env.SIGNUP_ADMIN_SHA256) return reply(401, { ok: false });
+  if (request.method === 'GET') {
+    const row = await env.DB.prepare('SELECT COALESCE(SUM(internal = 0), 0) AS counted, COALESCE(SUM(internal = 1), 0) AS internal FROM signups WHERE list = ?1').bind(LIST).first();
+    return reply(200, { ok: true, counted: row.counted, internal: row.internal });
+  }
+  if (request.method === 'DELETE') {
+    const body = await readJson(request);
+    const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
+    if (!email) return reply(400, { ok: false, error: 'email' });
+    const { meta } = await env.DB.prepare('DELETE FROM signups WHERE email = ?1 AND list = ?2').bind(email, LIST).run();
+    return reply(200, { ok: true, deleted: meta.changes });
+  }
+  return reply(405, { ok: false, error: 'method' });
+}
+
 export async function signup(request, env) {
   if (request.method !== 'POST') return reply(405, { ok: false, error: 'method' });
   const url = new URL(request.url);
