@@ -297,7 +297,11 @@ const FAULT_WORDS = {
 };
 
 function summary(result) {
-  const faults = result.faults.map((f) => FAULT_WORDS[f]);
+  const lk = result.spf?.lookups;
+  const loopOnly = lk && lk.loop.length && lk.count <= LOOKUP_LIMIT;
+  const faults = result.faults.map((f) =>
+    f === "spf_too_many_lookups" && loopOnly ? "an SPF record that includes itself in a loop" : FAULT_WORDS[f]
+  );
   if (faults.length) {
     return el("p", "ec-summary", `${faults.length === 1 ? "One fault" : `${faults.length} faults`} found: ${faults.join("; ")}. Each has a free fix below.`);
   }

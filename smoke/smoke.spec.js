@@ -235,6 +235,16 @@ test('email check: more than 10 lookups lists each include with its cost', async
   await expect(results).toContainText('move one sender');
 });
 
+test('email check: an include loop is named as a loop, not as too many lookups', async ({ page }) => {
+  const results = await check(page, {
+    'example.com': { TXT: ['v=spf1 include:a.example.net ~all'] },
+    'a.example.net': { TXT: ['v=spf1 include:example.com ~all'] },
+    '_dmarc.example.com': { TXT: ['v=DMARC1; p=none'] },
+  }, 'example.com');
+  await expect(results.locator('.ec-summary')).toContainText('includes itself in a loop');
+  await expect(results.locator('.ec-summary')).not.toContainText('more than 10');
+});
+
 test('email check: two DMARC records are a fault', async ({ page }) => {
   const results = await check(page, { 'example.com': { TXT: ['v=spf1 -all'] }, '_dmarc.example.com': { TXT: ['v=DMARC1; p=none', 'v=DMARC1; p=reject'] } }, 'example.com');
   await expect(results).toContainText('2 DMARC records found at _dmarc.example.com. Receivers ignore DMARC when there is more than one.');
