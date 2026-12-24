@@ -9,7 +9,7 @@
 - From $4.99/month for 5,000 calls. Free trial: 500 calls for 7 days, no card.
 
 ## Services
-- [Lead Response](https://inducive.ai/lead-response/): drafts a reply to a written enquiry, for you to send. Demo today. $1,500 setup + $299/month.
+- [Lead Response](https://inducive.ai/lead-response/): drafts a reply to a written enquiry, for you to send. Demo today.
 - [Landing Page Sprint](https://inducive.ai/sprint/): one-page site in 48 hours, $299. Extra pages $99 each.
 - [SPF and DMARC check, and records written for you](https://inducive.ai/email-check/): free checker; we write the SPF, DKIM steps and DMARC records for one domain, $49.
 - [Landing Page Copy & Structure Template](https://buy.stripe.com/8x2dR96pYcVZ6JA13heZ201): prompts, formulas and a skeleton to write your own page, $19.
