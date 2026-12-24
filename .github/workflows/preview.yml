@@ -20,8 +20,9 @@ jobs:
         run: node scripts/stage.mjs
       - name: Compute preview alias
         id: alias
+        env:
+          BRANCH: ${{ github.head_ref }}
         run: |
-          BRANCH="${{ github.head_ref }}"
           SLUG=$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')
           [ -z "$SLUG" ] && SLUG="preview"
           case "$SLUG" in [0-9]*) SLUG="pr-$SLUG";; esac
