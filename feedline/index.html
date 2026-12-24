@@ -11,13 +11,13 @@
     gtag('js', new Date());
     gtag('config', 'G-Z2FFBD9T5H', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
   </script>
-  <title>Feedline — batch article + feed extraction API for newsletters and RAG</title>
-  <meta name="description" content="Feedline turns a list of article URLs, or a whole RSS/Atom/JSON feed, into clean full-text Markdown plus title, author, date and image in one call. Free trial 250 articles; paid plans from $19/month.">
+  <title>Feedline: RSS and feed to full-text article API</title>
+  <meta name="description" content="Send a feed or a list of links, get each article in full as Markdown with title, author, date and image. 250 free articles for 7 days, no card. From $19 a month.">
   <link rel="canonical" href="https://inducive.ai/feedline/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inducive">
-  <meta property="og:title" content="Feedline — batch article + feed extraction API">
-  <meta property="og:description" content="Batch article extraction + RSS/Atom/JSON-Feed ingestion for newsletter and feed pipelines. One call returns full-text Markdown plus metadata. Free trial 250 articles; from $19/month.">
+  <meta property="og:title" content="Feedline: RSS and feed to full-text article API">
+  <meta property="og:description" content="Whole feeds into full articles in one call. 250 free articles for 7 days, no card. From $19 a month.">
   <meta property="og:url" content="https://inducive.ai/feedline/">
   <!-- chrome:head -->
   <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -62,7 +62,7 @@
           "highPrice": "99",
           "offerCount": 4,
           "offers": [
-            { "@type": "Offer", "name": "Free trial", "price": "0", "priceCurrency": "USD", "description": "250 articles, one-time" },
+            { "@type": "Offer", "name": "Free trial", "price": "0", "priceCurrency": "USD", "description": "250 articles once, in 7 days" },
             { "@type": "Offer", "name": "Starter", "price": "19", "priceCurrency": "USD", "description": "15,000 articles per month" },
             { "@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD", "description": "50,000 articles per month" },
             { "@type": "Offer", "name": "Business", "price": "99", "priceCurrency": "USD", "description": "120,000 articles per month" }
@@ -111,23 +111,18 @@
     <section class="wrap page-hero" aria-labelledby="hero-title">
       <div class="page-hero__intro">
         <p class="page-hero__meta"><span class="status">Live on api.market</span><span class="io"><span>feed</span><span class="io__to"><span class="visually-hidden">to</span></span><span>full text</span></span></p>
-        <h1 id="hero-title">Batch articles and whole feeds into clean Markdown, in one call.</h1>
-        <p class="lede">
-          Feedline turns a list of article URLs — or a whole RSS, Atom or JSON feed —
-          into full-text Markdown plus structured metadata (title, author, published
-          date, main image, description) in one call. No LLM in the request path, so
-          the text is the article's own words and the cost per article is tiny.
-        </p>
-        <p class="hero-price">250 free articles, no card. Then from $19 a month for 15,000 articles.</p>
+        <h1 id="hero-title">Whole feeds into full articles, in one call.</h1>
+        <p class="lede">Send Feedline an RSS, Atom or JSON feed, or a list of article links. Get back each article in full as Markdown, with title, author, date and image.</p>
+        <p class="hero-price">250 free articles for 7 days, no card. Then from $19 a month for 15,000.</p>
         <div class="hero-actions">
-          <a href="https://api.market/store/inducive/feedline" class="btn btn-large" rel="nofollow">Get it on api.market</a>
-          <a href="#examples">See the curl examples</a>
+          <a href="https://api.market/store/inducive/feedline" class="btn btn-large" rel="nofollow">Start the free trial</a>
+          <a href="#examples">See the two endpoints</a>
         </div>
       </div>
 
-      <figure class="exchange page-hero__figure" aria-label="A Feedline feed call and the shape of its reply">
+      <figure class="exchange page-hero__figure" aria-label="A real Feedline feed call and its reply">
         <div class="exchange__request">
-          <p class="exchange__label"><span>Request: one feed</span></p>
+          <p class="exchange__label"><span>Request: a real call, 24 December 2026</span><a href="#examples">Both endpoints</a></p>
 <pre tabindex="0"><code><span class="c-cmd">curl</span> -X POST \
   https://prod.api.market/api/v1/inducive/feedline/feed \
   -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
@@ -135,33 +130,64 @@
   -d <span class="c-str">'{"feeds":["https://github.blog/feed/"]}'</span></code></pre>
         </div>
         <div class="exchange__wire">
-          <p>Up to 10 feeds and 50 items per feed in one call</p>
-          <p class="exchange__fine">RSS 2.0, Atom and JSON Feed</p>
+          <p>One feed in, 10 full articles back</p>
+          <p class="exchange__fine">Up to 10 feeds and 50 items per feed in a call</p>
         </div>
         <div class="exchange__reply">
-          <p class="exchange__label"><span>Reply shape (JSON), from the docs below, values cut</span></p>
-<pre><code><span class="ln">{</span><span class="ln">  <span class="c-key">"feeds"</span>: [</span><span class="ln ln--2">    {<span class="c-key">"feed"</span>: <span class="c-str">"https://github.blog/feed/"</span>, <span class="c-key">"title"</span>: <span class="c-str">"The GitHub <span class="nw">Blog"</span></span>, <span class="c-key">"item_count"</span>: <span class="c-str"><span class="nw">10</span></span><span class="nw">}</span></span><span class="ln">  ],</span><span class="ln">  <span class="c-key">"articles"</span>: [</span><span class="ln ln--2">    {<span class="c-key">"url"</span>: <span class="c-str">"…"</span>, <span class="c-key">"title"</span>: <span class="c-str">"…"</span>, <mark class="redmark"><span class="c-key">"full_text"</span>: <span class="c-str">true</span></mark>, <span class="nw">…}</span></span><span class="redline-note"><code>full_text</code> is <code>false</code> when only the feed's own summary was available. Those items are not billed.</span><span class="ln">  ],</span><span class="ln">  <span class="c-key">"articles_count"</span>: <span class="c-str">10</span>,</span><span class="ln">  <span class="c-key">"errors"</span>: []</span><span class="ln">}</span></code></pre>
+          <p class="exchange__label"><span>Reply (JSON), first article, long values cut</span></p>
+<pre><code><span class="ln">{</span><span class="ln"><span class="c-key">"feeds"</span>: [{<span class="c-key">"title"</span>: <span class="c-str">"The GitHub Blog"</span>, <span class="c-key">"item_count"</span>: <span class="c-str">10</span>}],</span><span class="ln"><span class="c-key">"articles"</span>: [{</span><span class="ln ln--2"><span class="c-key">"title"</span>: <span class="c-str">"What if your data analytics agent can learn in between requests?"</span>,</span><span class="ln ln--2"><span class="c-key">"author"</span>: <span class="c-str">"Tobias Tschuemperlin"</span>,</span><span class="ln ln--2"><span class="c-key">"published_at"</span>: <span class="c-str">"2026-12-22T16:00:00.000Z"</span>,</span><span class="ln ln--2"><span class="c-key">"description"</span>: <span class="c-str">"This is a first step toward a self-improving analytics agent."</span>,</span><span class="ln ln--2"><span class="c-key">"markdown"</span>: <span class="c-str">"# What if your data analytics agent can learn in between requests? …"</span>,</span><span class="ln ln--2"><span class="c-key">"word_count"</span>: <span class="c-str">1326</span>,</span><span class="ln ln--2"><span class="c-key">"full_text"</span>: <span class="c-str">true</span></span><span class="ln">}, …],</span><span class="ln"><span class="c-key">"articles_count"</span>: <span class="c-str">10</span>,</span><span class="ln"><span class="c-key">"errors"</span>: []</span><span class="ln">}</span></code></pre>
         </div>
       </figure>
     </section>
 
-    <section class="wrap report" id="examples" aria-labelledby="examples-title">
+    <section class="wrap report" id="features" aria-labelledby="features-title">
       <div class="report__head">
-        <h2 id="examples-title">Endpoints and curl</h2>
-        <p class="sub">All calls go through the api.market gateway, which handles keys and billing. Send your api.market key in the <code>x-api-market-key</code> header.</p>
+        <h2 id="features-title">What one call does for you</h2>
+        <p class="sub">You skip the feed parser, the fetch queue and the clean-up.</p>
       </div>
       <div class="report__body">
-        <h3>POST /extract — turn many article URLs into one normalized article each</h3>
-        <p>Up to 50 article URLs per call.</p>
-        <figure class="code">
-          <figcaption><span>POST /extract</span></figcaption>
-          <pre tabindex="0"><code>curl -X POST https://prod.api.market/api/v1/inducive/feedline/extract \
-  -H "x-api-market-key: YOUR_API_KEY" \
-  -H "content-type: application/json" \
-  -d '{"urls":["https://github.blog/2023-11-08-the-state-of-open-source-and-ai/"]}'</code></pre>
-        </figure>
+        <ul class="ledger ledger--two">
+          <li><h3 class="ledger__name">The full article</h3><p class="ledger__line">Feeds often carry a teaser. Feedline opens each link and returns the body.</p></li>
+          <li><h3 class="ledger__name">Feed parsing included</h3><p class="ledger__line">RSS 2.0, Atom and JSON Feed go in the same way, so you write no format handling.</p></li>
+          <li><h3 class="ledger__name">Batches</h3><p class="ledger__line">Up to 10 feeds with 50 items each, or 50 article URLs, in one request.</p></li>
+          <li><h3 class="ledger__name">Fields you can sort by</h3><p class="ledger__line">Title, author, publish date, description, main image and word count.</p></li>
+          <li><h3 class="ledger__name">The author's own words</h3><p class="ledger__line">No language model rewrites the text, so nothing is added to it.</p></li>
+          <li><h3 class="ledger__name">Pay for articles you get</h3><p class="ledger__line">Failed and summary-only items are free.</p></li>
+        </ul>
+      </div>
+    </section>
 
-        <h3>POST /feed — turn an RSS/Atom/JSON feed into fully extracted items</h3>
+    <section class="wrap report" id="uses" aria-labelledby="uses-title">
+      <div class="report__head">
+        <h2 id="uses-title">What people build with it</h2>
+      </div>
+      <div class="report__body answers">
+        <div>
+          <h3>Newsletters and digests</h3>
+          <p>Merge your source feeds into one issue with full text, hero image and byline.</p>
+        </div>
+        <div>
+          <h3>Reader and read-later apps</h3>
+          <p>Show whole articles in your own design.</p>
+        </div>
+        <div>
+          <h3>Search and RAG from feeds</h3>
+          <p>Keep an index current with new posts, with title and date for citations.</p>
+        </div>
+        <div>
+          <h3>Media monitoring</h3>
+          <p>Watch publications and search the full body of each new item.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap report" id="examples" aria-labelledby="examples-title">
+      <div class="report__head">
+        <h2 id="examples-title">Two endpoints</h2>
+        <p class="sub">Send your api.market key in the <code>x-api-market-key</code> header.</p>
+      </div>
+      <div class="report__body">
+        <h3>POST /feed: every item in a feed, in full</h3>
         <p>Up to 10 feeds and 50 items per feed. RSS 2.0, Atom and JSON Feed.</p>
         <figure class="code">
           <figcaption><span>POST /feed</span></figcaption>
@@ -170,121 +196,84 @@
   -H "content-type: application/json" \
   -d '{"feeds":["https://github.blog/feed/"]}'</code></pre>
         </figure>
-      </div>
-    </section>
 
-    <section class="wrap report" id="response" aria-labelledby="response-title">
-      <div class="report__head">
-        <h2 id="response-title">What it returns</h2>
-        <p class="sub">JSON in, JSON out. Fields the page doesn't declare come back as <code>null</code>.</p>
-      </div>
-      <div class="report__body">
-        <p><code>/extract</code> returns:</p>
+        <h3>POST /extract: your own list of article URLs</h3>
+        <p>Up to 50 URLs per call.</p>
         <figure class="code">
-          <figcaption><span>/extract reply</span></figcaption>
-          <pre tabindex="0"><code>{
-  "urls_requested": 1,
-  "articles": [
-    {
-      "url": "https://github.blog/...",
-      "title": "The state of open source and AI",
-      "author": "GitHub Staff",
-      "published_at": "2023-11-08T...",
-      "image": "https://...",
-      "description": "…",
-      "markdown": "# The state of open source and AI\n\n…",
-      "word_count": 1234
-    }
-  ],
-  "articles_count": 1,
-  "errors": []
-}</code></pre>
+          <figcaption><span>POST /extract</span></figcaption>
+          <pre tabindex="0"><code>curl -X POST https://prod.api.market/api/v1/inducive/feedline/extract \
+  -H "x-api-market-key: YOUR_API_KEY" \
+  -H "content-type: application/json" \
+  -d '{"urls":["https://github.blog/2023-11-08-the-state-of-open-source-and-ai/"]}'</code></pre>
         </figure>
-        <p><code>/feed</code> additionally returns the parsed feeds and a per-article <code>full_text</code> flag:</p>
-        <figure class="code">
-          <figcaption><span>/feed reply</span></figcaption>
-          <pre tabindex="0"><code>{
-  "feeds": [ { "feed": "https://github.blog/feed/", "title": "The GitHub Blog", "item_count": 10 } ],
-  "articles": [ { "url": "…", "title": "…", "full_text": true, "…": "…" } ],
-  "articles_count": 10,
-  "errors": []
-}</code></pre>
-        </figure>
-        <p class="redline-note"><code>full_text</code> is <code>true</code> when the full article body was extracted, <code>false</code> when only the feed's own summary was available.</p>
+        <p>Each article comes back with <code>url</code>, <code>title</code>, <code>author</code>, <code>published_at</code>, <code>image</code>, <code>description</code>, <code>markdown</code> and <code>word_count</code>. <code>/feed</code> adds <code>full_text</code>, which is <code>true</code> for a full article body and <code>false</code> for the feed's own summary. A field the page does not declare is <code>null</code>.</p>
       </div>
     </section>
 
     <section class="wrap report" id="pricing" aria-labelledby="pricing-title">
       <div class="report__head">
-        <h2 id="pricing-title">Pricing</h2>
-        <p class="sub">Billed through api.market (not Stripe), per <strong>article</strong> extracted. Failed and summary-only items are free.</p>
+        <h2 id="pricing-title">Under $1.30 per 1,000 full articles</h2>
+        <p class="sub">You pay per article extracted, not per request. Billed by api.market.</p>
       </div>
       <div class="report__body">
-        <div class="table-wrap">
+        <div class="table-wrap home-pricing">
           <table class="pricing">
             <thead>
-              <tr><th>Plan</th><th>Price</th><th>Articles/mo</th><th>Effective per 1,000</th><th>Overage</th></tr>
+              <tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Articles</th><th scope="col">Per 1,000</th></tr>
             </thead>
             <tbody>
-              <tr><td>Free trial</td><td>$0</td><td>250, one-time</td><td>—</td><td>stops at quota</td></tr>
-              <tr><td>Starter</td><td>$19/mo</td><td>15,000</td><td>$1.27</td><td>$0.0015 / article</td></tr>
-              <tr><td>Pro</td><td>$49/mo</td><td>50,000</td><td>$0.98</td><td>$0.0010 / article</td></tr>
-              <tr><td>Business</td><td>$99/mo</td><td>120,000</td><td>$0.83</td><td>$0.0008 / article</td></tr>
+              <tr><td>Free trial</td><td>$0</td><td>250 once, in 7 days</td><td>$0</td></tr>
+              <tr><td>Starter</td><td>$19/mo</td><td>15,000 a month</td><td>$1.27</td></tr>
+              <tr><td>Pro</td><td>$49/mo</td><td>50,000 a month</td><td>$0.98</td></tr>
+              <tr><td>Business</td><td>$99/mo</td><td>120,000 a month</td><td>$0.83</td></tr>
+              <tr><td>Pay as you go</td><td>$0</td><td>any</td><td>$1.80</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fine">Prices set 2026-12-20. See the <a href="/webreader/">WebReader</a> API for single-URL extraction.</p>
+        <div class="home-price__notes">
+          <p>Past the monthly allowance, extra articles cost $1.50 per 1,000 on Starter, $1.00 on Pro and $0.80 on Business.</p>
+          <p>Starter is $19, about 23 minutes of a developer's time at $50 an hour, for 15,000 articles with no parser or fetch queue to run.</p>
+          <p>Run your own feeds in the trial before you pay. It needs no card.</p>
+          <div class="hero-actions">
+            <a href="https://api.market/store/inducive/feedline" class="btn btn-secondary" rel="nofollow">Start the free trial</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="wrap report" id="limits" aria-labelledby="limits-title">
+    <section class="wrap report" id="questions" aria-labelledby="questions-title">
       <div class="report__head">
-        <h2 id="limits-title">What it does and doesn't do</h2>
+        <h2 id="questions-title">Questions developers ask</h2>
       </div>
-      <div class="report__body scope">
+      <div class="report__body answers">
         <div>
-          <h3>Does</h3>
-          <ul>
-            <li>Fetch and parse <strong>server-rendered</strong> articles — blogs, docs, news, newsletters</li>
-            <li>Batch up to 50 URLs, or ingest up to 10 feeds with 50 items each, in one call</li>
-            <li>Give you the article's own words (no LLM adds or drops anything)</li>
-            <li>Support RSS 2.0, Atom and JSON Feed</li>
-          </ul>
+          <h3>Which articles does it read?</h3>
+          <p>Public articles whose text is in the page itself. Pages that need a login, a subscription, JavaScript or a bot check, and PDFs, are outside what it covers.</p>
         </div>
-        <div class="scope__not">
-          <h3>Doesn't</h3>
-          <ul>
-            <li>Run a headless browser — content that only appears after JavaScript runs may come back thin</li>
-            <li>Read pages behind a login, paywall, or aggressive bot protection</li>
-            <li>Take a PDF — point it at an article URL</li>
-          </ul>
+        <div>
+          <h3>What happens if one item fails?</h3>
+          <p>It is listed in <code>errors</code>, the rest still come back, and you are not billed for it.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="wrap report" id="use-cases" aria-labelledby="use-cases-title">
-      <div class="report__head">
-        <h2 id="use-cases-title">Use cases</h2>
-      </div>
-      <div class="report__body">
-        <ul class="ledger ledger--two">
-          <li><h3 class="ledger__name">Newsletter ingestion</h3><p class="ledger__line">Point it at your source feeds and get full-text articles, not summaries, for your own newsletter or digest.</p></li>
-          <li><h3 class="ledger__name">RAG over docs &amp; blogs</h3><p class="ledger__line">Batch-extract a corpus of article URLs into Markdown chunks for embeddings, with title and date kept for citations.</p></li>
-          <li><h3 class="ledger__name">Read-later &amp; reader apps</h3><p class="ledger__line">Turn a feed into clean full-text for a reading surface, without writing a Readability-style parser.</p></li>
-          <li><h3 class="ledger__name">Monitoring pipelines</h3><p class="ledger__line">Watch feeds, extract each new item's body, and trigger down-stream work — deterministic and cheap.</p></li>
-        </ul>
+        <div>
+          <h3>How long does a feed take?</h3>
+          <p>Items are read one after another, about one article a second per site.</p>
+        </div>
+        <div>
+          <h3>I only need single pages. Is there a simpler API?</h3>
+          <p>Yes, <a href="/webreader/">WebReader</a> takes one URL per call.</p>
+        </div>
       </div>
     </section>
 
     <section class="wrap" id="cta">
       <div class="cta-band">
         <div>
-          <h2>Try it</h2>
-          <p class="sub">The free trial gives you 250 articles — enough to test your own feeds and URLs before you pay.</p>
+          <h2>Try it on your own feeds</h2>
+          <p class="sub">250 free articles for 7 days, no card.</p>
         </div>
         <div class="hero-actions">
-          <a href="https://api.market/store/inducive/feedline" class="btn" rel="nofollow">Start on api.market</a>
-          <a href="/webreader/" class="btn btn-secondary">WebReader (single URLs)</a>
+          <a href="https://api.market/store/inducive/feedline" class="btn" rel="nofollow">Start the free trial</a>
+          <a href="/webreader/" class="btn btn-secondary">WebReader, one URL at a time</a>
         </div>
       </div>
     </section>

@@ -150,29 +150,29 @@
               <tr><td><code>published_at</code></td><td>string | null</td><td>ISO 8601 timestamp when the page declares one</td></tr>
               <tr><td><code>image</code></td><td>string | null</td><td>Main / hero image URL when the page declares one</td></tr>
               <tr><td><code>description</code></td><td>string | null</td><td>Meta description or <code>og:description</code> when present</td></tr>
-              <tr><td><code>markdown</code></td><td>string</td><td>The main content as Markdown, with headings, links, lists, code blocks and tables; navigation, ads and most boilerplate removed. See the <a href="#errors">limits</a> for what can be lost</td></tr>
+              <tr><td><code>markdown</code></td><td>string</td><td>The main content as Markdown, with headings, links, lists, code blocks and tables; navigation, ads and boilerplate removed</td></tr>
               <tr><td><code>word_count</code></td><td>integer</td><td>Words in the extracted Markdown</td></tr>
             </tbody>
           </table>
         </div>
         <p>Fields the page does not declare come back as <code>null</code>, not missing.</p>
         <h3>Example response</h3>
-        <p>Real response (Markdown truncated here for length):</p>
-        <figure class="exchange" aria-label="A WebReader request and its real response">
+        <p>A real reply from 24 December 2026, long values cut:</p>
+        <figure class="exchange" aria-label="A WebReader request and its real reply">
           <div class="exchange__request">
             <p class="exchange__label"><span>Request</span></p>
 <pre tabindex="0"><code><span class="c-cmd">curl</span> -X POST \
   https://prod.api.market/api/v1/inducive/webreader/extract \
-  -H <span class="c-str">"content-type: application/json"</span> \
   -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
-  -d <span class="c-str">'{"url":"https://en.wikipedia.org/wiki/Markdown"}'</span></code></pre>
+  -H <span class="c-str">"content-type: application/json"</span> \
+  -d <span class="c-str">'{"url":"https://github.blog/2023-11-08-the-state-of-open-source-and-ai/"}'</span></code></pre>
           </div>
           <div class="exchange__wire">
             <p>One POST through the api.market gateway</p>
           </div>
           <div class="exchange__reply">
-            <p class="exchange__label"><span>Real response (JSON), Markdown truncated</span></p>
-<pre><code><span class="ln">{</span><span class="ln">  <span class="c-key">"url"</span>: <span class="c-str">"https://en.wikipedia.org/wiki/Markdown"</span>,</span><span class="ln">  <span class="c-key">"title"</span>: <span class="c-str">"Markdown - <span class="nw">Wikipedia"</span></span>,</span><span class="ln">  <mark class="redmark"><span class="c-key">"author"</span>: null</mark>,</span><span class="ln">  <mark class="redmark"><span class="c-key">"published_at"</span>: null</mark>,</span><span class="redline-note">Not declared on this page, so <code>null</code>, not missing.</span><span class="ln">  <span class="c-key">"image"</span>: <span class="c-str">"https://en.wikipedia.org/static/images/icons/enwiki-25.svg"</span>,</span><span class="ln">  <span class="c-key">"description"</span>: null,</span><span class="ln">  <span class="c-key">"markdown"</span>: <span class="c-str">"# Markdown - Wikipedia\n\nFrom Wikipedia, the free encyclopedia\n\nPlain text markup <span class="nw">language\n\n..."</span></span>,</span><span class="ln">  <span class="c-key">"word_count"</span>: <span class="c-str">2491</span></span><span class="ln">}</span></code></pre>
+            <p class="exchange__label"><span>Reply (JSON)</span></p>
+<pre><code><span class="ln">{</span><span class="ln"><span class="c-key">"url"</span>: <span class="c-str">"https://blog.github.com/…/<span class="nw">the-state-of-open-source-and-ai/"</span></span>,</span><span class="ln"><span class="c-key">"title"</span>: <span class="c-str">"Octoverse: The state of open source and rise of AI in 2023"</span>,</span><span class="ln"><span class="c-key">"author"</span>: <span class="c-str">"Kyle Daigle"</span>,</span><span class="ln"><span class="c-key">"published_at"</span>: <span class="c-str">"2023-11-08T17:10:15.000Z"</span>,</span><span class="ln"><span class="c-key">"image"</span>: <span class="c-str">"https://blog.github.com/…/<span class="nw">github-octoverse-hero-image-2023.png"</span></span>,</span><span class="ln"><span class="c-key">"description"</span>: <span class="c-str">"In this year’s Octoverse report, we study how open source activity around AI, the cloud, and Git are changing the developer experience."</span>,</span><span class="ln"><span class="c-key">"markdown"</span>: <span class="c-str">"# Octoverse: The state of open source and rise of AI in 2023\n\nWhat does it mean for a new technology to go mainstream? …"</span>,</span><span class="ln"><span class="c-key">"word_count"</span>: <span class="c-str">5580</span></span><span class="ln">}</span></code></pre>
           </div>
         </figure>
       </div>
@@ -188,7 +188,7 @@
           <pre tabindex="0"><code>curl -X POST https://prod.api.market/api/v1/inducive/webreader/extract \
   -H "content-type: application/json" \
   -H "x-api-market-key: YOUR_API_KEY" \
-  -d '{"url":"https://en.wikipedia.org/wiki/Markdown"}'</code></pre>
+  -d '{"url":"https://github.blog/2023-11-08-the-state-of-open-source-and-ai/"}'</code></pre>
         </figure>
 
         <figure class="code">
@@ -201,7 +201,7 @@ URL = "https://prod.api.market/api/v1/inducive/webreader/extract"
 resp = requests.post(
     URL,
     headers={"x-api-market-key": API_KEY, "content-type": "application/json"},
-    json={"url": "https://en.wikipedia.org/wiki/Markdown"},
+    json={"url": "https://github.blog/2023-11-08-the-state-of-open-source-and-ai/"},
     timeout=60,
 )
 resp.raise_for_status()
@@ -219,7 +219,7 @@ const URL = "https://prod.api.market/api/v1/inducive/webreader/extract";
 const r = await fetch(URL, {
   method: "POST",
   headers: { "x-api-market-key": API_KEY, "content-type": "application/json" },
-  body: JSON.stringify({ url: "https://en.wikipedia.org/wiki/Markdown" }),
+  body: JSON.stringify({ url: "https://github.blog/2023-11-08-the-state-of-open-source-and-ai/" }),
 });
 
 if (!r.ok) throw new Error(`WebReader ${r.status}: ${await r.text()}`);
@@ -249,18 +249,16 @@ console.log(page.title, "—", page.word_count, "words");
             </tbody>
           </table>
         </div>
-        <div class="scope scope--one"><div class="scope__not">
+        <h3>What to expect</h3>
         <ul>
-          <li>One URL per request. No batch endpoint yet.</li>
-          <li>Public pages only. Login, paywall, or aggressive bot protection may return an upstream error.</li>
-          <li>WebReader fetches and parses the HTML; it does not run a headless browser. Content that only appears after JavaScript runs may come back thin.</li>
-          <li>Some headings and sections are dropped when their HTML class or id contains a word such as "pagination", "cookie", "search", "login" or "header". On 23 December 2026, Django's pagination docs page returned only its title.</li>
-          <li>Every <code>.dev</code> address (for example go.dev), and cloudflare.com with its subdomains (including the Cloudflare docs), is refused with a 403.</li>
-          <li>Code blocks and tables inside list items, and code blocks inside table cells, lose their layout and come back as one line. Nested list items are joined into their parent line.</li>
-          <li>Typical response under 1 second; very large pages take longer.</li>
-          <li>Rate limit: 10 requests per second per customer by default (the plan's TPS). Raise it on request.</li>
+          <li>One URL per request.</li>
+          <li>Public pages only, read from the HTML the server returns. JavaScript is not run.</li>
+          <li>Elements whose HTML class or id contains a word such as <code>pagination</code>, <code>cookie</code>, <code>search</code>, <code>login</code> or <code>header</code> are treated as page furniture and left out.</li>
+          <li><code>.dev</code> addresses, cloudflare.com and its subdomains return 403.</li>
+          <li>Code blocks and tables inside list items, and code blocks inside table cells, are returned on one line. Nested list items join their parent line.</li>
+          <li>A typical reply takes under 1 second.</li>
+          <li>Rate limit: 10 requests a second per customer by default.</li>
         </ul>
-        </div></div>
       </div>
     </section>
 
@@ -271,9 +269,7 @@ console.log(page.title, "—", page.word_count, "words");
       <div class="report__body">
         <div class="qa">
           <div class="qa__item"><h3>Does WebReader use an LLM?</h3><p>No. It fetches the page and extracts the main article with deterministic parsing. The output is the page's own text, so it is reproducible and cheap per call.</p></div>
-          <div class="qa__item"><h3>What does it cost?</h3><p>Free trial gives 1,000 calls. Paid plans start at $9/month for 20,000 calls ($0.45 per 1,000 pages).</p></div>
-          <div class="qa__item"><h3>Can it read JavaScript-heavy pages?</h3><p>It reads the HTML the server returns. Pages whose content only appears after scripts run may come back thin. Test your target sites on the free tier first.</p></div>
-          <div class="qa__item"><h3>Can I send a PDF?</h3><p>No, this endpoint reads web pages. Point it at an HTML URL.</p></div>
+          <div class="qa__item"><h3>What does it cost?</h3><p>The free trial gives 1,000 calls for 7 days with no card. Paid plans start at $9/month for 20,000 calls ($0.45 per 1,000 pages).</p></div>
           <div class="qa__item"><h3>Is the response cached?</h3><p>No, each call fetches the page live, so you always get the current version.</p></div>
           <div class="qa__item"><h3>What about robots.txt and terms?</h3><p>You are responsible for reading pages you're allowed to read. WebReader sends a normal fetch; it does not bypass paywalls or authentication.</p></div>
         </div>

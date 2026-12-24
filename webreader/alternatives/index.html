@@ -11,13 +11,13 @@
     gtag('js', new Date());
     gtag('config', 'G-Z2FFBD9T5H', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
   </script>
-  <title>WebReader vs Jina Reader vs Firecrawl: URL-to-Markdown readers compared</title>
-  <meta name="description" content="An honest, dated comparison of three URL-to-Markdown readers: WebReader, Jina Reader and Firecrawl. Per-1,000-pages price, free tiers, and what each does and doesn't do.">
+  <title>WebReader, Jina Reader and Firecrawl: URL-to-Markdown APIs compared</title>
+  <meta name="description" content="How three URL-to-Markdown services charge. WebReader: clean Markdown and metadata on a flat plan from $9 a month, with 1,000 free calls for 7 days.">
   <link rel="canonical" href="https://inducive.ai/webreader/alternatives/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inducive">
-  <meta property="og:title" content="WebReader vs Jina Reader vs Firecrawl">
-  <meta property="og:description" content="Three URL-to-Markdown readers compared on price per 1,000 pages, free tiers, and rendering. Prices checked 2026-12-20.">
+  <meta property="og:title" content="WebReader, Jina Reader and Firecrawl compared">
+  <meta property="og:description" content="How three URL-to-Markdown services charge, and what WebReader gives you from $9 a month.">
   <meta property="og:url" content="https://inducive.ai/webreader/alternatives/">
   <!-- chrome:head -->
   <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,7 +46,7 @@
       {
         "@type": "Article",
         "headline": "WebReader vs Jina Reader vs Firecrawl: URL-to-Markdown readers compared",
-        "description": "A dated, honest comparison of three URL-to-Markdown readers on price per 1,000 pages, free tiers and rendering.",
+        "description": "How WebReader, Jina Reader and Firecrawl charge to turn a URL into Markdown.",
         "url": "https://inducive.ai/webreader/alternatives/",
         "datePublished": "2026-12-20",
         "dateModified": "2026-12-20",
@@ -96,150 +96,56 @@
 
     <section class="hero wrap page-hero page-hero--text">
       <p class="page-hero__meta"><span class="io"><span>URL</span><span class="io__to"><span class="visually-hidden">to</span></span><span>Markdown</span></span></p>
-      <h1>WebReader vs Jina Reader vs Firecrawl</h1>
-      <p class="lede">
-        Three services that turn a URL into Markdown. This page compares what they
-        cost and what they actually do, honestly — including where WebReader comes
-        second. Prices below were read from each provider's public pricing page on
-        <strong>2026-12-20</strong> and are in USD.
-      </p>
+      <h1>WebReader, Jina Reader and Firecrawl</h1>
+      <p class="lede">Three services that turn a URL into Markdown. WebReader gives you clean Markdown and five metadata fields from one POST, on a flat monthly plan from $9.</p>
+      <p class="hero-price">1,000 free calls for 7 days, no card. Then 20,000 calls for $9 a month.</p>
+      <div class="hero-actions">
+        <a href="https://api.market/store/inducive/webreader" class="btn btn-large" rel="nofollow">Start the free trial</a>
+        <a href="/webreader/">See a real reply</a>
+      </div>
+    </section>
+
+    <section class="wrap report" id="why" aria-labelledby="why-title">
+      <div class="report__head">
+        <h2 id="why-title">Why developers pick WebReader</h2>
+      </div>
+      <div class="report__body">
+        <ul class="ledger ledger--two">
+          <li><h3 class="ledger__name">A flat price per page</h3><p class="ledger__line">A long page costs the same as a short one, so you know the bill before you run the list.</p></li>
+          <li><h3 class="ledger__name">Metadata in fixed fields</h3><p class="ledger__line">Title, author, publish date, description and main image arrive beside the Markdown.</p></li>
+          <li><h3 class="ledger__name">One request</h3><p class="ledger__line">POST a URL with your key. There is no SDK to install.</p></li>
+          <li><h3 class="ledger__name">The author's own words</h3><p class="ledger__line">No language model rewrites the page.</p></li>
+        </ul>
+      </div>
     </section>
 
     <section class="wrap report" id="table" aria-labelledby="table-title">
       <div class="report__head">
-        <h2 id="table-title">Price per 1,000 pages, at a glance</h2>
-        <p class="sub">
-          "Per 1,000 pages" is the plan price divided by the pages it includes, with
-          nothing left unused. Numbers shift as providers change prices, so treat
-          these as a snapshot, not a promise.
-        </p>
+        <h2 id="table-title">How each one charges</h2>
       </div>
       <div class="report__body">
-        <figure class="figure price-ranges">
-          <figcaption class="figure__title">Price per 1,000 pages in USD, read 2026-12-20</figcaption>
-          <ul class="bars">
-            <li>
-              <span class="bars__head"><span>Jina Reader</span><span class="figure__value">~$0.065</span></span>
-              <span class="bars__track" aria-hidden="true"><span class="bars__fill is-other r-jina"></span></span>
-            </li>
-            <li>
-              <span class="bars__head"><span>WebReader</span><span class="figure__value">$0.26 to $0.45</span></span>
-              <span class="bars__track" aria-hidden="true"><span class="bars__fill r-webreader"></span></span>
-            </li>
-            <li>
-              <span class="bars__head"><span>Firecrawl (scrape)</span><span class="figure__value">$0.75 to $3.80</span></span>
-              <span class="bars__track" aria-hidden="true"><span class="bars__fill is-other r-firecrawl"></span></span>
-            </li>
-          </ul>
-          <ol class="scale__ticks" aria-hidden="true"><li>$0</li><li>$1</li><li>$2</li><li>$3</li><li>$4</li></ol>
-        </figure>
-        <p class="redline-note">Jina bills by tokens ($0.05 per 1M output tokens), so its figure moves with page size.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Reader</th><th>Price per 1,000 pages</th><th>Free tier</th><th>Billing</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><a href="/webreader/">WebReader</a> (Inducive)</td>
-                <td>$0.45 (Starter) to $0.26 (Scale)</td>
-                <td>1,000-call trial, no card</td>
-                <td>Per month, clear price</td>
-              </tr>
-              <tr>
-                <td>Jina Reader (<code>r.jina.ai</code>)</td>
-                <td>~$0.065</td>
-                <td>No key needed, 20 req/min; 10M free tokens per new key</td>
-                <td>Token-based ($0.05 per 1M output tokens)</td>
-              </tr>
-              <tr>
-                <td>Firecrawl (scrape)</td>
-                <td>$0.75 – $3.80</td>
-                <td>1,000 credits/mo, no card</td>
-                <td>Per month, tiers</td>
-              </tr>
-            </tbody>
-          </table>
+        <ul class="ledger ledger--compare">
+          <li class="is-ours"><span class="ledger__name"><a href="/webreader/">WebReader</a></span><span class="ledger__price">$9 a month for 20,000 pages</span><span class="ledger__line">Per page on a monthly plan. 1,000 free calls once, in 7 days.</span></li>
+          <li><span class="ledger__name">Jina Reader</span><span class="ledger__price">Prepaid tokens</span><span class="ledger__line">Counted on the text returned. Free without a key at 20 requests a minute, and 10M tokens with a new key.</span></li>
+          <li><span class="ledger__name">Firecrawl</span><span class="ledger__price">$19 a month for 15,000 credits</span><span class="ledger__line">Credits on a monthly plan. 1,000 free credits every month.</span></li>
+        </ul>
+        <p class="fine">Read on <a href="https://jina.ai/reader" rel="nofollow">jina.ai/reader</a> and <a href="https://www.firecrawl.dev/pricing" rel="nofollow">firecrawl.dev/pricing</a> on 24 December 2026. One Firecrawl credit is one page on a basic scrape.</p>
+      </div>
+    </section>
+
+    <section class="wrap report" id="questions" aria-labelledby="questions-title">
+      <div class="report__head">
+        <h2 id="questions-title">Questions developers ask</h2>
+      </div>
+      <div class="report__body answers">
+        <div>
+          <h3>What does WebReader not cover?</h3>
+          <p>It reads the HTML the server sends, so pages that need a login, a subscription, JavaScript or a bot check are outside what it covers.</p>
         </div>
-        <p class="fine">
-          Read on <a href="https://jina.ai/reader" rel="nofollow">jina.ai/reader</a> (2026-12-20) and
-          <a href="https://firecrawl.dev/pricing" rel="nofollow">firecrawl.dev/pricing</a> (2026-12-20).
-        </p>
-      </div>
-    </section>
-
-    <section class="wrap report" id="breakdown" aria-labelledby="breakdown-title">
-      <div class="report__head">
-        <h2 id="breakdown-title">What each one does</h2>
-      </div>
-      <div class="report__body">
-        <ul class="ledger ledger--two readers">
-          <li class="is-ours">
-            <h3 class="ledger__name"><a href="/webreader/">WebReader</a></h3>
-            <div class="ledger__line">
-              <p>
-                A single <code>POST</code> that returns clean Markdown plus structured
-                metadata — title, author, published date, main image, description. No
-                LLM in the path, so output is the page's own words and a typical page
-                returns in under a second.
-              </p>
-              <ul class="readers__facts">
-                <li><strong>Renders JavaScript:</strong> no</li>
-                <li><strong>Metadata:</strong> title, author, date, image, description</li>
-                <li><strong>Free tier:</strong> 1,000-call trial</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <h3 class="ledger__name">Jina Reader</h3>
-            <div class="ledger__line">
-              <p>
-                Prefix a URL with <code>r.jina.ai/</code> (or the <code>/s</code>
-                streaming variant) to get Markdown, or call it as an API with a Bearer
-                token. Token-billed, so large pages cost more.
-              </p>
-              <ul class="readers__facts">
-                <li><strong>Renders JavaScript:</strong> partially (Reader, not the basic fetch)</li>
-                <li><strong>Metadata:</strong> some, via returned fields</li>
-                <li><strong>Free tier:</strong> no key for 20 req/min; 10M free tokens per new key</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <h3 class="ledger__name">Firecrawl</h3>
-            <div class="ledger__line">
-              <p>
-                A broader scraping platform: <code>/scrape</code>, <code>/crawl</code>,
-                <code>/map</code>, <code>/search</code>, with optional browser rendering
-                and screenshot/PDF output. More capable, and priced higher per page.
-              </p>
-              <ul class="readers__facts">
-                <li><strong>Renders JavaScript:</strong> yes (browser mode)</li>
-                <li><strong>Metadata:</strong> yes, plus screenshots and structured extraction</li>
-                <li><strong>Free tier:</strong> 1,000 credits/mo</li>
-              </ul>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="wrap report" id="honest" aria-labelledby="honest-title">
-      <div class="report__head">
-        <h2 id="honest-title">The honest part</h2>
-      </div>
-      <div class="report__body">
-        <p class="redline-note"><strong>Jina Reader is cheaper than WebReader</strong> if you bill by tokens and your pages are small. We do not try to undercut it.</p>
-        <p class="redline-note"><strong>Firecrawl renders JavaScript; WebReader does not.</strong> If the pages you read build their content client-side, Firecrawl (browser mode) is the safer choice. WebReader reads the HTML the server returns.</p>
-        <ul>
-          <li><strong>WebReader's pitch is a fixed, predictable monthly price</strong> with no token metering and no browser-render multiplier — among the cheapest clean, no-LLM URL-to-Markdown APIs at its tiers, and the whole thing is one line of <code>curl</code>.</li>
-          <li><strong>There are other readers too</strong> (Diffbot, and several listings on api.market). This page compares the three people search for together most often.</li>
-        </ul>
-        <p>
-          If you want a number: WebReader's Starter plan works out to $0.45 per 1,000
-          pages, and its Scale plan to $0.26 — below Firecrawl's range and above Jina's
-          token rate, with no token surprises.
-        </p>
+        <div>
+          <h3>How do I compare them on my own pages?</h3>
+          <p>Run the same links through each free allowance and read the Markdown side by side.</p>
+        </div>
       </div>
     </section>
 
@@ -247,11 +153,11 @@
       <div class="cta-band">
         <div>
           <h2>Try WebReader</h2>
-          <p class="sub">1,000 free calls, no card. See the live pricing and grab a key on the listing.</p>
+          <p class="sub">1,000 free calls for 7 days, no card.</p>
         </div>
         <div class="hero-actions">
-          <a href="https://api.market/store/inducive/webreader" class="btn" rel="nofollow">Get WebReader on api.market</a>
-          <a href="/webreader/docs/" class="btn btn-secondary">Docs</a>
+          <a href="https://api.market/store/inducive/webreader" class="btn" rel="nofollow">Start the free trial</a>
+          <a href="/webreader/docs/" class="btn btn-secondary">Docs and examples</a>
         </div>
       </div>
     </section>

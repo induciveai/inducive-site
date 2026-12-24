@@ -11,13 +11,13 @@
     gtag('js', new Date());
     gtag('config', 'G-Z2FFBD9T5H', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
   </script>
-  <title>WebReader — URL to Markdown API for LLMs and RAG</title>
-  <meta name="description" content="WebReader turns any public URL into clean, LLM-ready Markdown plus title, author, date, image and description in one POST. Free trial 1,000 calls; paid plans from $9/month.">
+  <title>WebReader: URL to Markdown API for LLMs and RAG</title>
+  <meta name="description" content="Send a URL, get clean Markdown plus title, author, date, image and description in one POST. 1,000 free calls for 7 days, no card. Plans from $9 a month.">
   <link rel="canonical" href="https://inducive.ai/webreader/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inducive">
-  <meta property="og:title" content="WebReader — URL to Markdown API for LLMs and RAG">
-  <meta property="og:description" content="Turn any public URL into clean, LLM-ready Markdown plus structured metadata, in one POST. Free trial 1,000 calls; from $9/month.">
+  <meta property="og:title" content="WebReader: URL to Markdown API for LLMs and RAG">
+  <meta property="og:description" content="Any URL into clean Markdown in one call. 1,000 free calls for 7 days, no card. From $9 a month.">
   <meta property="og:url" content="https://inducive.ai/webreader/">
   <!-- chrome:head -->
   <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -62,7 +62,7 @@
           "highPrice": "79",
           "offerCount": 4,
           "offers": [
-            { "@type": "Offer", "name": "Free trial", "price": "0", "priceCurrency": "USD", "description": "1,000 calls, one-time" },
+            { "@type": "Offer", "name": "Free trial", "price": "0", "priceCurrency": "USD", "description": "1,000 calls once, in 7 days" },
             { "@type": "Offer", "name": "Starter", "price": "9", "priceCurrency": "USD", "description": "20,000 calls per month" },
             { "@type": "Offer", "name": "Pro", "price": "29", "priceCurrency": "USD", "description": "80,000 calls per month" },
             { "@type": "Offer", "name": "Scale", "price": "79", "priceCurrency": "USD", "description": "300,000 calls per month" }
@@ -111,143 +111,141 @@
     <section class="wrap page-hero" aria-labelledby="hero-title">
       <div class="page-hero__intro">
         <p class="page-hero__meta"><span class="status">Live on api.market</span><span class="io"><span>URL</span><span class="io__to"><span class="visually-hidden">to</span></span><span>Markdown</span></span></p>
-        <h1 id="hero-title">Any URL into clean Markdown, in one API call.</h1>
-        <p class="lede">
-          WebReader turns a public web page into LLM-ready Markdown plus structured
-          metadata — title, author, published date, main image and description — with
-          a single POST. No LLM sits in the request path, so the text is the page's
-          own words and a typical page returns in under a second.
-        </p>
-        <p class="hero-price">1,000 free calls, no card. Then from $9 a month for 20,000 calls.</p>
+        <h1 id="hero-title">Any URL into clean Markdown, in one call.</h1>
+        <p class="lede">Send WebReader a link to a documentation page, blog post or help article. Get back Markdown your language model can use, plus the title, author, date, image and description.</p>
+        <p class="hero-price">1,000 free calls for 7 days, no card. Then from $9 a month for 20,000.</p>
         <div class="hero-actions">
-          <a href="https://api.market/store/inducive/webreader" class="btn btn-large" rel="nofollow">Get it on api.market</a>
+          <a href="https://api.market/store/inducive/webreader" class="btn btn-large" rel="nofollow">Start the free trial</a>
           <a href="/webreader/docs/">Read the docs</a>
         </div>
       </div>
 
-      <figure class="exchange page-hero__figure" aria-label="A WebReader call and its real reply">
+      <figure class="exchange page-hero__figure" aria-label="A real WebReader call and its reply">
         <div class="exchange__request">
-          <p class="exchange__label"><span>Request</span><a href="/webreader/docs/#examples">More examples</a></p>
+          <p class="exchange__label"><span>Request: a real call, 24 December 2026</span><a href="/webreader/docs/#examples">Python and JavaScript</a></p>
 <pre tabindex="0"><code><span class="c-cmd">curl</span> -X POST \
   https://prod.api.market/api/v1/inducive/webreader/extract \
-  -H <span class="c-str">"content-type: application/json"</span> \
   -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
-  -d <span class="c-str">'{"url": "https://en.wikipedia.org/wiki/Markdown"}'</span></code></pre>
+  -H <span class="c-str">"content-type: application/json"</span> \
+  -d <span class="c-str">'{"url":
+    "https://github.blog/2023-11-08-the-state-of-open-source-and-ai/"}'</span></code></pre>
         </div>
         <div class="exchange__wire">
-          <p>One POST through the api.market gateway</p>
-          <p class="exchange__fine">No LLM in the request path: the reply is the page's own words</p>
+          <p>One POST with your api.market key</p>
+          <p class="exchange__fine">The text is the page's own words</p>
         </div>
         <div class="exchange__reply">
-          <p class="exchange__label"><span>Real reply (JSON), long values cut</span></p>
-<pre><code><span class="ln">{</span><span class="ln">  <span class="c-key">"url"</span>: <span class="c-str">"https://en.wikipedia.org/wiki/Markdown"</span>,</span><span class="ln">  <span class="c-key">"title"</span>: <span class="c-str">"Markdown - <span class="nw">Wikipedia"</span></span>,</span><span class="ln">  <mark class="redmark"><span class="c-key">"author"</span>: null</mark>,</span><span class="ln">  <mark class="redmark"><span class="c-key">"published_at"</span>: null</mark>,</span><span class="redline-note">This page declares no author or date, so both come back as <code>null</code>, not missing.</span><span class="ln">  <span class="c-key">"image"</span>: <span class="c-str">"https://en.wikipedia.org/…/<span class="nw">enwiki-25.svg"</span></span>,</span><span class="ln">  <span class="c-key">"description"</span>: null,</span><span class="ln">  <span class="c-key">"markdown"</span>: <span class="c-str">"# Markdown - Wikipedia\n\nFrom Wikipedia, the free <span class="nw">encyclopedia …"</span></span>,</span><span class="ln">  <span class="c-key">"word_count"</span>: <span class="c-str">2491</span></span><span class="ln">}</span></code></pre>
+          <p class="exchange__label"><span>Reply (JSON), long values cut</span></p>
+<pre><code><span class="ln">{</span><span class="ln"><span class="c-key">"url"</span>: <span class="c-str">"https://blog.github.com/…/<span class="nw">the-state-of-open-source-and-ai/"</span></span>,</span><span class="ln"><span class="c-key">"title"</span>: <span class="c-str">"Octoverse: The state of open source and rise of AI in 2023"</span>,</span><span class="ln"><span class="c-key">"author"</span>: <span class="c-str">"Kyle Daigle"</span>,</span><span class="ln"><span class="c-key">"published_at"</span>: <span class="c-str">"2023-11-08T17:10:15.000Z"</span>,</span><span class="ln"><span class="c-key">"image"</span>: <span class="c-str">"https://blog.github.com/…/<span class="nw">github-octoverse-hero-image-2023.png"</span></span>,</span><span class="ln"><span class="c-key">"description"</span>: <span class="c-str">"In this year’s Octoverse report, we study how open source activity around AI, the cloud, and Git are changing the developer experience."</span>,</span><span class="ln"><span class="c-key">"markdown"</span>: <span class="c-str">"# Octoverse: The state of open source and rise of AI in 2023\n\nWhat does it mean for a new technology to go mainstream? …"</span>,</span><span class="ln"><span class="c-key">"word_count"</span>: <span class="c-str">5580</span></span><span class="ln">}</span></code></pre>
         </div>
       </figure>
     </section>
 
-    <section class="wrap report" id="returns" aria-labelledby="returns-title">
+    <section class="wrap report" id="features" aria-labelledby="features-title">
       <div class="report__head">
-        <h2 id="returns-title">What it returns</h2>
-        <p class="sub">JSON in, JSON out. Fields the page doesn't declare come back as <code>null</code>, not missing.</p>
+        <h2 id="features-title">What one call saves you</h2>
+        <p class="sub">You skip writing the fetcher, the parser and the clean-up.</p>
       </div>
       <div class="report__body">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Field</th><th>Meaning</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>url</code></td><td>The page you requested</td></tr>
-              <tr><td><code>title</code></td><td>Page or article title</td></tr>
-              <tr><td><code>author</code></td><td>Byline when the page declares one</td></tr>
-              <tr><td><code>published_at</code></td><td>ISO 8601 timestamp when declared</td></tr>
-              <tr><td><code>image</code></td><td>Main / hero image URL when declared</td></tr>
-              <tr><td><code>description</code></td><td>Meta description or <code>og:description</code></td></tr>
-              <tr><td><code>markdown</code></td><td>The main content as Markdown, with headings, links, lists, code blocks and tables; navigation, ads and most boilerplate removed. <a href="/webreader/docs/#errors">Some content can be lost</a></td></tr>
-              <tr><td><code>word_count</code></td><td>Words in the extracted Markdown</td></tr>
-            </tbody>
-          </table>
+        <ul class="ledger ledger--two">
+          <li><h3 class="ledger__name">No parser to write</h3><p class="ledger__line">Headings, links, lists, code blocks and tables arrive as Markdown, with navigation and ads removed.</p></li>
+          <li><h3 class="ledger__name">Ready for a prompt or an index</h3><p class="ledger__line">Split it into chunks for search, or paste it into a prompt. You spend tokens on the article instead of the page markup.</p></li>
+          <li><h3 class="ledger__name">Citations built in</h3><p class="ledger__line">Title, author and publish date come in fixed fields, so each chunk can name its source.</p></li>
+          <li><h3 class="ledger__name">The author's own words</h3><p class="ledger__line">No language model rewrites the text, so nothing is added to it.</p></li>
+          <li><h3 class="ledger__name">Fast</h3><p class="ledger__line">A typical page comes back in under a second.</p></li>
+          <li><h3 class="ledger__name">A price you can plan</h3><p class="ledger__line">You pay per call on a flat monthly plan. A long page costs the same as a short one.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap report" id="uses" aria-labelledby="uses-title">
+      <div class="report__head">
+        <h2 id="uses-title">What people build with it</h2>
+      </div>
+      <div class="report__body answers">
+        <div>
+          <h3>Search and RAG over docs</h3>
+          <p>Turn documentation and blogs into Markdown chunks, with title and date kept for citations.</p>
         </div>
-        <p>Also want a bullet summary and a sentiment score? <a href="https://pipfeed.com/">PipFeed</a> returns both with the article text.</p>
+        <div>
+          <h3>A reading tool for AI agents</h3>
+          <p>Give your agent a link and hand it clean text.</p>
+        </div>
+        <div>
+          <h3>Summarisers</h3>
+          <p>Send your own model the Markdown and use the word count to size the request.</p>
+        </div>
+        <div>
+          <h3>SEO and content checks</h3>
+          <p>Read a page's title, description, author and publish date across a list of URLs.</p>
+        </div>
       </div>
     </section>
 
     <section class="wrap report" id="pricing" aria-labelledby="pricing-title">
       <div class="report__head">
-        <h2 id="pricing-title">Pricing</h2>
-        <p class="sub">Billed through api.market (not Stripe). Sign up free, no card, then upgrade when you need more calls.</p>
+        <h2 id="pricing-title">From 26 cents per 1,000 pages</h2>
+        <p class="sub">Start free, then pick the plan that fits your volume. Billed by api.market.</p>
       </div>
       <div class="report__body">
-        <div class="table-wrap">
+        <div class="table-wrap home-pricing">
           <table class="pricing">
             <thead>
-              <tr><th>Plan</th><th>Price</th><th>Included</th><th>Effective per 1,000</th><th>Overage</th></tr>
+              <tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Calls</th><th scope="col">Per 1,000</th></tr>
             </thead>
             <tbody>
-              <tr><td>Free trial</td><td>$0</td><td>1,000 calls, one-time</td><td>$0</td><td>stops at quota</td></tr>
-              <tr><td>Starter</td><td>$9/mo</td><td>20,000 calls/mo</td><td>$0.45</td><td>$0.80 per 1,000</td></tr>
-              <tr><td>Pro</td><td>$29/mo</td><td>80,000 calls/mo</td><td>$0.36</td><td>$0.60 per 1,000</td></tr>
-              <tr><td>Scale</td><td>$79/mo</td><td>300,000 calls/mo</td><td>$0.26</td><td>$0.40 per 1,000</td></tr>
+              <tr><td>Free trial</td><td>$0</td><td>1,000 once, in 7 days</td><td>$0</td></tr>
+              <tr><td>Starter</td><td>$9/mo</td><td>20,000 a month</td><td>$0.45</td></tr>
+              <tr><td>Pro</td><td>$29/mo</td><td>80,000 a month</td><td>$0.36</td></tr>
+              <tr><td>Scale</td><td>$79/mo</td><td>300,000 a month</td><td>$0.26</td></tr>
+              <tr><td>Pay as you go</td><td>$0</td><td>any</td><td>$0.96</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fine">
-          Prices set 2026-12-20. See
-          <a href="/webreader/alternatives/" rel="nofollow">how WebReader compares to Jina Reader and Firecrawl</a>.
-        </p>
+        <div class="home-price__notes">
+          <p>Past the monthly allowance, extra calls cost $0.80 per 1,000 on Starter, $0.60 on Pro and $0.40 on Scale.</p>
+          <p>Starter is $9, about 11 minutes of a developer's time at $50 an hour, for 20,000 pages with no extractor to maintain.</p>
+          <p>Run your own links in the trial before you pay. It needs no card.</p>
+          <div class="hero-actions">
+            <a href="https://api.market/store/inducive/webreader" class="btn btn-secondary" rel="nofollow">Start the free trial</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="wrap report" id="limits" aria-labelledby="limits-title">
+    <section class="wrap report" id="questions" aria-labelledby="questions-title">
       <div class="report__head">
-        <h2 id="limits-title">What it does and doesn't do</h2>
+        <h2 id="questions-title">Questions developers ask</h2>
       </div>
-      <div class="report__body scope">
+      <div class="report__body answers">
         <div>
-          <h3>Does</h3>
-          <ul>
-            <li>Fetch and parse <strong>server-rendered</strong> HTML — blogs, docs, news, product pages</li>
-            <li>Give you the page's own words (no LLM adds or drops anything)</li>
-            <li>Return under 1 second for a typical page</li>
-            <li>Rate limit 10 requests/second per customer by default</li>
-          </ul>
+          <h3>Which pages does it read?</h3>
+          <p>Public pages whose text is in the HTML the server sends. Pages that need a login, a subscription, JavaScript or a bot check, PDFs, .dev addresses and cloudflare.com are outside what it covers.</p>
         </div>
-        <div class="scope__not">
-          <h3>Doesn't</h3>
-          <ul>
-            <li>Run a headless browser — content that only appears after JavaScript runs may come back thin</li>
-            <li>Read pages behind a login, paywall, or aggressive bot protection</li>
-            <li>Take a PDF — point it at an HTML URL</li>
-            <li>Batch URLs — one URL per request for now</li>
-            <li>Keep every section and layout, or fetch <code>.dev</code> and cloudflare.com addresses: see the <a href="/webreader/docs/#errors">limits</a></li>
-          </ul>
+        <div>
+          <h3>How do I connect it?</h3>
+          <p>One POST request with your key, from any language. The request at the top of this page is the whole integration.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="wrap report" id="use-cases" aria-labelledby="use-cases-title">
-      <div class="report__head">
-        <h2 id="use-cases-title">Use cases</h2>
-      </div>
-      <div class="report__body">
-        <ul class="ledger ledger--two">
-          <li><h3 class="ledger__name">RAG ingestion</h3><p class="ledger__line">Turn a watchlist of docs and blogs into Markdown chunks for embeddings, with title and date kept for citations.</p></li>
-          <li><h3 class="ledger__name">AI agents</h3><p class="ledger__line">Give an agent a tool that reads a URL and returns clean text instead of raw HTML.</p></li>
-          <li><h3 class="ledger__name">Summarizers</h3><p class="ledger__line">Feed the Markdown (plus word count) into your own model with far fewer tokens than raw HTML.</p></li>
-          <li><h3 class="ledger__name">SEO tools</h3><p class="ledger__line">Read a page's title, description, author and published date for audits and monitoring.</p></li>
-        </ul>
+        <div>
+          <h3>Can I send many URLs?</h3>
+          <p>Send one URL per call, up to 10 calls a second. For lists and feeds, use <a href="/feedline/">Feedline</a>.</p>
+        </div>
+        <div>
+          <h3>Does it use a language model?</h3>
+          <p>No. It parses the page, so the output is the page's own text.</p>
+        </div>
       </div>
     </section>
 
     <section class="wrap" id="cta">
       <div class="cta-band">
         <div>
-          <h2>Try it free</h2>
-          <p class="sub">The free trial gives you 1,000 calls — enough to index a few hundred pages of a real corpus before you pay.</p>
+          <h2>Try it on your own pages</h2>
+          <p class="sub">1,000 free calls for 7 days, no card.</p>
         </div>
         <div class="hero-actions">
-          <a href="https://api.market/store/inducive/webreader" class="btn" rel="nofollow">Start on api.market</a>
-          <a href="/webreader/docs/" class="btn btn-secondary">Docs &amp; examples</a>
+          <a href="https://api.market/store/inducive/webreader" class="btn" rel="nofollow">Start the free trial</a>
+          <a href="/webreader/docs/" class="btn btn-secondary">Docs and examples</a>
         </div>
       </div>
     </section>

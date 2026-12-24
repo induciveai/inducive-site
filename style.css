@@ -173,6 +173,7 @@ main > section.home-hero + section.report::before { content: ""; border-top: var
 
 .home-price { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-6); align-items: start; }
 .home-pricing { margin: 0; }
+.report__body > .home-pricing { margin-bottom: var(--space-5); }
 .home-pricing .pricing td, .home-pricing .pricing th { white-space: normal; }
 .home-price__notes > p { margin: 0 0 var(--space-4); }
 .home-price__notes .hero-actions { margin-bottom: var(--space-3); }
@@ -777,13 +778,6 @@ main > section.page-hero + section.report::before { content: ""; border-top: var
 .bars__fill.is-other { background: var(--control-border); }
 .bars__pair { display: grid; gap: var(--space-1); }
 
-/* ---------------------------------------------------------------- WebReader, Feedline, Social Downloader */
-
-/* Price per 1,000 pages: ranges on a $0–$4 axis. */
-.r-jina      { left: 1.625%; width: 0; }
-.r-webreader { left: 6.5%; width: 4.75%; }
-.r-firecrawl { left: 18.75%; width: 76.25%; }
-.price-ranges .bars__fill { min-width: 6px; }
 
 /* ---------------------------------------------------------------- work gallery: Lighthouse scores (0–100) */
 .w-78 { width: 78%; }
@@ -822,9 +816,6 @@ main > section.page-hero + section.report::before { content: ""; border-top: var
 .notfound__code { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-stretch: var(--mono-stretch); font-size: var(--step-6); font-weight: var(--weight-semibold); line-height: 1; color: var(--ink); }
 .scope--one { grid-template-columns: minmax(0, 1fr); max-width: var(--measure); }
 .page-hero--text { padding-bottom: var(--space-8); }
-.readers .ledger__line p { margin: 0 0 var(--space-3); }
-.readers__facts { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-size: var(--step--1); }
-.readers__facts strong { color: var(--ink); font-weight: var(--weight-medium); }
 .report__body .redline-note strong { color: inherit; }
 .work-card__more { align-self: center; padding: var(--space-2) var(--space-1); font-size: var(--step--1); font-weight: var(--weight-medium); }
 .work-card__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }

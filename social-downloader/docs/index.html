@@ -11,13 +11,13 @@
     gtag('js', new Date());
     gtag('config', 'G-Z2FFBD9T5H', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
   </script>
-  <title>Social Downloader docs — resolve posts to direct media URLs</title>
-  <meta name="description" content="Social Downloader API reference: POST a YouTube, Instagram, X or Facebook post URL and get direct media URLs plus metadata. curl, Python and JavaScript examples.">
+  <title>Social Downloader API: media links from YouTube, Instagram, X and Facebook</title>
+  <meta name="description" content="Send a public post URL, get direct video, audio and image links plus title, author, date and counts. 100 free calls for 7 days, no card. From $4.99 a month.">
   <link rel="canonical" href="https://inducive.ai/social-downloader/docs/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inducive">
-  <meta property="og:title" content="Social Downloader docs — direct media URLs from any post">
-  <meta property="og:description" content="Endpoint, request and response fields, curl / Python / JavaScript examples, errors and limits for the Social Downloader API.">
+  <meta property="og:title" content="Social Downloader API: post link in, media links out">
+  <meta property="og:description" content="Direct media links from YouTube, Instagram, X and Facebook. 100 free calls for 7 days, no card. From $4.99 a month.">
   <meta property="og:url" content="https://inducive.ai/social-downloader/docs/">
   <!-- chrome:head -->
   <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -91,15 +91,109 @@
       <a href="/">Home</a> <span>/</span> <span aria-current="page">Social Downloader</span>
     </nav>
 
-    <section class="wrap hero page-hero page-hero--text">
-      <p class="page-hero__meta"><span class="status">Live on api.market</span><span class="io"><span>post URL</span><span class="io__to"><span class="visually-hidden">to</span></span><span>media links</span></span></p>
-      <h1>Social Downloader documentation</h1>
-      <p class="lede">
-        One endpoint: send a public YouTube, Instagram, X (Twitter) or Facebook
-        post URL, get direct media URLs and metadata back. All calls go through
-        the <a href="https://api.market/store/inducive/social-downloader" rel="nofollow">api.market gateway</a>,
-        which handles keys and billing.
-      </p>
+    <section class="wrap page-hero" aria-labelledby="hero-title">
+      <div class="page-hero__intro">
+        <p class="page-hero__meta"><span class="status">Live on api.market</span><span class="io"><span>post URL</span><span class="io__to"><span class="visually-hidden">to</span></span><span>media links</span></span></p>
+        <h1 id="hero-title">Social Downloader API: post link in, media links out.</h1>
+        <p class="lede">Send a public YouTube, Instagram, X or Facebook post. Get back direct video, audio and image links, with title, author, date and counts.</p>
+        <p class="hero-price">100 free calls for 7 days, no card. Then from $4.99 a month for 5,000.</p>
+        <div class="hero-actions">
+          <a href="https://api.market/store/inducive/social-downloader" class="btn btn-large" rel="nofollow">Start the free trial</a>
+          <a href="#endpoint">Read the reference</a>
+        </div>
+      </div>
+
+      <figure class="exchange page-hero__figure" aria-label="A real Social Downloader call and its reply">
+        <div class="exchange__request">
+          <p class="exchange__label"><span>Request: a real call, 24 December 2026</span><a href="#examples">Python and JavaScript</a></p>
+<pre tabindex="0"><code><span class="c-cmd">curl</span> -X POST \
+  https://prod.api.market/api/v1/inducive/social-downloader/resolve \
+  -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
+  -H <span class="c-str">"content-type: application/json"</span> \
+  -d <span class="c-str">'{"url":
+    "https://x.com/NASA/status/2094024294988701975"}'</span></code></pre>
+        </div>
+        <div class="exchange__wire">
+          <p>One POST with your api.market key</p>
+          <p class="exchange__fine">Links only: we never proxy, re-host or store the media</p>
+        </div>
+        <div class="exchange__reply">
+          <p class="exchange__label"><span>Reply (JSON), long values and list cut</span></p>
+<pre><code><span class="ln">{</span><span class="ln"><span class="c-key">"platform"</span>: <span class="c-str">"x"</span>,</span><span class="ln"><span class="c-key">"title"</span>: <span class="c-str">"NASA - Liftoff! @NASARoman begins its flight to space. …"</span>,</span><span class="ln"><span class="c-key">"author"</span>: <span class="c-str">"NASA"</span>,</span><span class="ln"><span class="c-key">"thumbnail"</span>: <span class="c-str">"https://pbs.twimg.com/…/<span class="nw">UIH-oa1BFucPXCpa.jpg"</span></span>,</span><span class="ln"><span class="c-key">"duration"</span>: <span class="c-str">32.896</span>,</span><span class="ln"><span class="c-key">"upload_date"</span>: <span class="c-str">"2026-08-30"</span>,</span><span class="ln"><span class="c-key">"engagement"</span>: {<span class="c-key">"views"</span>: <span class="c-str">454215</span>, <span class="c-key">"likes"</span>: <span class="c-str">2441</span>, <span class="c-key">"comments"</span>: <span class="c-str">51</span>, <span class="c-key">"reposts"</span>: <span class="c-str">686</span>},</span><span class="ln"><span class="c-key">"media"</span>: […, {</span><span class="ln ln--2"><span class="c-key">"url"</span>: <span class="c-str">"https://video.twimg.com/…/<span class="nw">TC4-3AhzYV-k8zCL.m3u8"</span></span>,</span><span class="ln ln--2"><span class="c-key">"width"</span>: <span class="c-str">1920</span>, <span class="c-key">"height"</span>: <span class="c-str">1080</span>, <span class="c-key">"ext"</span>: <span class="c-str">"mp4"</span>, …</span><span class="ln">}, …]</span><span class="ln">}</span></code></pre>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap report" id="features" aria-labelledby="features-title">
+      <div class="report__head">
+        <h2 id="features-title">What you get</h2>
+        <p class="sub">You skip running and updating a downloader for each site.</p>
+      </div>
+      <div class="report__body">
+        <ul class="ledger ledger--two">
+          <li><h3 class="ledger__name">Four platforms, one request</h3><p class="ledger__line">YouTube, Instagram, X and Facebook share one endpoint and one reply format.</p></li>
+          <li><h3 class="ledger__name">Direct links</h3><p class="ledger__line">Media links point at the platform's own servers, with quality, dimensions and file type where the platform gives them.</p></li>
+          <li><h3 class="ledger__name">Post details</h3><p class="ledger__line">Title, author, thumbnail, duration, upload date and engagement counts, as each platform publishes them.</p></li>
+          <li><h3 class="ledger__name">A backup source</h3><p class="ledger__line">Each platform has a second way to resolve a post if the first one fails.</p></li>
+          <li><h3 class="ledger__name">Checked on a schedule</h3><p class="ledger__line">A health check resolves a real post on each platform.</p></li>
+          <li><h3 class="ledger__name">Your links stay private</h3><p class="ledger__line">Call text is not logged for this API, so the URLs you send are not retained.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap report" id="uses" aria-labelledby="uses-title">
+      <div class="report__head">
+        <h2 id="uses-title">What people build with it</h2>
+      </div>
+      <div class="report__body answers">
+        <div>
+          <h3>Chat bots</h3>
+          <p>A Telegram or Discord bot that turns a pasted link into media links.</p>
+        </div>
+        <div>
+          <h3>Creator tools and archives</h3>
+          <p>Save your own posts with their captions and counts.</p>
+        </div>
+        <div>
+          <h3>Social dashboards</h3>
+          <p>Track views and likes on a list of public posts.</p>
+        </div>
+        <div>
+          <h3>AI agent workflows</h3>
+          <p>Let an agent turn a shared link into files it can process.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap report" id="pricing" aria-labelledby="pricing-title">
+      <div class="report__head">
+        <h2 id="pricing-title">From $1 per 1,000 posts, or less</h2>
+        <p class="sub">Start free, then pick the plan that fits your volume. Billed by api.market.</p>
+      </div>
+      <div class="report__body">
+        <div class="table-wrap home-pricing">
+          <table class="pricing">
+            <thead>
+              <tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Calls</th><th scope="col">Per 1,000</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Free trial</td><td>$0</td><td>100 once, in 7 days</td><td>$0</td></tr>
+              <tr><td>Starter</td><td>$4.99/mo</td><td>5,000 a month</td><td>$1.00</td></tr>
+              <tr><td>Pro</td><td>$19.99/mo</td><td>30,000 a month</td><td>$0.67</td></tr>
+              <tr><td>Scale</td><td>$49/mo</td><td>90,000 a month</td><td>$0.54</td></tr>
+              <tr><td>Pay as you go</td><td>$0</td><td>any</td><td>$1.50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="home-price__notes">
+          <p>Past the monthly allowance, extra calls cost $1.00 per 1,000 on Starter, $0.70 on Pro and $0.54 on Scale.</p>
+          <p>Starter is $4.99, about six minutes of a developer's time at $50 an hour, instead of keeping four downloaders working.</p>
+          <p>Larger plans are on the listing.</p>
+          <div class="hero-actions">
+            <a href="https://api.market/store/inducive/social-downloader" class="btn btn-secondary" rel="nofollow">Start the free trial</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="wrap report" id="endpoint" aria-labelledby="endpoint-title">
@@ -111,7 +205,7 @@
           <figcaption><span>Endpoint</span></figcaption>
           <pre tabindex="0"><code>POST https://prod.api.market/api/v1/inducive/social-downloader/resolve</code></pre>
         </figure>
-        <p>Send your api.market key in the <code>x-api-market-key</code> header. Get your key from the <a href="https://api.market/store/inducive/social-downloader" rel="nofollow">Social Downloader listing</a>.</p>
+        <p>Send your api.market key in the <code>x-api-market-key</code> header.</p>
       </div>
     </section>
 
@@ -158,25 +252,6 @@
           </table>
         </div>
         <p>Each <code>media[]</code> entry: <code>url</code> (direct CDN URL, signed and expiring), <code>quality</code>, <code>width</code>, <code>height</code>, <code>ext</code>, <code>mime</code>, <code>has_audio</code>, <code>has_video</code>, <code>filesize</code>.</p>
-        <h3>Example response</h3>
-        <figure class="exchange" aria-label="A Social Downloader request and an example response">
-          <div class="exchange__request">
-            <p class="exchange__label"><span>Request</span></p>
-<pre tabindex="0"><code><span class="c-cmd">curl</span> -X POST \
-  https://prod.api.market/api/v1/inducive/social-downloader/resolve \
-  -H <span class="c-str">"content-type: application/json"</span> \
-  -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
-  -d <span class="c-str">'{"url":"https://www.youtube.com/watch?v=dQw4w9WgXcQ"}'</span></code></pre>
-          </div>
-          <div class="exchange__wire">
-            <p>One POST through the api.market gateway</p>
-            <p class="exchange__fine">Links only: we never proxy, re-host or store the media</p>
-          </div>
-          <div class="exchange__reply">
-            <p class="exchange__label"><span>Example response (JSON)</span></p>
-<pre><code><span class="ln">{</span><span class="ln">  <span class="c-key">"platform"</span>: <span class="c-str">"youtube"</span>,</span><span class="ln">  <span class="c-key">"id"</span>: <span class="c-str">"dQw4w9WgXcQ"</span>,</span><span class="ln">  <span class="c-key">"title"</span>: <span class="c-str">"Rick Astley - Never Gonna Give You Up (Official <span class="nw">Video)"</span></span>,</span><span class="ln">  <span class="c-key">"author"</span>: <span class="c-str">"Rick Astley"</span>,</span><span class="ln">  <span class="c-key">"thumbnail"</span>: <span class="c-str">"https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"</span>,</span><span class="ln">  <span class="c-key">"duration"</span>: <span class="c-str">213</span>,</span><span class="ln">  <span class="c-key">"upload_date"</span>: <span class="c-str">"2009-10-25"</span>,</span><span class="ln">  <span class="c-key">"engagement"</span>: { <span class="c-key">"views"</span>: <span class="c-str">1600000000</span>, <span class="c-key">"likes"</span>: <span class="c-str">18000000</span> <span class="nw">},</span></span><span class="ln">  <span class="c-key">"media"</span>: [ {</span><span class="ln ln--2">    <mark class="redmark"><span class="c-key">"url"</span>: <span class="c-str">"https://rr1---sn-abc.googlevideo.com/videoplayback?..."</span></mark>,</span><span class="redline-note">Signed and expiring (typically hours). Re-resolve the post when a link later 403s.</span><span class="ln ln--2">    <span class="c-key">"quality"</span>: <span class="c-str">"1080p"</span>, <span class="c-key">"width"</span>: <span class="c-str">1920</span>, <span class="c-key">"height"</span>: <span class="c-str">1080</span>, <span class="c-key">"ext"</span>: <span class="c-str">"mp4"</span>, <span class="c-key">"has_audio"</span>: <span class="c-str">true</span>, <span class="c-key">"has_video"</span>: <span class="c-str"><span class="nw">true</span></span></span><span class="ln">  } ],</span><span class="ln">  <span class="c-key">"extractor"</span>: <span class="c-str">"yt-dlp(Youtube)"</span></span><span class="ln">}</span></code></pre>
-          </div>
-        </figure>
       </div>
     </section>
 
@@ -234,7 +309,7 @@ console.log(post.platform, post.title, post.media.length, "media");</code></pre>
 
     <section class="wrap report" id="errors" aria-labelledby="errors-title">
       <div class="report__head">
-        <h2 id="errors-title">Errors and limits</h2>
+        <h2 id="errors-title">Errors and rate limits</h2>
       </div>
       <div class="report__body">
         <div class="table-wrap">
@@ -243,36 +318,51 @@ console.log(post.platform, post.title, post.media.length, "media");</code></pre>
               <tr><th>Status</th><th>Meaning</th></tr>
             </thead>
             <tbody>
-              <tr><td>400</td><td>Missing/invalid URL, or an unsupported site</td></tr>
-              <tr><td>401</td><td>Missing/invalid api.market key (from the gateway)</td></tr>
-              <tr><td>403</td><td>Refused address (private / link-local / internal network)</td></tr>
-              <tr><td>424</td><td>Media not resolvable (private, removed, or region-locked)</td></tr>
-              <tr><td>504</td><td>Upstream extractor timed out</td></tr>
+              <tr><td>400</td><td>Missing or invalid URL, or a site other than the four above</td></tr>
+              <tr><td>401</td><td>Missing or invalid api.market key (from the gateway)</td></tr>
+              <tr><td>403</td><td>Refused address (private, link-local or internal network)</td></tr>
+              <tr><td>424</td><td>The post has no resolvable media</td></tr>
+              <tr><td>504</td><td>The platform took too long to answer</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="scope scope--one"><div class="scope__not">
-        <ul>
-          <li>Partial coverage note: YouTube, Instagram, X and Facebook. TikTok is not supported — TikTok hard-geoblocks our server's region, and a non-India relay is a separate cost we haven't taken on.</li>
-          <li>Public posts only. Private, deleted, DRM or region-locked content returns a 424.</li>
-          <li>Returned media URLs are signed and expire (typically hours). Re-resolve the post when a link later 403s.</li>
-          <li>Rate limit: 1 req/s on the free plan; 5 req/s on paid plans. Deliberately below the ~10 rps this category advertises, to protect the upstream platforms and our egress IP.</li>
-        </ul>
-        </div></div>
+        <p>Rate limit: 1 request a second on the free trial, 5 a second on paid plans.</p>
       </div>
     </section>
 
     <section class="wrap report" id="faq" aria-labelledby="faq-title">
       <div class="report__head">
-        <h2 id="faq-title">FAQ</h2>
+        <h2 id="faq-title">Questions developers ask</h2>
       </div>
-      <div class="report__body">
-        <div class="qa">
-          <div class="qa__item"><h3>Do I get the file or a link?</h3><p>A link (plus metadata). We return direct CDN URLs and never proxy, re-host or store the media; you download straight from the platform.</p></div>
-          <div class="qa__item"><h3>What if a platform breaks?</h3><p>Every platform has a second fallback source, and <code>GET /health</code> resolves a real post on each platform on a schedule, so we see — and fix — a break quickly instead of after you report it.</p></div>
-          <div class="qa__item"><h3>Is my query logged?</h3><p>No. This API opts out of api.market's call-text logging, so the URLs you resolve are not retained.</p></div>
-          <div class="qa__item"><h3>What does it cost?</h3><p>Free trial gives 100 calls. Paid plans start at $4.99/month for 5,000 calls, with pay-as-you-go at $0.0015 per call.</p></div>
-          <div class="qa__item"><h3>Is downloading legal?</h3><p>You must own, or have the right/licence to download, any media you resolve. See the <a href="/social-downloader/terms/">terms of use</a>. We return links only and never re-host files.</p></div>
+      <div class="report__body answers">
+        <div>
+          <h3>What is not covered?</h3>
+          <p>Public posts only: private, deleted, DRM-protected and region-locked posts are not resolved. TikTok is not supported.</p>
+        </div>
+        <div>
+          <h3>Do I get one file with sound?</h3>
+          <p>Some platforms serve video and audio as separate files. <code>has_video</code> and <code>has_audio</code> tell you which is which.</p>
+        </div>
+        <div>
+          <h3>How long do links last?</h3>
+          <p>The platform signs them and they usually expire within hours. Resolve the post again for a fresh link.</p>
+        </div>
+        <div>
+          <h3>Am I allowed to download?</h3>
+          <p>You must own, or have the right or licence to download, any media you resolve. See the <a href="/social-downloader/terms/">terms of use</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="cta">
+      <div class="cta-band">
+        <div>
+          <h2>Try it on your own links</h2>
+          <p class="sub">100 free calls for 7 days, no card.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="https://api.market/store/inducive/social-downloader" class="btn" rel="nofollow">Start the free trial</a>
+          <a href="/social-downloader/terms/" class="btn btn-secondary">Terms of use</a>
         </div>
       </div>
     </section>
