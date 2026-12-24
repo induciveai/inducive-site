@@ -1,13 +1,15 @@
 /* ============================================================================
-   Inducive design tokens. Every raw value the site uses lives here.
-   components.css and style.css consume these and never hard-code a colour,
-   size, radius, shadow or duration. Rules and usage: design-system/DESIGN.md.
+   Inducive design tokens: the "redline report" theme (design-system/DIRECTION.md).
+   Every raw value the site uses lives here. components.css and style.css
+   consume these and never hard-code a colour, size, radius, shadow or duration.
+   Rules and usage: design-system/DESIGN.md.
    ========================================================================== */
 
 /* ---------------------------------------------------------------- fonts
    Self-hosted. General Sans is the official Fontshare variable woff2 (ITF FFL:
-   it may not be subset or converted, so it ships as is). IBM Plex Mono (OFL)
-   appears only inside real code blocks. */
+   it may not be subset or converted, so it ships as is). Martian Mono (OFL) is
+   the latin variable file with width and weight axes; it carries requests,
+   replies, field names and measured values. */
 @font-face {
   font-family: "General Sans";
   src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
@@ -16,84 +18,93 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Martian Mono";
+  src: url("/assets/fonts/MartianMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
   font-style: normal;
   font-display: swap;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/assets/fonts/IBMPlexMono-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
   color-scheme: light;
 
   /* ------------------------------------------------------------ colour
-     Contrast against --bg #FCFCFB (WCAG 2.x):
-       --ink 17.7:1, --muted 5.9:1 (5.4:1 on --surface), --accent 8.0:1,
-       white on --accent 8.2:1 (10.1:1 on --accent-hover),
-       --on-ink on --ink-surface 16.4:1, --on-ink-muted on --ink-surface 8.5:1.
-       Cobalt on --ink-surface is only 2.2:1, so dark grounds use the inverse logo. */
-  --bg:            #FCFCFB;  /* page */
-  --surface:       #F3F3F1;  /* quiet panels, table heads, footer */
-  --surface-raised:#FFFFFF;  /* cards that sit on --surface */
-  --ink:           #13161A;  /* text, headings */
-  --muted:         #5A6470;  /* secondary text (AA on --bg and --surface) */
-  --line:          #E3E4E2;  /* hairlines, dividers */
-  --line-strong:   #C9CCCF;  /* control borders, hover hairlines */
+     Contrast (WCAG 2.x) against --bg #F3F4EF unless stated:
+       --ink 15.6:1, --muted 6.6:1 (6.0:1 on --surface, 7.3:1 on white),
+       --accent 7.4:1, white on --accent 8.2:1,
+       --redline 5.4:1 (6.0:1 on white, 4.9:1 on --surface),
+       --control-border 3.4:1 (non-text, WCAG 1.4.11),
+       on --ink-surface: --on-ink 15.3:1, --on-ink-muted 7.7:1,
+       --redline-on-ink 7.4:1. Cobalt on ink is 2.1:1: dark grounds use the
+       inverse logo. --line / --line-strong are decorative and never text. */
+  --bg:             #F3F4EF;  /* paper: the page */
+  --surface:        #E7E9E2;  /* quiet panels, table heads, inline code */
+  --surface-raised: #FFFFFF;  /* the sheet: request panes, tables, cards */
+  --ink:            #0F1B2D;  /* navy ink: text, headings, rules */
+  --muted:          #4D5767;  /* secondary text */
+  --line:           #D6DAD0;  /* hairlines inside a section */
+  --line-strong:    #A9AEA6;  /* hover hairlines, figure gridlines */
+  --control-border: #7C8594;  /* inputs, secondary buttons, menu button */
 
-  --accent:        #1F3BCC;  /* cobalt: primary action + the mark, nothing else */
-  --accent-hover:  #1830AE;
-  --accent-press:  #142894;
-  --on-accent:     #FFFFFF;
+  --accent:         #1F3BCC;  /* cobalt: primary action + the mark, nothing else */
+  --accent-hover:   #1830AE;
+  --accent-press:   #142894;
+  --on-accent:      #FFFFFF;
 
-  --ink-surface:   #0E1233;  /* the one dark surface: code blocks, inverse logo */
-  --on-ink:        #F2F3F7;
-  --on-ink-muted:  #A9B0CC;
-  --ink-line:      #262B52;
+  /* The redline: the reviewing agent's pen. Annotations only: notes, leader
+     lines and the marked part of a figure. Never buttons, links or headings. */
+  --redline:        #B4380A;
+  --redline-soft:   #F7E1D6;  /* highlight behind a marked field on paper */
+  --redline-on-ink: #FF8A5C;
 
-  --success:       #15803D;  /* status dot ONLY. Never text, fill or gradient */
+  --ink-surface:    #0F1B2D;  /* the dark panel: replies, code, footer */
+  --ink-raised:     #16233A;  /* caption bars on the dark panel */
+  --on-ink:         #EEF1F5;
+  --on-ink-muted:   #A3AEC0;
+  --ink-line:       #2A3750;
 
-  /* Syntax highlighting: code-block semantic colours (never used as UI accent,
-     buttons, text or fill). Comments stay --on-ink-muted italic. */
-  --syntax-kw:     #A0B3FF;  /* keywords, tags, functions, selectors */
-  --syntax-str:    #86D7A5;  /* strings, numbers, constants */
-  --syntax-del:    #F08C98;  /* diff deletions */
+  --success:        #15803D;  /* status dot ONLY. Never text, fill or gradient */
 
-  --focus-ring:    #1F3BCC;
+  /* Syntax colours: code blocks only, never UI. */
+  --syntax-kw:      #A9BAFF;  /* keywords, keys, functions */
+  --syntax-str:     #8FD9AE;  /* strings, numbers, constants */
+  --syntax-del:     #F59E73;  /* diff deletions */
+
+  --focus-ring:     #1F3BCC;
+  --focus-ring-on-ink: #EEF1F5;
 
   /* ------------------------------------------------------------ type */
   --font-sans: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* code only */
+  --font-mono: "Martian Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono-stretch: 87.5%;  /* Martian is wide; code is set a step condensed so lines fit */
 
-  /* Modular scale, ratio 1.25 (major third) from a 17px body.
-     Steps 6–9 are display sizes and scale fluidly between 390px and 1440px. */
+  /* Modular scale, ratio 1.25 from a 17px body.
+     Steps 3–7 scale fluidly between 390px and 1440px. */
   --step--2: 0.8125rem;                                   /* 13  captions, legal */
   --step--1: 0.9375rem;                                   /* 15  small text, nav */
   --step-0:  1.0625rem;                                   /* 17  body */
   --step-1:  1.25rem;                                     /* 20  lede, h4 */
   --step-2:  1.5rem;                                      /* 24  h3 */
-  --step-3:  clamp(1.625rem, 1.43rem + 0.8vw, 2rem);      /* 26→32  h2 small */
+  --step-3:  clamp(1.625rem, 1.43rem + 0.8vw, 2rem);      /* 26→32  small h2 */
   --step-4:  clamp(1.875rem, 1.55rem + 1.35vw, 2.5rem);   /* 30→40  h2 */
-  --step-5:  clamp(2.25rem, 1.78rem + 1.95vw, 3.125rem);  /* 36→50  h1 inner */
-  --step-6:  clamp(2.625rem, 1.95rem + 2.8vw, 3.875rem);  /* 42→62  h1 home */
+  --step-5:  clamp(2.25rem, 1.78rem + 1.95vw, 3.125rem);  /* 36→50  page h1 */
+  --step-6:  clamp(2.625rem, 1.95rem + 2.8vw, 3.875rem);  /* 42→62  large h1 */
+  --step-7:  clamp(2.75rem, 1.83rem + 3.8vw, 4.5rem);     /* 44→72  home h1 */
 
   --weight-regular: 400;
   --weight-medium:  500;
   --weight-semibold:600;
 
-  --leading-tight:  1.08;  /* display */
-  --leading-snug:   1.25;  /* headings */
+  --leading-tight:  1.02;  /* display */
+  --leading-snug:   1.2;   /* headings */
   --leading-body:   1.6;   /* UI + body */
   --leading-prose:  1.7;   /* long-form */
+  --leading-code:   1.7;
 
-  --tracking-display: -0.025em;
-  --tracking-heading: -0.015em;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.02em;
   --tracking-body:    0;
 
   /* ------------------------------------------------------------ space (4px base) */
@@ -108,32 +119,35 @@
   --space-9:  6rem;     /*  96 */
   --space-10: 8rem;     /* 128 */
 
-  /* ------------------------------------------------------------ radius */
-  --radius-sm:   4px;   /* inline code, focus ring, small controls */
-  --radius-md:   8px;   /* buttons, code blocks, tables */
-  --radius-lg:   14px;  /* cards, panels */
-  --radius-pill: 999px; /* status chips */
+  /* ------------------------------------------------------------ radius
+     Paper is cut square: small radii only. */
+  --radius-sm:   3px;   /* inline code, focus ring, figure marks */
+  --radius-md:   6px;   /* buttons, code blocks, tables, sheets */
+  --radius-lg:   10px;  /* the exchange, panels */
+  --radius-pill: 999px; /* status dot, tags */
 
-  /* ------------------------------------------------------------ shadow (tinted, sparing) */
-  --shadow-1: 0 1px 2px rgb(14 18 51 / 0.06);
-  --shadow-2: 0 2px 4px rgb(14 18 51 / 0.04), 0 10px 24px -8px rgb(14 18 51 / 0.12);
-  --shadow-3: 0 4px 8px rgb(14 18 51 / 0.06), 0 24px 48px -16px rgb(14 18 51 / 0.22);
+  /* ------------------------------------------------------------ rules + shadow */
+  --rule: 2px solid var(--ink);        /* the section rule, like a printed sheet */
+  --hairline: 1px solid var(--line);
+  --shadow-1: 0 1px 0 rgb(15 27 45 / 0.08);
+  --shadow-2: 0 1px 0 rgb(15 27 45 / 0.06), 0 12px 28px -14px rgb(15 27 45 / 0.28);
+  --shadow-3: 0 4px 8px rgb(15 27 45 / 0.06), 0 24px 48px -16px rgb(15 27 45 / 0.3);
 
   /* ------------------------------------------------------------ motion */
   --dur-fast: 120ms;   /* hover, press, colour */
-  --dur-base: 220ms;   /* menu panel */
+  --dur-base: 200ms;   /* menu panel */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* ------------------------------------------------------------ layout */
-  --container: 1140px;  /* content width, gutter added outside */
+  --container: 1200px;  /* content width, gutter added outside */
   --gutter: 56px;
   --measure: 68ch;
-  --header-h: 72px;
-  --nav-collapse: 900px; /* documentation only: media queries can't read vars */
+  --header-h: 68px;
+  --nav-collapse: 860px; /* documentation only: media queries can't read vars */
 }
 
 @media (max-width: 720px) {
-  :root { --gutter: 24px; --header-h: 64px; }
+  :root { --gutter: 20px; --header-h: 60px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

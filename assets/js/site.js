@@ -12,7 +12,7 @@
   window.addEventListener("resize", mark, { passive: true });
 })();
 
-// 2. Mobile menu (<= 900px).
+// 2. Mobile menu (<= 860px).
 // The button is aria-expanded/aria-controls; the panel is the main nav.
 // Escape, an outside click, choosing a link, or leaving the header closes it.
 (() => {
@@ -20,7 +20,7 @@
   const panel = button && document.getElementById(button.getAttribute("aria-controls"));
   if (!panel) return;
   const header = button.closest(".site-header");
-  const desktop = window.matchMedia("(min-width: 901px)");
+  const desktop = window.matchMedia("(min-width: 861px)");
 
   const isOpen = () => button.getAttribute("aria-expanded") === "true";
   function setOpen(open, { focusButton = false } = {}) {

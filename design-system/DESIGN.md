@@ -1,26 +1,29 @@
 # Inducive design system
 
-The visual system for inducive.ai. Live reference (noindex): `/design-system/`.
+The visual system for inducive.ai: the **redline report**. Live reference
+(noindex): `/design-system/`. Why this direction and not another:
+`design-system/DIRECTION.md`.
 
 | File | What it is |
 |---|---|
-| `design-system/tokens.css` | Every raw value: colour, type, space, radius, shadow, motion, layout, `@font-face`. |
-| `design-system/components.css` | Base, header + mobile menu, buttons, card, code block, tables + pricing table, status dot, footer. Uses tokens only. |
-| `style.css` | Page-level layout for the current pages (hero, sections, grids, prose, blog). Uses tokens only. PRs 2–5 rebuild the pages on it. |
+| `design-system/DIRECTION.md` | The direction: what was compared, what was picked and why |
+| `design-system/tokens.css` | Every raw value: colour, type, space, radius, rules, shadow, motion, layout, `@font-face`. |
+| `design-system/components.css` | Base, header + mobile menu, buttons, card, code block, exchange, redline note, figures, tables + pricing table, status dot, footer. Uses tokens only. |
+| `style.css` | Page-level layout: sections, hero, home report sections, ledgers, prose, blog, and the inner pages. Uses tokens only. |
 | `design-system/index.html` | Style guide showing every token and component. |
 | `design-system/styleguide.css` | Styles for the style-guide page only. |
 | `partials/head.html`, `header.html`, `footer.html` | The one source for site chrome (see "Site chrome"). |
-| `assets/brand/` | Logo set. |
+| `assets/brand/` | Logo set (unchanged by this theme). |
 | `assets/fonts/` | Self-hosted fonts + licences. |
 | `design-system/logo-concepts.png`, `logo-src/` | Logo concept sheet and the concept SVGs. |
 
 ## Principles
 
-1. **Light first, neutrals carry the page.** Off-white page, ink text, one quiet surface.
-2. **One accent, one job.** Cobalt `--accent` marks the primary action on a view and the logo. It is not for links, headings, icons, borders or backgrounds.
-3. **Show the product, not decoration.** Real code, real prices, working links. No glow, grids, gradients or illustration filler.
-4. **Type does the hierarchy.** One family (General Sans), a real modular scale, sentence case everywhere. Mono only inside code.
-5. **One rhythm.** 4px space steps, one gutter, one 68ch measure, one 1140px container.
+1. **The product is the picture.** Show what goes in and what comes back (the exchange), and draw what we measured (figures). No illustration, glow, gradients or grid backgrounds.
+2. **The caveat sits next to the claim.** Every measured figure that has a "but" gets a redline note beside it, not a footnote.
+3. **Paper and ink carry the page.** Cool paper, navy ink, ink rules between sections. Cobalt is the mark and the one primary action. The redline only annotates.
+4. **Two voices of type.** General Sans speaks; Martian Mono shows the material (requests, replies, field names, measured values). Sentence case everywhere.
+5. **One rhythm.** 4px space steps, one gutter, one 68ch measure, one 1200px container, a 4/8 report grid.
 
 ## Tokens
 
@@ -28,67 +31,86 @@ The visual system for inducive.ai. Live reference (noindex): `/design-system/`.
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#FCFCFB` | Page |
-| `--surface` | `#F3F3F1` | Quiet panels, footer, table heads, inline code |
-| `--surface-raised` | `#FFFFFF` | Cards, secondary buttons |
-| `--ink` | `#13161A` | Text, headings, links (17.7:1 on `--bg`) |
-| `--muted` | `#5A6470` | Secondary text (5.9:1 on `--bg`, 5.4:1 on `--surface`) |
-| `--line` / `--line-strong` | `#E3E4E2` / `#C9CCCF` | Hairlines / control borders. Never text |
+| `--bg` | `#F3F4EF` | Paper: the page |
+| `--surface` | `#E7E9E2` | Quiet panels, table heads, inline code |
+| `--surface-raised` | `#FFFFFF` | The sheet: request panes, tables, cards, bands |
+| `--ink` | `#0F1B2D` | Text, headings, links, rules (15.6:1 on `--bg`) |
+| `--muted` | `#4D5767` | Secondary text (6.6:1 on `--bg`, 6.0:1 on `--surface`) |
+| `--line` / `--line-strong` | `#D6DAD0` / `#A9AEA6` | Hairlines / figure outlines. Decorative, never text |
+| `--control-border` | `#7C8594` | Inputs, secondary buttons, menu button, link underlines (3.4:1, WCAG 1.4.11) |
 | `--accent` | `#1F3BCC` | Primary button, the mark, focus ring. White text 8.2:1 |
 | `--accent-hover` / `--accent-press` | `#1830AE` / `#142894` | Primary button states |
-| `--ink-surface` | `#0E1233` | The one dark surface: code blocks, inverse-logo ground |
-| `--on-ink` / `--on-ink-muted` | `#F2F3F7` / `#A9B0CC` | Text on `--ink-surface` (16.4:1 / 8.5:1) |
+| `--redline` | `#B4380A` | Annotations on paper: redline notes, the limits margin, marked figure parts (5.4:1) |
+| `--redline-soft` | `#F7E1D6` | Hatch behind a marked figure part, text selection |
+| `--redline-on-ink` | `#FF8A5C` | Annotations on the ink panel (7.4:1) |
+| `--ink-surface` | `#0F1B2D` | The dark panel: replies, code blocks, footer |
+| `--ink-raised` | `#16233A` | Caption bars on the dark panel |
+| `--on-ink` / `--on-ink-muted` | `#EEF1F5` / `#A3AEC0` | Text on `--ink-surface` (15.3:1 / 7.7:1) |
 | `--success` | `#15803D` | The 8px status dot. Nothing else |
-| `--syntax-kw` / `--syntax-str` / `--syntax-del` | `#A0B3FF` / `#86D7A5` / `#F08C98` | Prism syntax colours on `--ink-surface`. Code blocks only — never UI, buttons, text or fill |
+| `--syntax-kw` / `--syntax-str` / `--syntax-del` | `#A9BAFF` / `#8FD9AE` / `#F59E73` | Syntax colours on `--ink-surface`: keys/keywords, strings/numbers, diff deletions. Code only |
 
-Cobalt on `--ink-surface` is 2.2:1, so on dark grounds use `logo-inverse.svg`.
+Cobalt on `--ink-surface` is 2.1:1, so dark grounds use `logo-inverse.svg`, and focus rings on ink use `--focus-ring-on-ink`.
 
 ### Type
 
-- **General Sans** variable (200–700), self-hosted at `/assets/fonts/GeneralSans-Variable.woff2`, preloaded, `font-display: swap`. It is the official Fontshare file: the ITF Free Font License forbids subsetting or converting it, so don't run it through a subsetter.
-- **IBM Plex Mono** 400/500 (OFL), **only** inside `pre` / `code`.
-- Scale (ratio 1.25 from a 17px body). Steps 3–6 use `clamp()` between 390px and 1440px:
+- **General Sans** variable (200–700), self-hosted at `/assets/fonts/GeneralSans-Variable.woff2`, preloaded, `font-display: swap`. The official Fontshare file: the ITF Free Font License forbids subsetting or converting it.
+- **Martian Mono** variable (weight 100–800, width 75–112.5%), latin file, OFL (`LICENSE-MartianMono-OFL.txt`), preloaded. Set at `--mono-stretch` (87.5%) and fully condensed in the exchange on phones. Used for requests, replies, code, field names, in/out chips and figure values. Never for eyebrows, headings, buttons, table prices or in capitals.
+- Scale (ratio 1.25 from a 17px body). Steps 3–7 use `clamp()` between 390px and 1440px:
 
 | Token | Size | Use |
 |---|---|---|
-| `--step-6` | 42→62px | Home h1 |
-| `--step-5` | 36→50px | Page h1 |
+| `--step-7` | 44→72px | Home h1 |
+| `--step-6` | 42→62px | Inner-page hero h1 |
+| `--step-5` | 36→50px | h1 default, blog post h1 |
 | `--step-4` | 30→40px | h2 |
-| `--step-3` | 26→32px | Small h2 |
+| `--step-3` | 26→32px | Report-section h2 |
 | `--step-2` | 24px | h3 |
 | `--step-1` | 20px | Lede, h4, menu links |
 | `--step-0` | 17px | Body |
-| `--step--1` | 15px | Small text, nav, table cells |
-| `--step--2` | 13px | Fine print, code captions |
+| `--step--1` | 15px | Small text, nav, table cells, redline notes |
+| `--step--2` | 13px | Fine print, captions |
 
-- Weights: 400 body, 500 nav and labels, 600 headings and buttons. Display tracking `-0.025em`, headings `-0.015em`, body 0.
-- Line height: 1.08 display, 1.25 headings, 1.6 body, 1.7 long-form.
+- Weights: 400 body, 500 nav, labels and notes, 600 headings and buttons. Display tracking `-0.035em`, headings `-0.02em`, body 0.
+- Line height: 1.02 display, 1.2 headings, 1.6 body, 1.7 long-form and code.
 
-### Space, radius, shadow, motion, layout
+### Space, radius, rules, shadow, motion, layout
 
 - Space (4px base): `--space-1` 4, `-2` 8, `-3` 12, `-4` 16, `-5` 24, `-6` 32, `-7` 48, `-8` 64, `-9` 96, `-10` 128.
-- Radius: `--radius-sm` 4 (inline code, focus), `--radius-md` 8 (buttons, code, tables), `--radius-lg` 14 (cards, panels), `--radius-pill`.
-- Shadow, tinted with the ink-surface hue and used sparingly: `--shadow-1` resting lift, `--shadow-2` raised, `--shadow-3` the open menu panel only.
-- Motion: `--dur-fast` 120ms (hover/press), `--dur-base` 220ms (menu panel), one `--ease`. Both are 0ms under `prefers-reduced-motion: reduce`. No scroll-triggered reveals.
-- Layout: `--container` 1140px content, `--gutter` 56px (24px at ≤ 720px), `--measure` 68ch, `--header-h` 72px (64px at ≤ 720px). The nav collapses at ≤ 900px.
+- Radius (paper is cut square): `--radius-sm` 3, `--radius-md` 6 (buttons, code, tables), `--radius-lg` 10 (the exchange), `--radius-pill`.
+- Rules: `--rule` (2px ink) opens home report sections and tops tables, cards, bands and the TOC. Inner-page sections are divided by 1px ink. `--hairline` divides rows.
+- Shadow, navy-tinted, sparing: `--shadow-1` request sheet, `--shadow-2` reply panel, `--shadow-3` open menu panel.
+- Motion: `--dur-fast` 120ms (hover/press), `--dur-base` 200ms (menu panel), one `--ease`. Both are 0ms under `prefers-reduced-motion: reduce`, and smooth scrolling is only on when motion is allowed. No scroll-triggered reveals.
+- Layout: `--container` 1200px, `--gutter` 56px (20px at ≤ 720px), `--measure` 68ch, `--header-h` 68px (60px at ≤ 720px). The nav collapses at ≤ 860px. Report sections: 4/12 head (sticky above 1080px), 8/12 body, stacked below 1080px.
 
 ## Components
 
-**Header.** Sticky, `--bg` with a `--line` bottom border, height `--header-h`. Logo (`logo.svg`, 28px tall) left and vertically centred; five links on one row; **one** primary CTA (`.btn.btn-small`, filled cobalt). The current page's link gets `aria-current="page"` (set by the build) and a 2px ink underline. `scroll-padding-top` keeps anchor targets clear of the header.
+**Header.** Sticky, paper with an ink bottom rule, height `--header-h`. Logo (`logo.svg`, 28px) left; **four** links: PipFeed, Products and prices (`/everything/`), Blog, How it works; **one** primary CTA (`.btn.btn-small`). The current section's link gets `aria-current="page"` (set by the build) and a 2px ink underline. Product pages the header doesn't name (WebReader, Feedline, Sprint, Work, Templates and the rest) count as "Products and prices" (`NAV_SECTIONS` in `scripts/chrome.mjs`). Pages may swap the CTA (`PAGE_CTA`).
 
-**Mobile menu (≤ 900px).** A real `<button class="menu-button" aria-expanded aria-controls="site-nav">` labelled Menu/Close. It sits before the nav in the DOM, so Tab goes from the button into the panel. The panel is the same `<nav>`, shown below the header as a full-width sheet with `--shadow-3`: 20px links divided by hairlines, then the CTA at full width. Escape closes it and returns focus to the button; an outside click, choosing a link, tabbing out of the header or widening past 900px also close it. Without JS the links wrap onto a second header row; they never scroll sideways.
+**Mobile menu (≤ 860px).** A real `<button class="menu-button" aria-expanded aria-controls="site-nav">` labelled Menu/Close, before the nav in the DOM. The panel is the same `<nav>`, shown as a full-width sheet with `--shadow-3`: 20px links divided by hairlines, then the CTA at full width. Escape closes it and returns focus to the button; an outside click, choosing a link, tabbing out of the header or widening past 860px also close it. Without JS the links wrap onto a second header row.
 
-**Buttons.** `.btn` = primary (cobalt fill, white, 8px radius, 44px min height). `.btn-secondary` = white with a `--line-strong` hairline, ink text, and the border goes ink on hover. `.btn-ghost` = transparent, underlined ink text. Sizes: `.btn-small` 36px, `.btn-large` 52px. Labels are sentence-case verbs with no arrows or icons. One primary per view. `.btn-outline` is a legacy alias for secondary.
+**Footer.** The ink panel with `logo-inverse.svg`, "A company run by AI agents." and the people-own-the-money line, then four columns (Products, Resources, Company, Legal) that hold every destination the header doesn't, then the address. Two columns below 1000px, one below 340px.
 
-**Card.** `.card`: white, `--line` border, `--radius-lg`, `--space-6` padding, children spaced `--space-3`. `.card-quiet`: `--surface`, no border. Use a card for one self-contained thing. Don't build rows of identical cards; vary layout.
+**Buttons.** `.btn` = primary (cobalt fill, white, 6px radius, 44px min height). `.btn-secondary` = white with a `--control-border` line; hover thickens it to ink. `.btn-ghost` = transparent, underlined ink text. Sizes: `.btn-small` 36px, `.btn-large` 52px. Sentence-case verbs, no arrows or icons. One primary per view. `.btn-outline` is a legacy alias for secondary.
 
-**Code block.** `pre` on `--ink-surface`, `--on-ink` text, mono 15px, `--radius-md`. Optional `figure.code > figcaption` header bar (13px sans, muted on ink). Blog posts get a `pre[data-lang]::before` label ("$ shell") and Prism highlighting (self-hosted `assets/vendor/prism`, loaded only on posts that contain a code fence). Syntax colours are the three `--syntax-*` tokens (soft blue for keywords/tags/functions, soft green for strings/numbers, soft red for diff deletions); comments stay `--on-ink-muted` italic, and the brand accent is never reused as a syntax colour. Scrollable blocks get `tabindex="0"` from `site.js`. Inline `code` sits on `--surface`.
+**Exchange.** `figure.exchange` > `.exchange__request` (white sheet, ink border, mono request) + `.exchange__wire` (a vertical ink line with an arrowhead, carrying `.exchange__time` and `.exchange__fine`) + `.exchange__reply` (ink panel, JSON with `.c-key` / `.c-str`). Each pane has an `.exchange__label` caption. Long URLs get `<wbr>` after a slash so they wrap at a readable point. Real calls and real timings only.
 
-**Pricing table.** `.table-wrap > table.pricing`: white, hairline rows, `--surface` head. Price columns are right-aligned, `tabular-nums`, sans, with the main price in semibold ink. Never mono.
+**Redline note.** `.redline-note`: sans, 15px medium, redline text with a 2px redline leader on the left. Inside a reply, wrap the field in `mark.redmark` (wavy underline) and put the note right after it as a `span.redline-note`. Use it only for a real caveat that qualifies a specific figure or field. Never for links, buttons, headings or emphasis.
 
-**Status dot.** `.status`: ink label with an 8px `--success` dot. The dot is the only place green appears.
+**Figures.** `figure.figure` with a `figcaption.figure__title`, values in `.figure__value` (mono, tabular). The marks are `aria-hidden`; every value is also printed as text (or given in a `.visually-hidden` sentence).
+- `.tally`: one square per item (`li`, `.is-part`, `.is-out`) with a `.legend`. 50 columns wide, 25 on phones.
+- `.bars`: a track per row, `.bars__fill` sized by a page class; `.is-marked` hatches the track in the redline when a note qualifies it.
+- `.scale`: points on one axis (`.scale__point` positioned by a page class, `.is-below` / `.is-end` to keep labels apart), ticks in mono.
+One ink, one grey, one outline: there is no categorical palette, so there is nothing to tell apart by hue.
 
-**Footer.** `--surface` with a top hairline. Logo, one line of description, four link columns with sentence-case 15px semibold headings, then the postal address and email under a hairline.
+**Ledgers and product rows.** Flat rows under a 1px ink rule with hairlines between, never cards. `.ledger` for comparisons (our own row on a white sheet); `.products__row` for products: name with status dot, one line, an `.io` chip pair (input on paper, output on ink, a drawn arrow, "to" for screen readers), price, action.
+
+**Card.** `.card`: white, hairline, 2px ink top rule, square top corners. `.card-quiet`: `--surface`. Use a card for one self-contained thing. Don't build rows of identical cards; vary layout.
+
+**Code block.** `pre` on `--ink-surface`, `--on-ink` text, Martian Mono 13px, `--radius-md`. Optional `figure.code > figcaption` bar on `--ink-raised`. Blog posts get a `pre[data-lang]::before` bar ("$ shell") and Prism highlighting (self-hosted `assets/vendor/prism`, loaded only on posts with a code fence) in the three `--syntax-*` colours; comments stay `--on-ink-muted` italic. Scrollable blocks get `tabindex="0"` from `site.js`. Inline `code` sits on `--surface`; a lone field name in a table's first column never breaks.
+
+**Tables and pricing table.** `.table-wrap > table`: white, 2px ink top rule, hairline rows, `--surface` head. `.pricing` price columns are right-aligned, tabular, sans, the main price semibold ink.
+
+**Status dot.** `.status` / `.board__dot`: 8px `--success` dot (grey `--muted` for demo or not on sale) beside an ink label. The only green.
 
 ## Site chrome (one source)
 
@@ -113,7 +135,7 @@ A new page: copy the `<head>` meta from a sibling page, add the three empty mark
 | File | Use |
 |---|---|
 | `assets/brand/logo.svg` | Default: cobalt mark + ink wordmark, on light grounds |
-| `assets/brand/logo-inverse.svg` | All-white, on `--ink-surface` or photos |
+| `assets/brand/logo-inverse.svg` | All-white, on `--ink-surface` (the footer) or photos |
 | `assets/brand/logo-mark.svg` | Cobalt mark alone: avatars, tight spaces |
 | `assets/brand/favicon.svg`, `favicon-32.png` | Cobalt rounded tile with a white mark, reads on light and dark tabs |
 | `assets/brand/apple-touch-icon.png` (180), `icon-512.png` | Full-bleed cobalt square with a white mark; the OS applies its own mask |
@@ -132,21 +154,19 @@ Four concepts on the 32×32 grid were compared at 16/24/32/48/96px on light and 
 - **D Lens**: clean, but a generic leaf/speech-bubble that becomes a blob at 16px and says nothing.
 - **F Corner**: reads as a letter (F/P); the small quarter-round smears at 16px.
 
-The CEO approves the specific mark on the PR before it is final.
-
 Regenerating: the concept SVGs are in `design-system/logo-src/`. The wordmark path was outlined with opentype.js from `GeneralSans-Semibold.otf` (Fontshare download), and the PNGs were rendered from the SVGs in headless Chromium.
 
 ## Page templates
 
-The pages are rebuilt in PRs 2–5 on these patterns:
+- **Home**: hero (pitch left at `--step-7`, the exchange right), then report sections, each with a different layout: drawn measurements with their redline caveats, a comparison ledger, the price sheet with notes, the limits with a redline margin, the product rows with in/out chips, who runs it.
+- **Product** (next PRs): breadcrumb, h1 + lede + primary CTA, an exchange with a real call, a pricing table, limits, closing band.
+- **Docs / legal**: breadcrumb, h1, `.prose` at 68ch, code blocks, no CTA beyond the header.
+- **Blog**: list at 68ch; posts in `.prose` with a TOC sheet.
 
-- **Home**: hero (`--step-6` h1, lede at 60ch, one primary + one secondary), then the products shown as varied rows rather than a card grid, then the live proof (ledger + real code block), then contact.
-- **Product**: breadcrumb, h1 + lede + primary CTA, a real code block or example, a pricing table, FAQ, closing CTA band on `--surface`.
-- **Docs / legal**: breadcrumb, h1, `.prose` at 68ch, code blocks, and no CTA beyond the header.
-- **Blog**: list at 68ch; posts in `.prose` with a TOC on `--surface`.
+Inner pages currently keep their markup and inherit the theme through the shared tokens, components and `style.css`. The `work/<vertical>/` demo sites are portfolio samples of other businesses' pages and keep their own styles on purpose.
 
 ## Do / don't
 
-Do: sentence case everywhere; one primary per view; neutrals for everything that isn't the primary action; real content in place of decoration; one gutter; keep the scale steps.
+Do: draw the product as request in, reply out; draw measured numbers with their values printed; put each caveat beside the number it qualifies; sentence case; one primary per view; one gutter; the scale steps.
 
-Don't: lime, near-black + neon, warm cream + serif + terracotta; Inter or JetBrains Mono; mono eyebrows, labels or prices; tracked all-caps; "01 · SECTION" numbering; middle-dot meta strings; "→" on buttons; identical rounded-card grids; gradient washes, glow blobs, grid backgrounds; fade-and-slide-up on scroll; robots or brains; green as an accent; inline `style=""`; one-off colours outside `tokens.css`; external font CDNs.
+Don't: near-black with lime or neon; warm cream + serif + terracotta; Inter or JetBrains Mono; mono or tracked all-caps eyebrows; "01 · SECTION" numbering; middle-dot meta strings; stat strips; "→" on buttons; identical rounded-card grids; gradient washes, glow blobs, grid backgrounds; fade-and-slide-up on scroll; robots or brains; green as an accent; the redline on anything that isn't an annotation; inline `style=""`; one-off colours outside `tokens.css`; external font CDNs.

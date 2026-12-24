@@ -23,12 +23,19 @@ export function loadPartials(root) {
   return out;
 }
 
+// The header has four links, so the product pages it no longer lists by name
+// count as part of "/everything/" and still show where the visitor is.
+const NAV_SECTIONS = {
+  "/everything/": ["/webreader/", "/feedline/", "/social-downloader/", "/sprint/", "/lead-response/", "/email-check/", "/templates/", "/work/", "/working-files-kit/", "/cross-stitch-pattern-from-photo"],
+};
+
 // "/webreader/docs/" is in the "/webreader/" section; "/how-it-works" matches itself.
-function inSection(urlPath, href) {
+function matches(urlPath, href) {
   if (href === "/") return urlPath === "/";
   if (href.endsWith("/")) return urlPath.startsWith(href);
   return urlPath === href || urlPath === `${href}.html` || urlPath === `${href}/`;
 }
+const inSection = (urlPath, href) => matches(urlPath, href) || (NAV_SECTIONS[href] || []).some((h) => matches(urlPath, h));
 
 function markCurrent(html, urlPath) {
   if (!urlPath) return html;
