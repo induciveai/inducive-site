@@ -7,6 +7,7 @@ tags: [article-extraction, nodejs, python]
 slug: extract-article-text-from-url
 image: /assets/img/extract-article-text/og.png
 offer: pipfeed
+utm: extract-article-text
 ---
 
 To get the article text from a URL, fetch the HTML yourself, then run a content extractor over it: [Mozilla Readability](https://github.com/mozilla/readability) with [jsdom](https://github.com/jsdom/jsdom) in Node.js, or [trafilatura](https://trafilatura.readthedocs.io/en/latest/) in Python. Both are free and run on your own machine. Neither one runs the page's JavaScript.
