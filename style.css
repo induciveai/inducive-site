@@ -647,12 +647,12 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
 /* Teardown table: scrolls inside its frame on narrow screens. */
 .lr-teardown table { min-width: 900px; }
 .lr-teardown th[scope="row"] { color: var(--ink); font-weight: var(--weight-semibold); white-space: nowrap; }
-.lr-teardown th[scope="row"] span,
+.lr-teardown th[scope="row"] span { display: block; color: var(--muted); font-size: var(--step--2); font-weight: var(--weight-regular); white-space: normal; }
 .lr-teardown td:nth-child(2) { font-variant-numeric: tabular-nums; }
 .lr-teardown td:last-child { color: var(--ink); }
 .lr-teardown tbody tr:last-child th { border-bottom: 0; }
 /* Five prose columns cannot be compared by swiping on a phone, so each row stacks. */
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .lr-teardown table { display: block; min-width: 0; }
   .lr-teardown thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .lr-teardown tbody, .lr-teardown tr, .lr-teardown th, .lr-teardown td { display: block; }
