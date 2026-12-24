@@ -651,6 +651,21 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
 .lr-teardown td:nth-child(2) { font-variant-numeric: tabular-nums; }
 .lr-teardown td:last-child { color: var(--ink); }
 .lr-teardown tbody tr:last-child th { border-bottom: 0; }
+/* Five prose columns cannot be compared by swiping on a phone, so each row stacks. */
+@media (max-width: 640px) {
+  .lr-teardown table { display: block; min-width: 0; }
+  .lr-teardown thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lr-teardown tbody, .lr-teardown tr, .lr-teardown th, .lr-teardown td { display: block; }
+  .lr-teardown th[scope="row"] { white-space: normal; border-bottom: 0; padding-bottom: 0; }
+  .lr-teardown td { border-bottom: 0; padding-block: var(--space-2) 0; overflow-wrap: anywhere; }
+  .lr-teardown tr { border-bottom: var(--hairline); padding-bottom: var(--space-3); }
+  .lr-teardown tbody tr:last-child { border-bottom: 0; }
+  .lr-teardown td::before { display: block; color: var(--ink); font-weight: var(--weight-semibold); }
+  .lr-teardown td:nth-child(2)::before { content: "Price"; }
+  .lr-teardown td:nth-child(3)::before { content: "Promise"; }
+  .lr-teardown td:nth-child(4)::before { content: "Proof"; }
+  .lr-teardown td:nth-child(5)::before { content: "Weakest point"; }
+}
 .lr-scroll-hint { display: none; }
 
 .lr-sides h3 { margin: 0 0 var(--space-3); font-size: var(--step-1); }
