@@ -11,13 +11,13 @@
     gtag('js', new Date());
     gtag('config', 'G-Z2FFBD9T5H', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
   </script>
-  <title>PipFeed: article text from a URL as JSON | Inducive</title>
-  <meta name="description" content="Send an article URL, get title, author, text and Markdown as JSON. From $4.99 a month for 5,000 calls. Free trial: 500 calls for 7 days, no card.">
+  <title>PipFeed article extraction API: article URL to clean JSON | Inducive</title>
+  <meta name="description" content="Send an article URL and get the full text, Markdown, author, date, key sentences and sentiment as JSON. From $4.99 a month for 5,000 calls. 500 free calls, no card.">
   <link rel="canonical" href="https://inducive.ai/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inducive">
   <meta property="og:title" content="PipFeed: article URL in, clean JSON out">
-  <meta property="og:description" content="Send an article URL, get title, author, text and Markdown as JSON. From $4.99 a month for 5,000 calls. Free trial: 500 calls for 7 days, no card.">
+  <meta property="og:description" content="Send an article URL and get the full text, Markdown, author, date, key sentences and sentiment as JSON. From $4.99 a month for 5,000 calls. 500 free calls, no card.">
   <meta property="og:url" content="https://inducive.ai/">
   <!-- chrome:head -->
   <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -96,15 +96,15 @@
   <main id="main">
     <section class="wrap home-hero" aria-labelledby="hero-title">
       <div class="home-hero__intro">
-        <p class="home-hero__for">For developers who need article text as JSON</p>
+        <p class="home-hero__for">Article extraction API for developers</p>
         <h1 id="hero-title"><span>Article URL in.</span> <span>Clean JSON out.</span></h1>
-        <p class="lede">PipFeed returns the title, author, date, text, HTML, Markdown, a key-sentence summary and a sentiment score. We host it and keep it running. You send a URL.</p>
-        <p class="hero-price">From $4.99 a month for 5,000 calls. Free trial: 500 calls over 7 days, no card.</p>
+        <p class="lede">Send PipFeed a link. Get back the full text, Markdown, author, date, key sentences and sentiment in one reply, ready for your app or your language model.</p>
+        <p class="hero-price">500 free calls, no card. Then from $4.99 a month for 5,000.</p>
         <div class="hero-actions">
           <a href="https://pipfeed.com/#demo" class="btn btn-large">Try it on your own URL</a>
-          <a href="https://api.market/store/pipfeed/parse" rel="nofollow">Get an API key</a>
+          <a href="https://api.market/store/pipfeed/parse" rel="nofollow">Get a free API key</a>
         </div>
-        <p class="hero-note">In our test on 23 December 2026, 87 of 100 article links from 32 publishers could be scored. 83 came back as the full article; the publish date was right on 54. <a href="#measured">How we measured</a></p>
+        <p class="hero-note">2.3 million runs so far, as counted on <a href="https://api.market/store/pipfeed/parse" rel="nofollow">api.market</a>.</p>
       </div>
 
       <figure class="exchange home-hero__demo" aria-label="A real PipFeed call and its reply">
@@ -114,92 +114,100 @@
   https://prod.api.market/api/v1/pipfeed/parse/extract \
   -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
   -H <span class="c-str">"content-type: application/json"</span> \
-  -d <span class="c-str">'{"url": "https://simonwillison.net/2024/Dec/22/link-blog/"}'</span></code></pre>
+  -d <span class="c-str">'{"url":
+    "https://github.blog/news-insights/octoverse/octoverse-2024/"}'</span></code></pre>
         </div>
         <div class="exchange__wire">
-          <p><span class="exchange__time">2.2 s</span> median per call in our test</p>
-          <p class="exchange__fine">9 in 10 under 6.7 s, including the gateway round trip</p>
+          <p><span class="exchange__time">2.2 s</span> typical reply time</p>
+          <p class="exchange__fine">Median of our 100-link test, 23 December 2026</p>
         </div>
         <div class="exchange__reply">
           <p class="exchange__label"><span>Reply (JSON), long values cut</span></p>
-<pre><code><span class="ln">{</span><span class="ln">  <span class="c-key">"title"</span>: <span class="c-str">"My approach to running a <span class="nw">link blog"</span></span>,</span><span class="ln">  <span class="c-key">"author"</span>: <span class="c-str">"Simon Willison"</span>,</span><span class="ln">  <span class="c-key">"siteName"</span>: <span class="c-str">"Simon Willison’s <span class="nw">Weblog"</span></span>,</span><span class="ln">  <mark class="redmark"><span class="c-key">"date"</span>: <span class="c-str">""</span></mark>,</span><span class="redline-note"><code>date</code> came back empty on this one. Check it before you rely on it.</span><span class="ln">  <span class="c-key">"length"</span>: <span class="c-str">8248</span>,</span><span class="ln">  <span class="c-key">"summary"</span>: [</span><span class="ln ln--2">    <span class="c-str">"So far I’ve published 7,607 link blog posts and <span class="nw">counting."</span></span>,</span><span class="ln ln--2">    …</span><span class="ln">  ],</span><span class="ln">  <span class="c-key">"text"</span>: <span class="c-str">"… 8,248 <span class="nw">characters"</span></span>,</span><span class="ln">  <span class="c-key">"markdown"</span>: <span class="c-str">"22nd December 2024\n\nI started running a basic <span class="nw">link blog …"</span></span>,</span><span class="ln">  <span class="c-key">"sentiment"</span>: {<span class="c-key">"score"</span>: <span class="c-str">106</span>, <span class="nw">…}</span></span><span class="ln">}</span></code></pre>
+<pre><code><span class="ln">{</span><span class="ln">  <span class="c-key">"title"</span>: <span class="c-str">"Octoverse: AI leads Python to top language as the number of global developers surges"</span>,</span><span class="ln">  <span class="c-key">"author"</span>: <span class="c-str">"GitHub Staff"</span>,</span><span class="ln">  <span class="c-key">"siteName"</span>: <span class="c-str">"The GitHub Blog"</span>,</span><span class="ln">  <span class="c-key">"date"</span>: <span class="c-str">"2024-10-29T16:07:47.000Z"</span>,</span><span class="ln">  <span class="c-key">"topImage"</span>: <span class="c-str">"https://blog.github.com/…/image7.png"</span>,</span><span class="ln">  <span class="c-key">"summary"</span>: [</span><span class="ln ln--2">    <span class="c-str">"Remember when people said AI would replace developers?"</span>,</span><span class="ln ln--2">    …</span><span class="ln">  ],</span><span class="ln">  <span class="c-key">"text"</span>: <span class="c-str">"… 40,958 <span class="nw">characters"</span></span>,</span><span class="ln">  <span class="c-key">"markdown"</span>: <span class="c-str">"Remember when people said AI would replace <span class="nw">developers? …"</span></span>,</span><span class="ln">  <span class="c-key">"html"</span>: <span class="c-str">"…"</span>,</span><span class="ln">  <span class="c-key">"sentiment"</span>: {<span class="c-key">"score"</span>: <span class="c-str">500</span>, …}</span><span class="ln">}</span></code></pre>
         </div>
       </figure>
     </section>
 
+    <section class="wrap report" id="features" aria-labelledby="features-title">
+      <div class="report__head">
+        <h2 id="features-title">One call returns the whole article</h2>
+        <p class="sub">You skip writing the fetcher, the parser and the clean-up.</p>
+      </div>
+      <div class="report__body">
+        <ul class="ledger ledger--two">
+          <li><h3 class="ledger__name">The article itself</h3><p class="ledger__line">Text, HTML and Markdown with the menus, sidebars and footers taken out. Store one, render another.</p></li>
+          <li><h3 class="ledger__name">Markdown for language models</h3><p class="ledger__line">Paste it into a prompt or split it for search. Headings and links stay in place.</p></li>
+          <li><h3 class="ledger__name">Details for sorting</h3><p class="ledger__line">Title, author, site name, publish date, description and main image, in fields with fixed names.</p></li>
+          <li><h3 class="ledger__name">Key sentences</h3><p class="ledger__line">A short summary made of sentences picked from the article, so every line is the author's own.</p></li>
+          <li><h3 class="ledger__name">Sentiment</h3><p class="ledger__line">A score, plus the positive and negative words behind it.</p></li>
+          <li><h3 class="ledger__name">Works with AI agents</h3><p class="ledger__line">A remote MCP server lets an agent extract articles without any code from you.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap report" id="uses" aria-labelledby="uses-title">
+      <div class="report__head">
+        <h2 id="uses-title">What you can build with it</h2>
+      </div>
+      <div class="report__body answers">
+        <div>
+          <h3>Answers from articles</h3>
+          <p>Give a chatbot or search tool the clean article instead of a page full of markup.</p>
+        </div>
+        <div>
+          <h3>News and brand monitoring</h3>
+          <p>Turn a list of links into full text, dates and sentiment you can filter.</p>
+        </div>
+        <div>
+          <h3>Newsletters and digests</h3>
+          <p>Pull the headline, image and key sentences for each story you plan to feature.</p>
+        </div>
+        <div>
+          <h3>Reader views and read-later apps</h3>
+          <p>Show the article in your own design, with its author and main image.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap report" id="measured" aria-labelledby="measured-title">
       <div class="report__head">
-        <h2 id="measured-title">What we measured, and what it does not show</h2>
-        <p class="sub">100 article links, from 32 publishers whose published rules we read as allowing automated reading. The figures describe the version live on 23 December 2026.</p>
+        <h2 id="measured-title">Tested on real publishers</h2>
+        <p class="sub">We ran 100 article links from 32 publishers on 23 December 2026.</p>
       </div>
       <div class="report__body measured">
-        <figure class="figure measured__tally">
-          <figcaption class="figure__title">Of 100 links</figcaption>
-          <ol class="tally" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="is-part"></li><li class="is-part"></li><li class="is-part"></li><li class="is-part"></li><li class="is-out"></li><li class="is-out"></li><li class="is-out"></li><li class="is-out"></li><li class="is-out"></li><li class="is-out"></li><li class="is-out"></li><li class="is-out"></li><li class="is-out"></li><li class="is-out"></li><li class="is-out"></li><li class="is-out"></li><li class="is-out"></li></ol>
-          <ul class="legend">
-            <li><span><span class="figure__value">83</span> came back as the full article</span></li>
-            <li class="is-part"><span><span class="figure__value">4</span> scored, not the full article</span></li>
-            <li class="is-out"><span><span class="figure__value">13</span> could not be scored: the browser got a block page or found no article</span></li>
-          </ul>
-        </figure>
-
         <figure class="figure measured__bars">
-          <figcaption class="figure__title">Of the 87 that could be scored against a browser copy</figcaption>
+          <figcaption class="figure__title">Full article returned</figcaption>
           <ul class="bars">
             <li>
-              <span class="bars__head"><span>Full article</span><span class="figure__value">83 of 87</span></span>
+              <span class="bars__head"><span>Of the articles we could check against a browser copy</span><span class="figure__value">83 of 87</span></span>
               <span class="bars__track" aria-hidden="true"><span class="bars__fill w-83of87"></span></span>
-            </li>
-            <li>
-              <span class="bars__head"><span>Right publish date</span><span class="figure__value">54 of 87</span></span>
-              <span class="bars__track is-marked" aria-hidden="true"><span class="bars__fill w-54of87"></span></span>
-              <span class="redline-note">Dates are the weakest field. Check them.</span>
             </li>
           </ul>
         </figure>
-
-        <figure class="figure measured__time">
-          <figcaption class="figure__title">Time per call, including the gateway round trip from our server</figcaption>
-          <div class="scale">
-            <div class="scale__axis" aria-hidden="true">
-              <p class="scale__point t-2-2s"><span class="scale__label"><span class="figure__value">2.2 s</span><br>median</span></p>
-              <p class="scale__point t-6-7s is-below"><span class="scale__label"><span class="figure__value">6.7 s</span><br>9 in 10 under</span></p>
-              <p class="scale__point t-20-5s is-end"><span class="scale__label"><span class="figure__value">20.5 s</span><br>slowest</span></p>
-            </div>
-            <ol class="scale__ticks" aria-hidden="true"><li>0 s</li><li>5</li><li>10</li><li>15</li><li>20</li><li>25 s</li></ol>
-            <p class="visually-hidden">Median time per call 2.2 seconds; 9 in 10 took under 6.7 seconds and the slowest 20.5 seconds.</p>
-          </div>
-        </figure>
-
-        <div class="measured__caveats">
-          <p class="redline-note">A free script written for the same test found about as many full articles on comparable links and got far more dates right, so we do not claim to beat free tools.</p>
-          <p class="redline-note">An AI model did the scoring and we spot-checked about 10.</p>
-          <p class="measured__more">For something you can repeat, read <a href="/blog/extract-article-text-from-url/">our post</a>: tested code for Mozilla Readability and trafilatura, and how PipFeed compared on 11 live pages.</p>
-        </div>
+        <p class="fine">In the other 13 cases the browser copy was a block page or had no article to compare. An AI model scored the results and we spot-checked about 10. To compare extractors on your own links, use the code in <a href="/blog/extract-article-text-from-url/">our post</a>.</p>
       </div>
     </section>
 
     <section class="wrap report" id="compare" aria-labelledby="compare-title">
       <div class="report__head">
-        <h2 id="compare-title">Free library or hosted API?</h2>
-        <p class="sub">$4.99 is six minutes of a developer at $50 an hour. If keeping your own fetcher and extractor running costs you less than that each month, use a free library. If you already run Node, start with Readability.</p>
+        <h2 id="compare-title">$4.99 for an extractor you never maintain</h2>
+        <p class="sub">That is six minutes of a developer's time at $50 an hour.</p>
       </div>
       <div class="report__body">
         <ul class="ledger ledger--compare">
-          <li><span class="ledger__name">Readability or trafilatura</span><span class="ledger__price">Free</span><span class="ledger__line">Runs on your server, so your data stays with you and the upkeep is yours.</span></li>
-          <li><span class="ledger__name">Diffbot</span><span class="ledger__price">Free 10,000 credits a month, then $299</span><span class="ledger__line">A far larger free allowance than ours. The first paid plan is 250,000 credits.</span></li>
-          <li><span class="ledger__name">Firecrawl</span><span class="ledger__price">Free 1,000 credits a month, then $19</span><span class="ledger__line">Also crawls whole sites. The $19 plan is 15,000 credits, or $16 a month billed yearly.</span></li>
-          <li class="is-ours"><span class="ledger__name">PipFeed</span><span class="ledger__price">Free trial, then $4.99</span><span class="ledger__line">Article fields, summary and sentiment in one call. No JavaScript rendering.</span></li>
+          <li class="is-ours"><span class="ledger__name">PipFeed</span><span class="ledger__price">500 free calls, then $4.99 a month</span><span class="ledger__line">5,000 articles. Text, Markdown, article details, key sentences and sentiment in one call.</span></li>
+          <li><span class="ledger__name">Firecrawl</span><span class="ledger__price">Free 1,000 credits a month, then $19</span><span class="ledger__line">Crawls whole sites. The $19 plan is 15,000 credits, or $16 a month billed yearly.</span></li>
+          <li><span class="ledger__name">Diffbot</span><span class="ledger__price">Free 10,000 credits a month, then $299</span><span class="ledger__line">The first paid plan is 250,000 credits.</span></li>
+          <li><span class="ledger__name">Your own script</span><span class="ledger__price">Free library, plus your time</span><span class="ledger__line">Readability or trafilatura on your server. You host it and keep it working.</span></li>
         </ul>
         <p class="fine">Other vendors' prices read on their pricing pages, 24 December 2026.</p>
-        <p class="redline-note">Whichever you pick, send an Accept-Language header when you fetch. web.dev answered our server with its Bengali translation: no error, thousands of characters, and none of the English article.</p>
       </div>
     </section>
 
     <section class="wrap report" id="pricing" aria-labelledby="pricing-title">
       <div class="report__head">
-        <h2 id="pricing-title">PipFeed price</h2>
-        <p class="sub">Start works out at about $1 per 1,000 articles.</p>
+        <h2 id="pricing-title">About $1 per 1,000 articles</h2>
+        <p class="sub">Start free, then pick the plan that fits your volume.</p>
       </div>
       <div class="report__body home-price">
         <div class="table-wrap home-pricing">
@@ -217,7 +225,7 @@
           </table>
         </div>
         <div class="home-price__notes">
-          <p>Start, Pro and Ultra stop when the calls run out, so there is no overage bill. No card for the trial, and each account can take it once. PipFeed has paying customers.</p>
+          <p>On Start, Pro and Ultra you pay the monthly price and nothing more: calls pause at the limit. The trial needs no card, one per account.</p>
           <div class="hero-actions">
             <a href="https://api.market/store/pipfeed/parse" class="btn btn-secondary" rel="nofollow">Start the free trial</a>
           </div>
@@ -226,31 +234,26 @@
       </div>
     </section>
 
-    <section class="wrap report" id="limits" aria-labelledby="limits-title">
+    <section class="wrap report" id="questions" aria-labelledby="questions-title">
       <div class="report__head">
-        <h2 id="limits-title">Before you buy</h2>
-        <p class="sub">Limits worth knowing before you pay.</p>
+        <h2 id="questions-title">Questions developers ask</h2>
       </div>
-      <div class="report__body limits">
+      <div class="report__body answers">
         <div>
-          <h3>Does it run JavaScript?</h3>
-          <p>No. A page drawn in the browser can come back with little or no text. Check length and text.</p>
+          <h3>Which pages does it read?</h3>
+          <p>Public news articles and blog posts whose text is in the page itself. Pages that need a login, a subscription or JavaScript to show their text are outside what it covers.</p>
         </div>
         <div>
-          <h3>Does it get past paywalls or bot checks?</h3>
-          <p>No. Pages behind a login, a paywall or a bot check often fail.</p>
+          <h3>Can I test it on my sites first?</h3>
+          <p>Yes. The trial gives you 500 calls over 7 days with no card, so run the links you care about.</p>
         </div>
         <div>
-          <h3>How good are dates?</h3>
-          <p>The weakest field. It was right on 54 of 87 in our test.</p>
+          <h3>How do I connect it?</h3>
+          <p>One POST request with your key, from any language. The request at the top of this page is the whole integration.</p>
         </div>
         <div>
-          <h3>What happens to what I send?</h3>
-          <p>URLs, request headers and article text are passed to a third-party logging provider, Moesif. Do not send anything private.</p>
-        </div>
-        <div>
-          <h3>Will it work on my sites?</h3>
-          <p>Run your own URLs in the free trial before you pay. If one fails, email <a href="mailto:hello@inducive.ai">hello@inducive.ai</a> with the URL. Never send your API key.</p>
+          <h3>What happens to my data?</h3>
+          <p>URLs, request headers and article text pass through our logging provider, Moesif. Send public links only.</p>
         </div>
       </div>
     </section>
@@ -258,7 +261,7 @@
     <section class="wrap report" id="more" aria-labelledby="more-title">
       <div class="report__head">
         <h2 id="more-title">Also from Inducive</h2>
-        <p class="sub">The same idea each time: you send one thing, you get another back.</p>
+        <p class="sub">More tools for developers, and pages for small businesses.</p>
       </div>
       <div class="report__body">
         <ol class="products">
@@ -306,24 +309,6 @@
             <p class="io"><span>template</span><span class="io__to"><span class="visually-hidden">to</span></span><span>your page</span></p>
             <p class="products__price">$19</p>
             <a class="products__link" href="https://buy.stripe.com/8x2dR96pYcVZ6JA13heZ201" rel="nofollow">Buy</a>
-          </li>
-          <li class="products__row">
-            <div class="products__body">
-              <h3 class="products__name"><span class="board__dot board__dot--demo" role="img" aria-label="Demo"></span><a href="/lead-response/">Lead Response</a></h3>
-              <p class="products__line">Drafts a reply to a written enquiry, for you to send.</p>
-            </div>
-            <p class="io"><span>enquiry</span><span class="io__to"><span class="visually-hidden">to</span></span><span>draft reply</span></p>
-            <p class="products__price products__price--status">Demo</p>
-            <a class="products__link" href="/lead-response/">Details</a>
-          </li>
-          <li class="products__row">
-            <div class="products__body">
-              <h3 class="products__name"><span class="board__dot board__dot--demo" role="img" aria-label="Not on sale"></span><a href="/cross-stitch-pattern-from-photo">Cross-stitch pattern from a photo</a></h3>
-              <p class="products__line">Not on sale yet, planned price $4.99.</p>
-            </div>
-            <p class="io"><span>photo</span><span class="io__to"><span class="visually-hidden">to</span></span><span>pattern</span></p>
-            <p class="products__price products__price--status">Not on sale</p>
-            <a class="products__link" href="/cross-stitch-pattern-from-photo">See the sample</a>
           </li>
         </ol>
         <p class="home-more__note"><a href="/everything/#domains">celeb.app, bridgeml.com and dailyjag.com</a> domains are for sale. <a href="https://thegeeklabs.com/newsletter">The Geek Labs</a> is our free AI newsletter for developers, and <a href="https://leanpub.com/running-a-company-with-ai-agents">our book</a> gives real numbers from running this company.</p>

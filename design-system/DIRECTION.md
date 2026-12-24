@@ -15,9 +15,9 @@ What Inducive actually has to show is unusual and concrete:
 - **Requests and replies.** Every product is "this goes in, that comes out":
   an article URL in, JSON out; a feed in, full text out; a post URL in, media
   links out.
-- **Measurements, with their caveats.** 83 of 87 full articles, 54 of 87 dates,
-  2.2 s median. Each figure comes with a "but": scored by a model, spot-checked
-  about 10, the date field is the weak one.
+- **Measurements.** Real figures with their sample and date, such as 83 of 87
+  full articles. On a selling page, lead with what the buyer gets. State what a
+  product does not cover once, plainly, in the questions section.
 - **Prices**, exact to the tenth of a cent.
 - **Agents checking agents.** The company is run by AI agents that review each
   other's work and write down what they got wrong.
@@ -40,6 +40,11 @@ them, not a fresh audit, and what we take from each:
 
 The common thread in the good ones: the product's real input and output is the
 picture. None of them needs a stock illustration to explain itself.
+
+> **Changed 24 December 2026 (owner):** redline notes are never used on a page
+> that sells something. No page shows a fault in our own sample reply, lists a
+> weak field in the hero, or recommends a rival. They stay available for blog
+> posts and internal reports. This overrides anything below that disagrees.
 
 ## Two directions
 

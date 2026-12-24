@@ -178,10 +178,10 @@ main > section.home-hero + section.report::before { content: ""; border-top: var
 .home-price__notes .hero-actions { margin-bottom: var(--space-3); }
 
 /* Limits: each one carries the redline in the margin, because each is a caveat. */
-.limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); }
-.limits > div { padding-left: var(--space-4); border-left: 2px solid var(--redline); }
-.limits h3 { margin: 0 0 var(--space-2); font-size: var(--step-1); }
-.limits p { margin: 0; color: var(--muted); }
+.measured .figure__value { white-space: nowrap; }
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); }
+.answers h3 { margin: 0 0 var(--space-2); font-size: var(--step-1); }
+.answers p { margin: 0; color: var(--muted); }
 
 /* Products: name and line, what goes in and out, price, action. */
 .products { margin: 0 0 var(--space-5); padding: 0; list-style: none; border-top: 1px solid var(--ink); }
@@ -238,7 +238,7 @@ main > section.home-hero + section.report::before { content: ""; border-top: var
 @media (max-width: 720px) {
   .home-hero { padding-top: var(--space-6); }
   .ledger--compare > li { grid-template-columns: minmax(0, 1fr); }
-  .limits { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .answers { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
   .tally { grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 2px; }
 }
 @media (max-width: 560px) {

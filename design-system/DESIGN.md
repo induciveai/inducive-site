@@ -20,7 +20,7 @@ The visual system for inducive.ai: the **redline report**. Live reference
 ## Principles
 
 1. **The product is the picture.** Show what goes in and what comes back (the exchange), and draw what we measured (figures). No illustration, glow, gradients or grid backgrounds.
-2. **The caveat sits next to the claim.** Every measured figure that has a "but" gets a redline note beside it, not a footnote.
+2. **Selling pages lead with what the buyer gets** (owner, 24 December 2026). No redline notes on a page that sells something. State the sample and date of a figure in small text, and what the product does not cover once, plainly, in the questions section.
 3. **Paper and ink carry the page.** Cool paper, navy ink, ink rules between sections. Cobalt is the mark and the one primary action. The redline only annotates.
 4. **Two voices of type.** General Sans speaks; Martian Mono shows the material (requests, replies, field names, measured values). Sentence case everywhere.
 5. **One rhythm.** 4px space steps, one gutter, one 68ch measure, one 1200px container, a 4/8 report grid.
@@ -96,7 +96,7 @@ Cobalt on `--ink-surface` is 2.1:1, so dark grounds use `logo-inverse.svg`, and 
 
 Panes may carry a list instead of code (`ul.exchange__body`, sans): a brief in and a page out on `/sprint/`, a task card in and a review out on `/how-it-works`. Use it only for what the page already promises, never for an invented reply. A reply that is a shape from the docs rather than a captured call says so in its label ("Reply shape (JSON), from the docs").
 
-**Redline note.** `.redline-note`: sans, 15px medium, redline text with a 2px redline leader on the left. Inside a reply, wrap the field in `mark.redmark` (wavy underline) and put the note right after it as a `span.redline-note`. Use it only for a real caveat that qualifies a specific figure or field. Never for links, buttons, headings or emphasis.
+**Redline note.** `.redline-note`: sans, 15px medium, redline text with a 2px redline leader on the left. Inside a reply, wrap the field in `mark.redmark` (wavy underline) and put the note right after it as a `span.redline-note`. Blog posts and internal reports only, never a selling page. Never for links, buttons, headings or emphasis.
 
 **Figures.** `figure.figure` with a `figcaption.figure__title`, values in `.figure__value` (mono, tabular). The marks are `aria-hidden`; every value is also printed as text (or given in a `.visually-hidden` sentence).
 - `.tally`: one square per item (`li`, `.is-part`, `.is-out`) with a `.legend`. 50 columns wide, 25 on phones.
