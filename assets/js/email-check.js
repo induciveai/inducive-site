@@ -297,7 +297,7 @@ function summary(result) {
   return el(
     "p",
     "ec-summary",
-    "We found no fault of the four kinds this page checks: no SPF record, two or more SPF records, more than 10 SPF lookups, or no DMARC record. You do not need to pay us for these."
+    "We found no fault of the four kinds this page checks: no SPF record, two or more SPF records, more than 10 SPF lookups, or no DMARC record."
   );
 }
 
@@ -355,9 +355,3 @@ form.addEventListener("submit", async (e) => {
   results.replaceChildren(...render(result));
   track("email_check_run", { result_category: result.category });
 });
-
-for (const buy of document.querySelectorAll("[data-checkout]")) {
-  buy.addEventListener("click", () => {
-    track("begin_checkout", { currency: "USD", value: 49, items: [{ item_name: "Email record fix, one domain", price: 49, quantity: 1 }] });
-  });
-}

@@ -92,11 +92,6 @@ code.ec-record {
 .ec-example { max-width: 820px; }
 .ec-example .exchange__reply code.ec-record { background: var(--ink-raised); color: var(--on-ink); }
 
-.ec-terms { max-width: var(--measure); margin: var(--space-6) 0; }
-.ec-terms p { margin: 0 0 var(--space-2); }
-.ec-actions .btn-ghost { padding: var(--space-2) 0; }
-
-
 .ec-fact { max-width: var(--measure); }
 .ec-figure { max-width: 720px; }
 

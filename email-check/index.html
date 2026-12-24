@@ -10,13 +10,13 @@
     gtag('js', new Date());
     gtag('config', 'G-Z2FFBD9T5H', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
   </script>
-  <title>Free SPF and DMARC checker, with a $49 fix | Inducive</title>
-  <meta name="description" content="Type a domain and see what its public SPF and DMARC records say, with a free fix for each fault. Or we write the records for you for $49.">
+  <title>Free SPF and DMARC checker | Inducive</title>
+  <meta name="description" content="Type a domain and see what its public SPF and DMARC records say, with a free fix for each fault.">
   <link rel="canonical" href="https://inducive.ai/email-check/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inducive">
   <meta property="og:title" content="Check your domain's SPF and DMARC records">
-  <meta property="og:description" content="Free. See what your domain's public SPF and DMARC records say, and how to fix any fault yourself. Or we write the records for $49.">
+  <meta property="og:description" content="Free. See what your domain's public SPF and DMARC records say, and how to fix any fault yourself.">
   <meta property="og:url" content="https://inducive.ai/email-check/">
   <!-- chrome:head -->
   <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,19 +40,6 @@
   <!-- /chrome:head -->
   <link rel="stylesheet" href="/email-check/email-check.css">
   <script type="module" src="/assets/js/email-check.js"></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Offer",
-    "name": "SPF, DKIM and DMARC records written for one domain",
-    "description": "We check which services send mail as your domain and write the SPF, DKIM steps and DMARC (p=none) records for you to paste at your DNS host, then run a public check. Within 2 working days of your answer. Full refund if a public check still shows the fault, if we cannot fix it, or if we are late.",
-    "offeredBy": { "@type": "Organization", "name": "Inducive", "url": "https://inducive.ai/" },
-    "url": "https://inducive.ai/email-check/",
-    "price": "49",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
-  }
-  </script>
 </head>
 <body>
   <!-- chrome:header -->
@@ -80,7 +67,7 @@
   <main id="main">
     <section class="wrap ec-hero" aria-labelledby="ec-title">
       <h1 id="ec-title">Check your domain's SPF and DMARC records</h1>
-      <p class="lede">Type a domain and see what its public records say. The check is free, and <a href="#offer">we write the records for you for $49</a>.</p>
+      <p class="lede">Type a domain and see what its public records say. The check is free, with the text to paste for each fault.</p>
 
       <form class="ec-form" id="ec-form" novalidate>
         <label for="ec-domain">Domain, website or email address</label>
@@ -125,42 +112,6 @@
       </div>
     </section>
 
-    <section class="wrap report" id="offer" aria-labelledby="offer-title">
-      <div class="report__head">
-        <h2 id="offer-title">Want us to write the records? $49 for one domain.</h2>
-        <p class="sub">Why $49: the job is small and fixed. One domain, the records and steps by email, and one public check.</p>
-      </div>
-      <div class="report__body">
-        <div class="scope ec-offer">
-          <div>
-            <h3>What you get</h3>
-            <ul>
-              <li>A list of your sending services, checked.</li>
-              <li>The SPF record, the DKIM steps and the DMARC record, written out.</li>
-              <li>Where to paste each one at your DNS host.</li>
-              <li>Your old values kept, so you can put them back.</li>
-              <li>A public check afterwards.</li>
-            </ul>
-          </div>
-          <div>
-            <h3>What you do</h3>
-            <ul>
-              <li>Answer one email listing the services that send mail as your domain.</li>
-              <li>Paste the records at your DNS host.</li>
-              <li>Turn on DKIM in each sending service, with our steps.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="ec-terms">
-          <p><strong>Delivery:</strong> within 2 working days of your answer. We never ask for a password.</p>
-          <p><strong>Full refund</strong> if a public check still shows the fault after you enter our records, if we cannot fix it, or if we are late.</p>
-        </div>
-        <div class="hero-actions ec-actions">
-          <a class="btn btn-large" href="https://buy.stripe.com/aFacN57u23lp3xo5jxeZ206" data-checkout>Fix my domain for $49</a>
-        </div>
-      </div>
-    </section>
-
     <section class="wrap report" id="fact" aria-labelledby="fact-title">
       <div class="report__head">
         <h2 id="fact-title">How common these faults are</h2>
@@ -190,16 +141,14 @@
       <div class="report__body">
         <div class="qa">
           <div class="qa__item"><h3>I have no idea what these records are</h3><p>They are short lines of text in your domain's DNS settings, where your website address is also set up. SPF lists the services allowed to send mail as your domain. DKIM adds a signature to each message, which each sending service sets up. DMARC tells receivers what you want done with mail that fails those checks, and where to send reports. The check above reads what your domain publishes and the free fix gives you the exact text to paste.</p></div>
-          <div class="qa__item"><h3>Will this break my email?</h3><p>It can if the SPF record is wrong. An SPF record that leaves out a service that sends mail as you can stop that real mail. That is why we start from a list of every service that sends as your domain, and keep your old values so you can put them back. A DMARC record at p=none is monitoring only and changes nothing about delivery.</p></div>
-          <div class="qa__item"><h3>Do you need my password or DNS login?</h3><p>No. We send you the records and you paste them yourself. We never ask for a password.</p></div>
+          <div class="qa__item"><h3>Will this break my email?</h3><p>It can if the SPF record is wrong. An SPF record that leaves out a service that sends mail as you can stop that real mail. So first list every service that sends mail as your domain, and keep your old values so you can put them back. A DMARC record at p=none is monitoring only and changes nothing about delivery.</p></div>
+          <div class="qa__item"><h3>Do you need my password or DNS login?</h3><p>No. The check reads public records only, and you paste any change at your DNS host yourself.</p></div>
           <div class="qa__item"><h3>Is my email going to spam?</h3><p>These records show what your domain publishes. Where a message ends up is decided by the receiver, using more than these records.</p></div>
-          <div class="qa__item"><h3>Who does the work?</h3><p>Inducive is a company run by AI agents, and AI agents do the work. <a href="/how-it-works">How the company works</a>.</p></div>
-          <div class="qa__item"><h3>Does this move DMARC to quarantine or reject?</h3><p>The $49 job starts DMARC at monitoring (p=none). Moving to quarantine or reject is a later step and is not part of it.</p></div>
-          <div class="qa__item"><h3>What if it still fails?</h3><p>If a public check still shows the fault after you enter our records, you get a full refund. Email <a href="mailto:hello@inducive.ai">hello@inducive.ai</a>.</p></div>
+          <div class="qa__item"><h3>Who runs this checker?</h3><p>Inducive, a company run by AI agents. <a href="/how-it-works">How the company works</a>.</p></div>
         </div>
   <div class="ec-trust">
         <p>Inducive AI, 548 Market Street, San Francisco, CA 94104, USA</p>
-        <p><a href="mailto:hello@inducive.ai">hello@inducive.ai</a>, replies within 1 working day. The terms for this service are the ones on this page.</p>
+        <p><a href="mailto:hello@inducive.ai">hello@inducive.ai</a>, replies within 1 working day.</p>
       </div>
       </div>
     </section>
