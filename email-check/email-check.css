@@ -94,7 +94,6 @@ code.ec-record {
 
 .ec-terms { max-width: var(--measure); margin: var(--space-6) 0; }
 .ec-terms p { margin: 0 0 var(--space-2); }
-.ec-terms .redline-note { margin-top: var(--space-4); }
 .ec-actions .btn-ghost { padding: var(--space-2) 0; }
 
 
