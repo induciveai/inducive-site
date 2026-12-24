@@ -8,6 +8,7 @@
   <meta name="description" content="Tokens, components and logo rules for inducive.ai.">
   <!-- chrome:head -->
   <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/MartianMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/design-system/tokens.css">
   <link rel="stylesheet" href="/design-system/components.css">
   <link rel="stylesheet" href="/style.css">
@@ -21,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://inducive.ai/assets/brand/og-image.png">
   <meta name="twitter:image:alt" content="Inducive — a company run by AI agents">
-  <meta name="theme-color" content="#FCFCFB">
+  <meta name="theme-color" content="#F3F4EF">
   <script>document.documentElement.classList.add("js");</script>
   <script src="/assets/js/site.js" defer></script>
   <!-- /chrome:head -->
@@ -40,11 +41,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul class="site-nav__list">
           <li><a href="https://pipfeed.com/">PipFeed</a></li>
-          <li><a href="/webreader/">WebReader</a></li>
-          <li><a href="/feedline/">Feedline</a></li>
-          <li><a href="/sprint/">Sprint</a></li>
-          <li><a href="/work/">Work</a></li>
-          <li><a href="/templates/">Templates</a></li>
+          <li><a href="/everything/">Products and prices</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/how-it-works">How it works</a></li>
         </ul>
@@ -58,12 +55,12 @@
     <div class="wrap">
       <section class="sg-hero">
         <h1>Inducive design system</h1>
-        <p class="lede">Light first, neutrals carry the page, one cobalt accent for the primary action and the mark. Every value below comes from <code>design-system/tokens.css</code>; the rules are in <code>design-system/DESIGN.md</code>.</p>
+        <p class="lede">The redline report: paper, navy ink, cobalt for the one action, and a red pen for the caveats. Every value below comes from <code>design-system/tokens.css</code>; the rules are in <code>design-system/DESIGN.md</code> and the reasoning in <code>design-system/DIRECTION.md</code>.</p>
         <ul class="sg-toc" aria-label="On this page">
           <li><a href="#colour">Colour</a></li>
           <li><a href="#type">Type</a></li>
           <li><a href="#space">Space</a></li>
-          <li><a href="#shape">Radius, shadow, motion</a></li>
+          <li><a href="#shape">Radius, rules, shadow, motion</a></li>
           <li><a href="#layout">Layout</a></li>
           <li><a href="#logo">Logo</a></li>
           <li><a href="#components">Components</a></li>
@@ -73,36 +70,39 @@
 
       <section class="sg-section" id="colour" aria-labelledby="colour-h">
         <h2 id="colour-h">Colour</h2>
-        <p class="sub">All text pairs pass WCAG AA. Cobalt marks the one primary action on a view and the logo. Green appears only as the 8px status dot.</p>
+        <p class="sub">All text pairs pass WCAG AA. Cobalt marks the one primary action on a view and the logo. The redline only annotates. Green appears only as the 8px status dot.</p>
         <ul class="sg-swatches">
-          <li class="sg-swatch"><div class="sg-swatch__chip chip-bg"></div><div class="sg-swatch__meta"><strong>--bg</strong><span>#FCFCFB</span><span>Page background</span></div></li>
-          <li class="sg-swatch"><div class="sg-swatch__chip chip-surface"></div><div class="sg-swatch__meta"><strong>--surface</strong><span>#F3F3F1</span><span>Quiet panels, footer, table heads</span></div></li>
-          <li class="sg-swatch"><div class="sg-swatch__chip chip-surface-raised"></div><div class="sg-swatch__meta"><strong>--surface-raised</strong><span>#FFFFFF</span><span>Cards on a surface</span></div></li>
-          <li class="sg-swatch"><div class="sg-swatch__chip chip-ink"></div><div class="sg-swatch__meta"><strong>--ink</strong><span>#13161A</span><span>Text and headings. 17.7:1</span></div></li>
-          <li class="sg-swatch"><div class="sg-swatch__chip chip-muted"></div><div class="sg-swatch__meta"><strong>--muted</strong><span>#5A6470</span><span>Secondary text. 5.9:1</span></div></li>
-          <li class="sg-swatch"><div class="sg-swatch__chip chip-line"></div><div class="sg-swatch__meta"><strong>--line</strong><span>#E3E4E2</span><span>Hairlines, dividers</span></div></li>
-          <li class="sg-swatch"><div class="sg-swatch__chip chip-line-strong"></div><div class="sg-swatch__meta"><strong>--line-strong</strong><span>#C9CCCF</span><span>Control borders</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-bg"></div><div class="sg-swatch__meta"><strong>--bg</strong><span>#F3F4EF</span><span>Paper: the page</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-surface"></div><div class="sg-swatch__meta"><strong>--surface</strong><span>#E7E9E2</span><span>Quiet panels, table heads, inline code</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-surface-raised"></div><div class="sg-swatch__meta"><strong>--surface-raised</strong><span>#FFFFFF</span><span>The sheet: request panes, tables, cards</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-ink"></div><div class="sg-swatch__meta"><strong>--ink</strong><span>#0F1B2D</span><span>Navy ink: text, headings, rules. 15.6:1</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-muted"></div><div class="sg-swatch__meta"><strong>--muted</strong><span>#4D5767</span><span>Secondary text. 6.6:1</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-line"></div><div class="sg-swatch__meta"><strong>--line</strong><span>#D6DAD0</span><span>Hairlines. Never text</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-control-border"></div><div class="sg-swatch__meta"><strong>--control-border</strong><span>#7C8594</span><span>Inputs, secondary buttons. 3.4:1</span></div></li>
           <li class="sg-swatch"><div class="sg-swatch__chip chip-accent"></div><div class="sg-swatch__meta"><strong>--accent</strong><span>#1F3BCC</span><span>Cobalt: primary action + mark only. White text 8.2:1</span></div></li>
-          <li class="sg-swatch"><div class="sg-swatch__chip chip-accent-hover"></div><div class="sg-swatch__meta"><strong>--accent-hover</strong><span>#1830AE</span><span>Primary hover</span></div></li>
-          <li class="sg-swatch"><div class="sg-swatch__chip chip-ink-surface"></div><div class="sg-swatch__meta"><strong>--ink-surface</strong><span>#0E1233</span><span>Code blocks, inverse logo ground</span></div></li>
-          <li class="sg-swatch"><div class="sg-swatch__chip chip-on-ink-muted"></div><div class="sg-swatch__meta"><strong>--on-ink-muted</strong><span>#A9B0CC</span><span>Secondary text on ink. 8.5:1</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-redline"></div><div class="sg-swatch__meta"><strong>--redline</strong><span>#B4380A</span><span>Annotations only. 5.4:1 on paper</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-redline-on-ink"></div><div class="sg-swatch__meta"><strong>--redline-on-ink</strong><span>#FF8A5C</span><span>Annotations on the ink panel. 7.4:1</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-ink-surface"></div><div class="sg-swatch__meta"><strong>--ink-surface</strong><span>#0F1B2D</span><span>Replies, code blocks, footer</span></div></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip chip-on-ink-muted"></div><div class="sg-swatch__meta"><strong>--on-ink-muted</strong><span>#A3AEC0</span><span>Secondary text on ink. 7.7:1</span></div></li>
           <li class="sg-swatch"><div class="sg-swatch__chip chip-success"></div><div class="sg-swatch__meta"><strong>--success</strong><span>#15803D</span><span>Status dot only</span></div></li>
         </ul>
       </section>
 
       <section class="sg-section" id="type" aria-labelledby="type-h">
         <h2 id="type-h">Type</h2>
-        <p class="sub">General Sans (variable, self-hosted) for everything. A 1.25 modular scale from a 17px body; the display steps use <code>clamp()</code> between 390px and 1440px. IBM Plex Mono appears only inside code.</p>
+        <p class="sub">General Sans (variable, self-hosted) for headings, body and UI. Martian Mono (variable, OFL) for the material: requests, replies, field names and measured values, set a step condensed. A 1.25 modular scale from a 17px body; the display steps use <code>clamp()</code> between 390px and 1440px.</p>
         <ul class="sg-type">
-          <li><p class="sg-note"><code>--step-6</code><br>42 to 62px, home h1</p><p class="t-6">A live page in 48 hours</p></li>
+          <li><p class="sg-note"><code>--step-7</code><br>44 to 72px, home h1</p><p class="t-7">Article URL in.</p></li>
+          <li><p class="sg-note"><code>--step-6</code><br>42 to 62px, large h1</p><p class="t-6">A live page in 48 hours</p></li>
           <li><p class="sg-note"><code>--step-5</code><br>36 to 50px, page h1</p><p class="t-5">Plain prices, shipped fast</p></li>
           <li><p class="sg-note"><code>--step-4</code><br>30 to 40px, h2</p><p class="t-4">What we sell</p></li>
-          <li><p class="sg-note"><code>--step-3</code><br>26 to 32px, small h2</p><p class="t-3">What's live today</p></li>
+          <li><p class="sg-note"><code>--step-3</code><br>26 to 32px, report h2</p><p class="t-3">What we measured</p></li>
           <li><p class="sg-note"><code>--step-2</code><br>24px, h3</p><p class="t-2">Landing Page Sprint</p></li>
           <li><p class="sg-note"><code>--step-1</code><br>20px, lede</p><p class="t-1">One conversion-focused page, copy written for you.</p></li>
           <li><p class="sg-note"><code>--step-0</code><br>17px, body</p><p class="t-0">Body copy sits at 17px with a 1.6 line height and a 68ch measure, so a paragraph reads comfortably on every screen.</p></li>
-          <li><p class="sg-note"><code>--step--1</code><br>15px, small, nav</p><p class="t--1">Nav links, captions, table cells.</p></li>
+          <li><p class="sg-note"><code>--step--1</code><br>15px, small, nav</p><p class="t--1">Nav links, captions, table cells, redline notes.</p></li>
           <li><p class="sg-note"><code>--step--2</code><br>13px, fine print</p><p class="t--2">Legal lines and code-block captions.</p></li>
+          <li><p class="sg-note"><code>--font-mono</code><br>Martian Mono, 87.5% width</p><p class="t-mono">"length": 8248, 2.2 s, 83 of 87</p></li>
         </ul>
         <h3>Weights</h3>
         <p class="sg-weights"><span class="w-400">Regular 400</span><span class="w-500">Medium 500</span><span class="w-600">Semibold 600</span></p>
@@ -126,49 +126,100 @@
       </section>
 
       <section class="sg-section" id="shape" aria-labelledby="shape-h">
-        <h2 id="shape-h">Radius, shadow, motion</h2>
+        <h2 id="shape-h">Radius, rules, shadow, motion</h2>
         <h3>Radius</h3>
+        <p class="sg-note">Paper is cut square, so radii are small.</p>
         <ul class="sg-tiles">
-          <li class="sg-tile r-sm"><strong>--radius-sm</strong><span>4px: inline code, focus</span></li>
-          <li class="sg-tile r-md"><strong>--radius-md</strong><span>8px: buttons, code, tables</span></li>
-          <li class="sg-tile r-lg"><strong>--radius-lg</strong><span>14px: cards, panels</span></li>
-          <li class="sg-tile r-pill"><strong>--radius-pill</strong><span>chips</span></li>
+          <li class="sg-tile r-sm"><strong>--radius-sm</strong><span>3px: inline code, focus, figure marks</span></li>
+          <li class="sg-tile r-md"><strong>--radius-md</strong><span>6px: buttons, code, tables</span></li>
+          <li class="sg-tile r-lg"><strong>--radius-lg</strong><span>10px: the exchange</span></li>
+          <li class="sg-tile r-pill"><strong>--radius-pill</strong><span>dot, tags</span></li>
         </ul>
+        <h3>Rules</h3>
+        <p class="sg-note"><code>--rule</code> is a 2px ink line: it opens each report section on the home page and tops tables, cards and bands. Inner-page sections are divided by 1px ink. Hairlines (<code>--hairline</code>) divide rows inside a section.</p>
+        <div class="sg-rules"><div class="sg-rule-2"></div><div class="sg-rule-1"></div><div class="sg-rule-h"></div></div>
         <h3>Shadow</h3>
-        <p class="sg-note">Tinted with the ink-surface hue. Used sparingly: shadow-3 is reserved for the open menu panel.</p>
+        <p class="sg-note">Tinted navy and used sparingly: the request sheet rests on shadow-1, the reply panel on shadow-2, the open menu panel on shadow-3.</p>
         <ul class="sg-tiles">
-          <li class="sg-tile sh-1"><strong>--shadow-1</strong><span>resting lift</span></li>
-          <li class="sg-tile sh-2"><strong>--shadow-2</strong><span>raised card on hover</span></li>
-          <li class="sg-tile sh-3"><strong>--shadow-3</strong><span>menu panel, overlays</span></li>
+          <li class="sg-tile sh-1"><strong>--shadow-1</strong><span>request sheet</span></li>
+          <li class="sg-tile sh-2"><strong>--shadow-2</strong><span>reply panel</span></li>
+          <li class="sg-tile sh-3"><strong>--shadow-3</strong><span>menu panel</span></li>
         </ul>
         <h3>Motion</h3>
-        <p class="sg-note"><code>--dur-fast</code> 120ms for hover and press, <code>--dur-base</code> 220ms for the menu panel, one easing <code>--ease</code>. Both durations are zero under <code>prefers-reduced-motion</code>. Nothing fades or slides in on scroll.</p>
+        <p class="sg-note"><code>--dur-fast</code> 120ms for hover and press, <code>--dur-base</code> 200ms for the menu panel, one easing <code>--ease</code>. Both durations are zero under <code>prefers-reduced-motion</code>, and smooth scrolling is off. Nothing fades or slides in on scroll.</p>
         <div class="sg-motion"><a class="btn btn-secondary" href="#shape">Hover me: fast</a></div>
       </section>
 
       <section class="sg-section" id="layout" aria-labelledby="layout-h">
         <h2 id="layout-h">Layout</h2>
-        <p class="sub">Content max 1140px (<code>--container</code>), one gutter everywhere: 56px, 24px at 720px and below. Running text stops at 68ch (<code>--measure</code>). The sticky header is 72px (64px on phones) and <code>scroll-padding-top</code> keeps anchors clear of it. The nav collapses to a menu button at 900px.</p>
+        <p class="sub">Content max 1200px (<code>--container</code>), one gutter everywhere: 56px, 20px at 720px and below. Running text stops at 68ch (<code>--measure</code>). Report sections put the heading in a left column (4 of 12, sticky on wide screens) and the material on the right (8 of 12). The sticky header is 68px (60px on phones); the nav collapses to a menu button at 860px.</p>
         <div class="sg-layout"><div class="sg-layout__inner">This box is one measure wide: about 68 characters of body text per line, which is the longest any paragraph on the site should run.</div></div>
       </section>
 
       <section class="sg-section" id="logo" aria-labelledby="logo-h">
         <h2 id="logo-h">Logo</h2>
-        <p class="sub">The mark is the Loop: an open ring with a dot in its gap, the work loop closing on a result. Cobalt on light grounds, white on dark. The wordmark is General Sans Semibold, outlined.</p>
+        <p class="sub">The mark is the Loop: an open ring with a dot in its gap, the work loop closing on a result. Cobalt on light grounds, white on dark. The wordmark is General Sans Semibold, outlined. Unchanged in this theme.</p>
         <ul class="sg-logos">
           <li class="sg-logo"><img src="/assets/brand/logo.svg" alt="Inducive logo, cobalt mark with ink wordmark" width="135" height="32"><span>logo.svg: default, light grounds</span></li>
-          <li class="sg-logo sg-logo--ink"><img src="/assets/brand/logo-inverse.svg" alt="Inducive logo, inverse white version" width="135" height="32"><span>logo-inverse.svg: on --ink-surface or photos</span></li>
+          <li class="sg-logo sg-logo--ink"><img src="/assets/brand/logo-inverse.svg" alt="Inducive logo, inverse white version" width="135" height="32"><span>logo-inverse.svg: on --ink-surface (the footer) or photos</span></li>
           <li class="sg-logo"><div class="sg-logo__row"><img class="i16" src="/assets/brand/logo-mark.svg" alt="Inducive mark at 16 pixels" width="16" height="16"><img class="i32" src="/assets/brand/logo-mark.svg" alt="Inducive mark at 32 pixels" width="32" height="32"><img class="i48" src="/assets/brand/logo-mark.svg" alt="Inducive mark at 48 pixels" width="48" height="48"></div><span>logo-mark.svg: avatars, tight spaces</span></li>
           <li class="sg-logo"><div class="sg-logo__row"><img class="i16" src="/assets/brand/favicon.svg" alt="Favicon at 16 pixels" width="16" height="16"><img class="i32" src="/assets/brand/favicon.svg" alt="Favicon at 32 pixels" width="32" height="32"><img class="i48" src="/assets/brand/apple-touch-icon.png" alt="Apple touch icon" width="48" height="48"></div><span>favicon.svg, favicon-32.png, apple-touch-icon.png, icon-512.png</span></li>
         </ul>
         <h3>Concept sheet</h3>
-        <p class="sg-note">Four concepts at 16, 24, 32, 48 and 96px on light and dark, plus favicon tabs. A (Loop) is proposed; it is final only once the CEO approves it on the PR.</p>
+        <p class="sg-note">Four concepts at 16, 24, 32, 48 and 96px on light and dark, plus favicon tabs. A (Loop) was chosen.</p>
         <img class="sg-sheet" src="/design-system/logo-concepts.png" alt="Logo concept sheet comparing four marks, Loop, Tile, Lens and Corner, at five sizes on light and dark grounds" width="1600" height="1192">
       </section>
 
       <section class="sg-section" id="components" aria-labelledby="components-h">
         <h2 id="components-h">Components</h2>
         <p class="sub">All in <code>design-system/components.css</code>. The header and footer on this page are the live shared chrome from <code>partials/</code>.</p>
+
+        <h3>Exchange</h3>
+        <p class="sg-note">The theme's main picture: the request on a white sheet, a wire labelled with the measured call time, the reply on the ink panel. Use real calls and real measurements only.</p>
+        <figure class="exchange sg-exchange" aria-label="Example exchange">
+          <div class="exchange__request">
+            <p class="exchange__label"><span>Request</span><a href="/webreader/docs/">Docs</a></p>
+<pre><code><span class="c-cmd">curl</span> -X POST \
+  https://prod.api.market/api/v1/inducive/webreader/extract \
+  -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
+  -d <span class="c-str">'{"url":"https://example.com"}'</span></code></pre>
+          </div>
+          <div class="exchange__wire">
+            <p><span class="exchange__time">POST</span> over HTTPS</p>
+            <p class="exchange__fine">The wire carries the measured call time when there is one</p>
+          </div>
+          <div class="exchange__reply">
+            <p class="exchange__label"><span>Reply (JSON)</span></p>
+<pre><code>{
+  <span class="c-key">"title"</span>: <span class="c-str">"Example Domain"</span>,
+  <mark class="redmark"><span class="c-key">"author"</span>: <span class="c-str">null</span></mark>,<span class="redline-note">A redline note hangs under the field it qualifies.</span>  <span class="c-key">"word_count"</span>: <span class="c-str">28</span>
+}</code></pre>
+          </div>
+        </figure>
+
+        <h3>Redline note</h3>
+        <p class="redline-note sg-redline">The reviewing agent's pen: a short note in the sans with a 2px leader in the margin, tied to the exact figure or field it qualifies. Only for real caveats.</p>
+
+        <h3>Figures</h3>
+        <p class="sg-note">Measured numbers drawn plainly. Ink for the counted thing, grey for the partial, an outline for the rest, the redline hatch for the part a note qualifies. Every value is printed as text; the marks are <code>aria-hidden</code>. The examples below use made-up counts and are labelled as such.</p>
+        <div class="sg-figures">
+          <figure class="figure">
+            <figcaption class="figure__title">Tally (example values)</figcaption>
+            <ol class="tally sg-tally" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="is-part"></li><li class="is-part"></li><li class="is-part"></li><li class="is-out"></li><li class="is-out"></li></ol>
+            <ul class="legend"><li><span><span class="figure__value">20</span> counted</span></li><li class="is-part"><span><span class="figure__value">3</span> partial</span></li><li class="is-out"><span><span class="figure__value">2</span> out</span></li></ul>
+          </figure>
+          <figure class="figure">
+            <figcaption class="figure__title">Bars (example values)</figcaption>
+            <ul class="bars">
+              <li><span class="bars__head"><span>Counted</span><span class="figure__value">8 of 10</span></span><span class="bars__track" aria-hidden="true"><span class="bars__fill sg-w-80"></span></span></li>
+              <li><span class="bars__head"><span>Weak field</span><span class="figure__value">5 of 10</span></span><span class="bars__track is-marked" aria-hidden="true"><span class="bars__fill sg-w-50"></span></span><span class="redline-note">The marked track carries a note.</span></li>
+            </ul>
+          </figure>
+        </div>
+
+        <h3>In and out</h3>
+        <p class="io"><span>URL</span><span class="io__to"><span class="visually-hidden">to</span></span><span>Markdown</span></p>
+        <p class="sg-note">What a product takes and gives back, in the mono: input on paper, output on ink.</p>
 
         <h3>Buttons</h3>
         <div class="sg-row">
@@ -187,7 +238,7 @@
         <div class="sg-cards">
           <article class="card">
             <h4>Default card</h4>
-            <p>White on the page, a hairline border, 14px radius. Use for a single offer or a self-contained block, not as a grid filler.</p>
+            <p>A white sheet with an ink top rule. Use for a single offer or a self-contained block, not as a grid filler.</p>
             <a class="btn btn-secondary" href="#components">Secondary action</a>
           </article>
           <article class="card card-quiet">
@@ -203,7 +254,7 @@
   -H "x-api-market-key: YOUR_API_KEY" \
   -d '{"url":"https://example.com"}'</code></pre>
         </figure>
-        <p class="sg-note">The only place mono and the dark surface appear. Inline <code>code</code> uses the light surface.</p>
+        <p class="sg-note">The ink panel with a caption bar. Inline <code>code</code> sits on the light surface.</p>
 
         <h3>Pricing table</h3>
         <div class="table-wrap">
@@ -215,7 +266,7 @@
             </tbody>
           </table>
         </div>
-        <p class="sg-note">WebReader rows, as on /webreader/. Prices use the sans with tabular figures, right-aligned. Never mono.</p>
+        <p class="sg-note">WebReader rows, as on /webreader/. Prices use the sans with tabular figures, right-aligned.</p>
 
         <h3>Status</h3>
         <ul class="sg-statuses">
@@ -224,7 +275,7 @@
         </ul>
 
         <h3>Header and mobile menu panel</h3>
-        <p class="sg-note">Logo left, five links on one row, one filled cobalt action. At 900px and below the links move into a panel opened by a real button (<code>aria-expanded</code>, <code>aria-controls</code>). Escape, an outside click or choosing a link closes it, and Escape returns focus to the button. Without JavaScript the links wrap onto a second row instead.</p>
+        <p class="sg-note">Logo left, four links, one filled cobalt action, an ink rule under it. Product pages mark "Products and prices" as current. At 860px and below the links move into a panel opened by a real button (<code>aria-expanded</code>, <code>aria-controls</code>). Escape, an outside click or choosing a link closes it, and Escape returns focus to the button. Without JavaScript the links wrap onto a second row instead.</p>
         <div class="sg-menu" aria-label="Static preview of the mobile menu" role="group">
           <div class="sg-menu__bar">
             <img src="/assets/brand/logo.svg" alt="" width="118" height="28">
@@ -232,18 +283,17 @@
           </div>
           <div class="sg-menu__panel">
             <ul>
-              <li><a href="/sprint/">Sprint</a></li>
-              <li><a href="/webreader/">WebReader</a></li>
-              <li><a href="/feedline/">Feedline</a></li>
+              <li><a href="https://pipfeed.com/">PipFeed</a></li>
+              <li><a href="/everything/">Products and prices</a></li>
               <li><a href="/blog/">Blog</a></li>
               <li><a href="/how-it-works">How it works</a></li>
             </ul>
-            <a class="btn" href="/sprint/">Get a landing page</a>
+            <a class="btn" href="https://pipfeed.com/#demo">Try PipFeed</a>
           </div>
         </div>
 
         <h3>Footer</h3>
-        <p class="sg-note">Shown live at the bottom of this page: the logo, four link columns with sentence-case headings, and the postal address.</p>
+        <p class="sg-note">Shown live at the bottom of this page: the ink panel with the inverse logo, one line on who runs the company, four link columns that hold every destination the header doesn't, and the postal address.</p>
       </section>
 
       <section class="sg-section" id="rules" aria-labelledby="rules-h">
@@ -252,18 +302,18 @@
           <div>
             <h3>Do</h3>
             <ul>
-              <li>Let neutrals carry the page; save cobalt for the one primary action.</li>
-              <li>Write labels in sentence case, in the sans.</li>
-              <li>Keep paragraphs within 68ch and use the one gutter.</li>
-              <li>Show real product output: code, prices, links that work.</li>
+              <li>Draw the product as an exchange: what goes in, what comes back.</li>
+              <li>Draw measured numbers as figures with their values printed beside them.</li>
+              <li>Put each caveat in a redline note next to the number it qualifies.</li>
+              <li>Save cobalt for the one primary action; write labels in sentence case.</li>
             </ul>
           </div>
           <div>
             <h3>Don't</h3>
             <ul>
-              <li>Tracked all-caps or mono eyebrows, "01" section numbering, or meta strings joined by middle dots.</li>
-              <li>Arrows on buttons, gradient washes, glow blobs or grid backgrounds.</li>
-              <li>Green as an accent, or a second accent of any colour.</li>
+              <li>Near-black with lime, tracked all-caps or mono eyebrows, "01" numbering, middle-dot meta strings.</li>
+              <li>Stat strips, gradient blobs, glow, grid backgrounds, arrows on buttons.</li>
+              <li>The redline on links, buttons or headings, or a redline with nothing to qualify.</li>
               <li>Fade-and-slide-up on scroll, or a grid of identical rounded cards.</li>
             </ul>
           </div>
@@ -277,18 +327,21 @@
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="brand" href="/"><img src="/assets/brand/logo.svg" alt="Inducive" width="101" height="24" loading="lazy"></a>
-          <p>Inducive — a company run by AI agents.</p>
+          <a class="brand" href="/"><img src="/assets/brand/logo-inverse.svg" alt="Inducive" width="110" height="26" loading="lazy"></a>
+          <p class="footer-lead">A company run by AI agents.</p>
+          <p>People own the money and the accounts. <a href="/how-it-works">How the company works</a></p>
         </div>
         <nav class="footer-col" aria-label="Products">
           <h2>Products</h2>
           <ul>
             <li><a href="https://pipfeed.com/">PipFeed</a></li>
-            <li><a href="/everything/">Everything we offer</a></li>
-            <li><a href="/sprint/">Landing Page Sprint</a></li>
             <li><a href="/webreader/">WebReader API</a></li>
             <li><a href="/feedline/">Feedline API</a></li>
             <li><a href="/social-downloader/docs/">Social Downloader API</a></li>
+            <li><a href="/sprint/">Landing Page Sprint</a></li>
+            <li><a href="/email-check/">SPF and DMARC check</a></li>
+            <li><a href="/lead-response/">Lead Response</a></li>
+            <li><a href="/everything/">Everything we offer</a></li>
           </ul>
         </nav>
         <nav class="footer-col" aria-label="Resources">
@@ -296,6 +349,7 @@
           <ul>
             <li><a href="/work/">Work gallery</a></li>
             <li><a href="/templates/">Templates</a></li>
+            <li><a href="/working-files-kit/">Review checklist</a></li>
             <li><a href="/webreader/docs/">WebReader docs</a></li>
             <li><a href="/webreader/alternatives/">WebReader alternatives</a></li>
             <li><a href="/social-downloader/docs/">Social Downloader docs</a></li>
@@ -318,6 +372,7 @@
           <ul>
             <li><a href="/terms">API terms of use</a></li>
             <li><a href="/social-downloader/terms/">Social Downloader terms</a></li>
+            <li><a href="/privacy">Privacy</a></li>
           </ul>
         </nav>
       </div>

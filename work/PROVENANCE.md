@@ -49,7 +49,7 @@ page and re-checks are noted in each `README.md`.
 | Asset | File | Origin | Licence |
 |---|---|---|---|
 | General Sans (variable, 200–700) | `/assets/fonts/GeneralSans-Variable.woff2` | Indian Type Foundry, via Fontshare | ITF Free Font Licence (see `/assets/fonts/LICENSE-GeneralSans-FFL.txt`) |
-| IBM Plex Mono (400, 500) | `/assets/fonts/IBMPlexMono-*.woff2` | IBM Plex project | SIL Open Font License (`/assets/fonts/LICENSE-IBMPlexMono-OFL.txt`) — used only inside real code blocks |
+| Martian Mono (variable, latin subset) | `/assets/fonts/MartianMono-Variable.woff2` | The Martian Mono Project Authors (Evil Martians), latin file via Fontsource 5.3.1 | SIL Open Font License (`/assets/fonts/LICENSE-MartianMono-OFL.txt`) — requests, replies, field names and measured values |
 | System serif (display headings on `med-spa`, `law-firm`) | system stack: `Georgia, "New York", Times, serif` | Operating system | System fonts — no download |
 
 No external font CDNs. General Sans is preloaded with `font-display: swap`.

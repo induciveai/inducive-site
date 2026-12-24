@@ -132,6 +132,17 @@ test('desktop nav sits on one row inside the header', async ({ page }) => {
   expect(ok).toBe(true);
 });
 
+// The header was cut from eight links to four; nothing it used to reach may
+// fall out of the chrome.
+test('every destination the old header linked to is in the header or footer', async ({ page }) => {
+  const old = ['https://pipfeed.com/', '/webreader/', '/feedline/', '/sprint/', '/work/', '/templates/', '/blog/', '/how-it-works'];
+  for (const path of ['/', '/webreader/', '/blog/']) {
+    await page.goto(path);
+    const chrome = await page.$$eval('.site-header a, .site-footer a', (links) => links.map((a) => a.getAttribute('href').split('?')[0]));
+    expect(old.filter((h) => !chrome.includes(h)), path).toEqual([]);
+  }
+});
+
 // The buying clicks are the only way we see a buyer, so a silent break matters.
 test('outbound clicks are tagged and sent to GA4; internal links are not', async ({ page, context }) => {
   await context.route(/^https:\/\//, (route) => route.abort());

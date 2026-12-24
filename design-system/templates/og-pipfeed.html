@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <style>
+  /* "Redline report" theme (design-system/DIRECTION.md): paper, navy ink, the
+     2px ink rule of a printed sheet. Colours are tokens.css values. */
   @font-face{font-family:"General Sans";src:url("../../assets/fonts/GeneralSans-Variable.woff2") format("woff2");font-weight:200 700;font-style:normal;}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
-  :root{--bg:#FCFCFB;--ink:#13161A;--muted:#5A6470;--line:#E3E4E2;--accent:#1F3BCC;}
+  :root{--bg:#F3F4EF;--ink:#0F1B2D;--muted:#4D5767;--line:#D6DAD0;}
   html,body{width:1200px;height:630px;}
   body{background:var(--bg);color:var(--ink);font-family:"General Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-       display:flex;flex-direction:column;justify-content:space-between;padding:64px;}
+       display:flex;flex-direction:column;justify-content:space-between;padding:60px 64px 56px;}
   .lockup{height:44px;width:186px;display:block;align-self:flex-start;}
-  .hero{max-width:1000px;}
-  .headline{font-size:88px;line-height:1.04;font-weight:600;letter-spacing:-0.025em;margin-top:56px;}
-  .sub{margin-top:24px;font-size:30px;line-height:1.35;color:var(--muted);font-weight:400;max-width:920px;}
-  .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px;}
-  .foot .domain{font-size:22px;color:var(--muted);font-weight:500;letter-spacing:-0.01em;}
-  .foot .badge{font-size:22px;color:var(--muted);font-weight:500;}
+  .hero{border-top:2px solid var(--ink);padding-top:44px;}
+  .headline{font-size:92px;line-height:1.02;font-weight:600;letter-spacing:-0.035em;}
+  .sub{margin-top:28px;font-size:30px;line-height:1.35;color:var(--muted);font-weight:400;max-width:960px;text-wrap:balance;}
+  .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;}
+  .foot span{font-size:22px;color:var(--muted);font-weight:500;letter-spacing:-0.01em;}
 </style>
 </head>
 <body>
@@ -28,8 +29,8 @@
     <div class="sub">PipFeed returns title, author, text and Markdown as JSON. From $4.99 a month for 5,000 calls.</div>
   </div>
   <div class="foot">
-    <span class="domain">inducive.ai</span>
-    <span class="badge">pipfeed.com</span>
+    <span>inducive.ai</span>
+    <span>pipfeed.com</span>
   </div>
 </body>
 </html>

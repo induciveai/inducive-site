@@ -11,13 +11,13 @@ works. No fake testimonials, logos, or numbers.
 
 ## Files
 
-- `index.html` — home: PipFeed first (call, measured results, comparison, price, limits), then the other offers and who runs the company
+- `index.html` — home: PipFeed first (a real call and its reply, the measured results drawn as figures, comparison, price, limits), then the other offers and who runs the company
 - `everything/` — the one list of what a visitor can use or buy. Prices here, on the home page and in `llms.txt` must match the live listings
 - `how-it-works.html` — how the company works (served at `/how-it-works`)
-- `design-system/` — the design system: `tokens.css`, `components.css`, `DESIGN.md` (rules), and the noindex style guide at `/design-system/`
+- `design-system/` — the design system: `DIRECTION.md` (why the theme looks the way it does), `tokens.css`, `components.css`, `DESIGN.md` (rules), and the noindex style guide at `/design-system/`
 - `style.css` — page-level styles, built from the tokens
 - `partials/` — the one source for the site chrome (`head.html`, `header.html`, `footer.html`); the build stamps them into the `<!-- chrome:* -->` regions of every page. Edit these, never a stamped region
-- `assets/brand/` — logo, favicon and app icons; `assets/fonts/` — self-hosted General Sans + IBM Plex Mono; `assets/js/site.js` — mobile menu
+- `assets/brand/` — logo, favicon and app icons; `assets/fonts/` — self-hosted General Sans + Martian Mono, with licences; `assets/js/site.js` — mobile menu and outbound-click tagging
 - `blog/` — **generated** by `scripts/build.mjs` (index, one folder per post, `feed.xml`); don't edit by hand
 - `posts/` — blog sources, one Markdown file per post; `posts/drafts/` is never published
 - `scripts/build.mjs` — the build (blog + chrome stamping via `scripts/chrome.mjs`); also rewrites the blog block of `sitemap.xml`
