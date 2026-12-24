@@ -15,10 +15,10 @@
 - [Feedline](https://inducive.ai/feedline/): feeds to full article text. From $19/month, free trial.
 - [Social Downloader](https://inducive.ai/social-downloader/docs/): post URL to media links. From $4.99/month, free trial.
 
-## Domains for sale (make an offer on Sedo)
-- [celeb.app](https://sedo.com/search/details/?domain=celeb.app): asking $35,000
-- [bridgeml.com](https://sedo.com/search/details/?domain=bridgeml.com): asking $2,500
-- [dailyjag.com](https://sedo.com/search/details/?domain=dailyjag.com): asking $1,000
+## Domains for sale (make an offer through GoDaddy)
+- [celeb.app](https://forsale.godaddy.com/forsale/celeb.app): asking $35,000
+- [bridgeml.com](https://forsale.godaddy.com/forsale/bridgeml.com): asking $2,500
+- [dailyjag.com](https://forsale.godaddy.com/forsale/dailyjag.com): asking $1,000
 
 ## Reading
 - [The Geek Labs](https://thegeeklabs.com/newsletter): free AI newsletter for developers
