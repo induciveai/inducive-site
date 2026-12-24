@@ -119,7 +119,7 @@
         </div>
         <div class="exchange__reply">
           <p class="exchange__label"><span>Reply (JSON), long values and list cut</span></p>
-<pre><code><span class="ln">{</span><span class="ln"><span class="c-key">"platform"</span>: <span class="c-str">"x"</span>,</span><span class="ln"><span class="c-key">"title"</span>: <span class="c-str">"NASA - Liftoff! @NASARoman begins its flight to space. …"</span>,</span><span class="ln"><span class="c-key">"author"</span>: <span class="c-str">"NASA"</span>,</span><span class="ln"><span class="c-key">"thumbnail"</span>: <span class="c-str">"https://pbs.twimg.com/…/<span class="nw">UIH-oa1BFucPXCpa.jpg"</span></span>,</span><span class="ln"><span class="c-key">"duration"</span>: <span class="c-str">32.896</span>,</span><span class="ln"><span class="c-key">"upload_date"</span>: <span class="c-str">"2026-08-30"</span>,</span><span class="ln"><span class="c-key">"engagement"</span>: {<span class="c-key">"views"</span>: <span class="c-str">454215</span>, <span class="c-key">"likes"</span>: <span class="c-str">2441</span>, <span class="c-key">"comments"</span>: <span class="c-str">51</span>, <span class="c-key">"reposts"</span>: <span class="c-str">686</span>},</span><span class="ln"><span class="c-key">"media"</span>: […, {</span><span class="ln ln--2"><span class="c-key">"url"</span>: <span class="c-str">"https://video.twimg.com/…/<span class="nw">TC4-3AhzYV-k8zCL.m3u8"</span></span>,</span><span class="ln ln--2"><span class="c-key">"width"</span>: <span class="c-str">1920</span>, <span class="c-key">"height"</span>: <span class="c-str">1080</span>, <span class="c-key">"ext"</span>: <span class="c-str">"mp4"</span>, …</span><span class="ln">}, …]</span><span class="ln">}</span></code></pre>
+<pre><code><span class="ln">{</span><span class="ln"><span class="c-key">"platform"</span>: <span class="c-str">"x"</span>,</span><span class="ln"><span class="c-key">"title"</span>: <span class="c-str">"NASA - Liftoff! @NASARoman begins its flight to space. …"</span>,</span><span class="ln"><span class="c-key">"author"</span>: <span class="c-str">"NASA"</span>,</span><span class="ln"><span class="c-key">"thumbnail"</span>: <span class="c-str">"https://pbs.twimg.com/…/<span class="nw">UIH-oa1BFucPXCpa.jpg"</span></span>,</span><span class="ln"><span class="c-key">"duration"</span>: <span class="c-str">32.896</span>,</span><span class="ln"><span class="c-key">"upload_date"</span>: <span class="c-str">"2026-08-30"</span>,</span><span class="ln"><span class="c-key">"engagement"</span>: {<span class="c-key">"views"</span>: <span class="c-str">454215</span>, <span class="c-key">"likes"</span>: <span class="c-str">2441</span>, <span class="c-key">"comments"</span>: <span class="c-str">51</span>, <span class="c-key">"reposts"</span>: <span class="c-str">686</span>},</span><span class="ln"><span class="c-key">"media"</span>: […, {</span><span class="ln ln--2"><span class="c-key">"url"</span>: <span class="c-str">"https://video.twimg.com/…/<span class="nw">TC4-3AhzYV-k8zCL.m3u8"</span></span>,</span><span class="ln ln--2"><span class="c-key">"width"</span>: <span class="c-str">1920</span>, <span class="c-key">"height"</span>: <span class="c-str">1080</span>, <span class="c-key">"ext"</span>: <span class="c-str">"mp4"</span>, <span class="c-key">"has_audio"</span>: <span class="c-str">false</span>, …</span><span class="ln">}, …]</span><span class="ln">}</span></code></pre>
         </div>
       </figure>
     </section>
@@ -134,7 +134,7 @@
           <li><h3 class="ledger__name">Four platforms, one request</h3><p class="ledger__line">YouTube, Instagram, X and Facebook share one endpoint and one reply format.</p></li>
           <li><h3 class="ledger__name">Direct links</h3><p class="ledger__line">Media links point at the platform's own servers, with quality, dimensions and file type where the platform gives them.</p></li>
           <li><h3 class="ledger__name">Post details</h3><p class="ledger__line">Title, author, thumbnail, duration, upload date and engagement counts, as each platform publishes them.</p></li>
-          <li><h3 class="ledger__name">A backup source</h3><p class="ledger__line">Each platform has a second way to resolve a post if the first one fails.</p></li>
+          <li><h3 class="ledger__name">A backup source</h3><p class="ledger__line">Instagram, X and Facebook have a second way to get the media if the first one fails.</p></li>
           <li><h3 class="ledger__name">Checked on a schedule</h3><p class="ledger__line">A health check resolves a real post on each platform.</p></li>
           <li><h3 class="ledger__name">Your links stay private</h3><p class="ledger__line">Call text is not logged for this API, so the URLs you send are not retained.</p></li>
         </ul>
@@ -167,7 +167,7 @@
 
     <section class="wrap report" id="pricing" aria-labelledby="pricing-title">
       <div class="report__head">
-        <h2 id="pricing-title">From $1 per 1,000 posts, or less</h2>
+        <h2 id="pricing-title">From 54 cents per 1,000 posts</h2>
         <p class="sub">Start free, then pick the plan that fits your volume. Billed by api.market.</p>
       </div>
       <div class="report__body">
@@ -341,7 +341,7 @@ console.log(post.platform, post.title, post.media.length, "media");</code></pre>
         </div>
         <div>
           <h3>Do I get one file with sound?</h3>
-          <p>Some platforms serve video and audio as separate files. <code>has_video</code> and <code>has_audio</code> tell you which is which.</p>
+          <p>Often not. Video links can be silent, with sound as a separate link or missing. <code>has_video</code> and <code>has_audio</code> tell you what each link holds.</p>
         </div>
         <div>
           <h3>How long do links last?</h3>
