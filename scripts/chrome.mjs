@@ -48,6 +48,7 @@ function fillKeeps(html, keeps) {
 }
 
 const PAGE_CTA = {
+  "/lead-response/": '<a class="btn btn-small site-nav__cta" href="/lead-response/">See how it works</a>',
   "/cross-stitch-pattern-from-photo.html": '<a class="btn btn-small site-nav__cta" href="#notify">Tell me when it opens</a>',
 };
 
