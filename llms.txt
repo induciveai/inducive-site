@@ -11,7 +11,7 @@
 ## Services
 - [Lead Response](https://inducive.ai/lead-response/): drafts a reply to a written enquiry, for you to send. A demo, not on sale.
 - [Landing Page Sprint](https://inducive.ai/sprint/): one-page site in 48 hours, $299. Extra pages $99 each.
-- [SPF and DMARC check, and records written for you](https://inducive.ai/email-check/): free checker; we write the SPF, DKIM steps and DMARC records for one domain, $49.
+- [SPF and DMARC check](https://inducive.ai/email-check/): free checker; shows each fault with the text to paste.
 - [Landing Page Copy & Structure Template](https://buy.stripe.com/8x2dR96pYcVZ6JA13heZ201): prompts, formulas and a skeleton to write your own page, $19.
 - [Free landing page templates](https://inducive.ai/templates/): six demo pages, MIT licence.
 - [Cross-stitch pattern from a photo](https://inducive.ai/cross-stitch-pattern-from-photo): not on sale yet, planned price $4.99.

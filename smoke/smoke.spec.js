@@ -175,7 +175,6 @@ test('outbound clicks are tagged and sent to GA4; internal links are not', async
 });
 
 
-const STRIPE_49 = 'https://buy.stripe.com/aFacN57u23lp3xo5jxeZ206';
 const TYPES = { 16: 'TXT', 15: 'MX', TXT: 'TXT', MX: 'MX' };
 
 async function stubDns(page, zone) {
@@ -212,7 +211,16 @@ const events = (page) =>
 
 const GOOGLE_MX = { MX: ['1 smtp.google.com.'] };
 
-test('email check: no SPF and no DMARC show both faults, free fixes and the Stripe link', async ({ page }) => {
+test('dropped email fix is not on sale: no checkout link, price or offer data', async ({ request }) => {
+  for (const path of ['/email-check/', '/everything/', '/llms.txt', '/assets/js/email-check.js']) {
+    const body = await (await request.get(path)).text();
+    expect(body, path).not.toContain('aFacN57u23lp3xo5jxeZ206');
+    expect(body, path).not.toMatch(/records written for you|Fix my domain|begin_checkout/);
+  }
+  expect(await (await request.get('/email-check/')).text()).not.toMatch(/\$49|"Offer"|[Rr]efund/);
+});
+
+test('email check: no SPF and no DMARC show both faults, free fixes', async ({ page }) => {
   const results = await check(page, { 'example.com': { TXT: ['google-site-verification=x'], ...GOOGLE_MX }, '_dmarc.example.com': { TXT: 'NX' } }, 'https://www.Example.com/contact');
   await expect(results).toContainText('Checked: example.com');
   await expect(results).toContainText('No SPF record found at example.com.');
@@ -225,7 +233,6 @@ test('email check: no SPF and no DMARC show both faults, free fixes and the Stri
   await expect(results.locator('a[href="https://support.google.com/a/answer/81126"]')).toBeVisible();
   await expect(results).toContainText('DKIM cannot be fully checked from outside: each service picks its own selector name, which is not public.');
   await expect(results).not.toContainText(/spam|rejected|broken/i);
-  await expect(page.locator(`a[href^="${STRIPE_49}"]`)).toHaveText('Fix my domain for $49');
 });
 
 test('email check: two SPF records show one merged record', async ({ page }) => {
@@ -278,10 +285,10 @@ test('email check: a domain that does not exist', async ({ page }) => {
   await expect(results).toContainText('This domain does not exist.');
 });
 
-test('email check: a clean domain says no fault of the four kinds, nothing to pay', async ({ page }) => {
+test('email check: a clean domain says no fault of the four kinds', async ({ page }) => {
   const results = await check(page, { 'example.com': { TXT: ['v=spf1 include:_spf.google.com ~all'], ...GOOGLE_MX }, '_spf.google.com': { TXT: ['v=spf1 ip4:1.2.3.0/24 ~all'] }, '_dmarc.example.com': { TXT: ['v=DMARC1; p=none'] } }, 'jane@example.com');
   await expect(results).toContainText('We found no fault of the four kinds this page checks');
-  await expect(results).toContainText('You do not need to pay us for these.');
+  await expect(results).not.toContainText('pay us');
   await expect(results).toContainText('p=none: monitoring only');
 });
 
@@ -315,11 +322,6 @@ test('email check: analytics get only a category, the domain stays out of the UR
   expect(page.url()).not.toContain('secret');
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, '']);
 
-  await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()));
-  await page.locator(`a[href^="${STRIPE_49}"]`).click();
-  const checkout = (await events(page)).filter((e) => e[1] === 'begin_checkout');
-  expect(checkout).toHaveLength(1);
-  expect(checkout[0][2]).toMatchObject({ currency: 'USD', value: 49 });
 });
 
 test('email check: form and result area are in the first screen at 390px, menu works', async ({ page }) => {
