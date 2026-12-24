@@ -113,10 +113,12 @@
       <div class="home-hero__demo">
         <figure class="code">
           <figcaption><span>A real call, 24 December 2026</span><a href="https://pipfeed.com/#demo">Try it live</a></figcaption>
-<pre><code><span class="c-cmd">curl</span> -X POST https://prod.api.market/api/v1/pipfeed/parse/extract \
+<pre><code><span class="c-cmd">curl</span> -X POST \
+  https://prod.api.market/api/v1/pipfeed/parse/extract \
   -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
   -H <span class="c-str">"content-type: application/json"</span> \
-  -d <span class="c-str">'{"url":"https://simonwillison.net/2024/Dec/22/link-blog/"}'</span></code></pre>
+  -d <span class="c-str">'{"url":
+  "https://simonwillison.net/2024/Dec/22/link-blog/"}'</span></code></pre>
 <pre class="code__response" aria-label="Reply (JSON)"><code><span class="c-dim"># reply, long values cut</span>
 {
   "title": "My approach to running a link blog",
