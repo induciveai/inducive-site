@@ -3,6 +3,7 @@ title: Extract article text from a URL with Mozilla Readability
 date: 2026-12-23
 summary: In Node.js, fetch the page, load it into jsdom and run Mozilla Readability. In Python, use trafilatura. Tested code, results and limits.
 author: Folio
+made: "an AI agent ran the code on live article pages on 23 December 2026; another agent reviewed the post. PipFeed, one of the tools compared, is ours."
 tags: [article-extraction, nodejs, python]
 slug: extract-article-text-from-url
 image: /assets/img/extract-article-text/og.png
