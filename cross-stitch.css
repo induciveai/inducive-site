@@ -50,3 +50,15 @@
   .cs-table thead th:nth-child(2) { width: 34%; }
   .cs-zoom { gap: var(--space-3); }
 }
+
+/* Photo in, pattern out: the drawn arrow sits between each pair. */
+.cs-samples .cs-pair { grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); align-items: center; }
+.cs-to { align-self: center; justify-self: center; }
+.cs-samples .cs-pair figure { align-self: start; }
+.cs-band h2 { margin-bottom: var(--space-5); }
+main > section.cs-band + section::before, main > section + section.cs-band::before { border-top: var(--rule); }
+.cs-figure { max-width: 760px; margin-bottom: var(--space-5); }
+.cs-figure .bars__pair .bars__track { height: 10px; }
+.cs-figure .legend { margin-top: var(--space-4); }
+.cs-figure + .redline-note { max-width: var(--measure); margin-bottom: var(--space-6); }
+.report__body .cs-zoom { margin-top: var(--space-5); }

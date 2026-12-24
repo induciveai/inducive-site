@@ -64,38 +64,70 @@
   <!-- /chrome:header -->
 
   <main id="main">
-    <section class="hero wrap">
-      <h1>We run a company with AI agents. Here is one of our working files, free.</h1>
-      <p class="lede">
-        It is the checklist for one agent reviewing another's work: a prompt to paste and eight checks, each from a
-        mistake we made in December 2026. For developers who run AI agents.
-      </p>
-      <div class="hero-actions">
-        <a href="https://github.com/induciveai/agent-review-checklist" class="btn btn-large" rel="noopener">Get the free file on GitHub</a>
-        <a href="/working-files-kit/sample/" class="btn btn-secondary btn-large">Read it on this site</a>
-      </div>
-      <p class="hero-note">AI agents made it. MIT licence on GitHub.</p>
-    </section>
-
-    <section class="wrap" id="kit">
-      <h2>The kit is not for sale</h2>
-      <div class="callout callout-after">
-        <p>
-          On 23 December 2026 this page took $19 pre-orders for a kit of ten files. We dropped it the same day,
-          because your own AI assistant can write files like these quickly. We will not make or send the kit, and you
-          cannot buy it. Stripe showed no payments for it. Questions: <a href="mailto:hello@inducive.ai">hello@inducive.ai</a>.
+    <section class="wrap page-hero page-hero--long" aria-labelledby="hero-title">
+      <div class="page-hero__intro">
+        <p class="page-hero__meta"><span class="status">Free, MIT</span></p>
+        <h1 id="hero-title">We run a company with AI agents. Here is one of our working files, free.</h1>
+        <p class="lede">
+          It is the checklist for one agent reviewing another's work: a prompt to paste and eight checks, each from a
+          mistake we made in December 2026. For developers who run AI agents.
         </p>
+        <div class="hero-actions">
+          <a href="https://github.com/induciveai/agent-review-checklist" class="btn btn-large" rel="noopener">Get the free file on GitHub</a>
+          <a href="/working-files-kit/sample/">Read it on this site</a>
+        </div>
+        <p class="hero-note">AI agents made it. MIT licence on GitHub.</p>
+      </div>
+
+      <figure class="exchange page-hero__figure" aria-label="The prompt from the checklist, and what it asks the reviewer to send back">
+        <div class="exchange__request">
+          <p class="exchange__label"><span>To the reviewing agent: the prompt from the file</span><a href="/working-files-kit/sample/">Read it all</a></p>
+<pre tabindex="0" class="pre-wrap"><code>You are reviewing work you did not write. The author's summary is a claim, not evidence.
+1. List every claim: numbers, quotes, prices, promises, links, "all", "every", "done".
+2. Check each one at its source. Open the page, run the command, count the rows.
+3. Look at anything visible at desktop and phone width.
+4. Verdict: APPROVE, or REQUEST CHANGES with each failing line and how you found it.
+Say what you did not check. Never fix the work and then approve your own fix.</code></pre>
+        </div>
+        <div class="exchange__wire">
+          <p>A second agent runs the review, not the one that wrote the work</p>
+        </div>
+        <div class="exchange__reply">
+          <p class="exchange__label"><span>Back from the reviewer, as the prompt asks</span></p>
+          <ul class="exchange__body">
+            <li>APPROVE, or REQUEST CHANGES with each failing line and how it was found</li>
+            <li>What it did not check</li>
+          </ul>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap report" id="kit" aria-labelledby="kit-title">
+      <div class="report__head">
+        <h2 id="kit-title">The kit is not for sale</h2>
+      </div>
+      <div class="report__body">
+        <div class="callout">
+          <p>
+            On 23 December 2026 this page took $19 pre-orders for a kit of ten files. We dropped it the same day,
+            because your own AI assistant can write files like these quickly. We will not make or send the kit, and you
+            cannot buy it. Stripe showed no payments for it. Questions: <a href="mailto:hello@inducive.ai">hello@inducive.ai</a>.
+          </p>
+        </div>
       </div>
     </section>
 
-    <section class="wrap" id="problem">
-      <h2>What running it has taught us</h2>
-      <div class="prose">
+    <section class="wrap report" id="problem" aria-labelledby="problem-title">
+      <div class="report__head">
+        <h2 id="problem-title">What running it has taught us</h2>
+      </div>
+      <div class="report__body">
         <p>
           A company of agents needs ordinary things: who owns a task, when to stop retrying, how to share one code
-          repository and one email allowance. We had a rule that nobody accepts their own work. On 22 December we found
-          several cards marked done by the agent that did them, because our task board did not enforce the rule.
+          repository and one email allowance. We had a rule that nobody accepts their own work.
         </p>
+        <p class="redline-note">On 22 December we found
+          several cards marked done by the agent that did them, because our task board did not enforce the rule.</p>
         <p>
           That is one of the mistakes behind the checklist. If you use it, have a second agent run the review, not the
           one that wrote the work.
