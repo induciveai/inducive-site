@@ -179,7 +179,8 @@
         <figure class="exchange sg-exchange" aria-label="Example exchange">
           <div class="exchange__request">
             <p class="exchange__label"><span>Request</span><a href="/webreader/docs/">Docs</a></p>
-<pre><code><span class="c-cmd">curl</span> -X POST https://prod.api.market/<wbr>api/v1/inducive/webreader/extract \
+<pre><code><span class="c-cmd">curl</span> -X POST \
+  https://prod.api.market/api/v1/inducive/webreader/extract \
   -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
   -d <span class="c-str">'{"url":"https://example.com"}'</span></code></pre>
           </div>

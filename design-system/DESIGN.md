@@ -92,7 +92,7 @@ Cobalt on `--ink-surface` is 2.1:1, so dark grounds use `logo-inverse.svg`, and 
 
 **Buttons.** `.btn` = primary (cobalt fill, white, 6px radius, 44px min height). `.btn-secondary` = white with a `--control-border` line; hover thickens it to ink. `.btn-ghost` = transparent, underlined ink text. Sizes: `.btn-small` 36px, `.btn-large` 52px. Sentence-case verbs, no arrows or icons. One primary per view. `.btn-outline` is a legacy alias for secondary.
 
-**Exchange.** `figure.exchange` > `.exchange__request` (white sheet, ink border, mono request) + `.exchange__wire` (a vertical ink line with an arrowhead, carrying `.exchange__time` and `.exchange__fine`) + `.exchange__reply` (ink panel, JSON with `.c-key` / `.c-str`). Each pane has an `.exchange__label` caption. Long URLs get `<wbr>` after a slash so they wrap at a readable point. Real calls and real timings only.
+**Exchange.** `figure.exchange` > `.exchange__request` (white sheet, ink border, mono request) + `.exchange__wire` (a vertical ink line with an arrowhead, carrying `.exchange__time` and `.exchange__fine`) + `.exchange__reply` (ink panel, JSON with `.c-key` / `.c-str`). Each pane has an `.exchange__label` caption. The request is a runnable command: break it only with a trailing `\` (one flag per line), never inside an argument; it is never soft-wrapped and scrolls sideways where the sheet is narrower than its longest line. The reply is one member per line (`span.ln`, `span.ln.ln--2` inside an array); a long value wraps between words with a hanging indent, and the last word goes in `span.nw` with its closing quote so no line holds only punctuation. Real calls and real timings only.
 
 **Redline note.** `.redline-note`: sans, 15px medium, redline text with a 2px redline leader on the left. Inside a reply, wrap the field in `mark.redmark` (wavy underline) and put the note right after it as a `span.redline-note`. Use it only for a real caveat that qualifies a specific figure or field. Never for links, buttons, headings or emphasis.
 
@@ -158,7 +158,7 @@ Regenerating: the concept SVGs are in `design-system/logo-src/`. The wordmark pa
 
 ## Page templates
 
-- **Home**: hero (pitch left at `--step-7`, the exchange right), then report sections, each with a different layout: drawn measurements with their redline caveats, a comparison ledger, the price sheet with notes, the limits with a redline margin, the product rows with in/out chips, who runs it.
+- **Home**: hero (pitch left, one sentence per line at up to `--step-7`, sized to its column; the exchange right), then report sections, each with a different layout: drawn measurements with their redline caveats, a comparison ledger, the price sheet with notes, the limits with a redline margin, the product rows with in/out chips, who runs it.
 - **Product** (next PRs): breadcrumb, h1 + lede + primary CTA, an exchange with a real call, a pricing table, limits, closing band.
 - **Docs / legal**: breadcrumb, h1, `.prose` at 68ch, code blocks, no CTA beyond the header.
 - **Blog**: list at 68ch; posts in `.prose` with a TOC sheet.

@@ -379,8 +379,15 @@ pre:focus-visible { outline-color: var(--focus-ring); }
   background: none;
   color: var(--ink);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-  white-space: pre-wrap;
-  overflow-wrap: break-word;
+  /* A command breaks only where its author put a backslash: never soft-wrapped.
+     Where the sheet is narrower than the longest line it scrolls, and a shadow
+     on the right edge says so (the cover scrolls with the text and hides the
+     shadow once the end is reached). */
+  white-space: pre;
+  overflow-x: auto;
+  background:
+    linear-gradient(to left, var(--surface-raised) 50%, transparent) right / 48px 100% no-repeat local,
+    linear-gradient(to left, color-mix(in srgb, var(--ink) 28%, transparent), transparent) right / 20px 100% no-repeat scroll;
 }
 .exchange__request .c-cmd { color: var(--ink); }
 .exchange__request .c-str { color: var(--accent); }
@@ -422,9 +429,13 @@ pre:focus-visible { outline-color: var(--focus-ring); }
 .exchange__reply .exchange__label { background: var(--ink-raised); color: var(--on-ink-muted); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 .exchange__reply .exchange__label a { color: var(--on-ink); text-decoration-color: var(--on-ink-muted); }
 .exchange__reply .exchange__label a:focus-visible { outline-color: var(--focus-ring-on-ink); }
-.exchange__reply pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
-/* On a phone the request is set fully condensed and a size down, so the
-   endpoint URL stays on one line instead of breaking mid-word. */
+.exchange__reply pre { margin: 0; white-space: pre-wrap; overflow-wrap: break-word; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+/* A reply is one member per line. A long value wraps between words with a
+   hanging indent, and its last word stays with the closing quote and comma. */
+.exchange__reply .ln { display: block; padding-left: 4ch; text-indent: -4ch; }
+.exchange__reply .ln--2 { padding-left: 6ch; text-indent: -6ch; }
+.exchange__reply .nw { white-space: nowrap; }
+/* On a phone the samples are set fully condensed and a size down. */
 @media (max-width: 560px) {
   .exchange pre { padding: var(--space-3) var(--space-4); font-size: 0.6875rem; font-stretch: 75%; }
   .exchange__wire { margin-left: var(--space-5); padding-left: var(--space-5); }

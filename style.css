@@ -105,15 +105,18 @@ main > section.flush { padding-top: 0; }
 
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
   gap: var(--space-8);
   align-items: start;
   padding-top: var(--space-8);
   padding-bottom: var(--space-9);
 }
-.home-hero__intro { padding-top: var(--space-4); }
+.home-hero__intro { padding-top: var(--space-4); container-type: inline-size; }
 .home-hero__for { margin: 0 0 var(--space-4); color: var(--muted); font-size: var(--step--1); font-weight: var(--weight-medium); }
-.home-hero h1 { max-width: 11ch; margin-bottom: var(--space-5); font-size: var(--step-7); }
+/* One sentence per line. The type is sized to the column (the longer
+   sentence, "Clean JSON out.", is about 7.4em), so neither sentence wraps. */
+.home-hero h1 { margin-bottom: var(--space-5); font-size: min(var(--step-7), 12.8cqi); }
+.home-hero h1 > span { display: block; }
 .home-hero .lede { max-width: 44ch; margin-bottom: var(--space-4); }
 .hero-price { max-width: 44ch; margin: 0 0 var(--space-6); color: var(--ink); font-weight: var(--weight-medium); }
 .home-hero .hero-note { max-width: 48ch; margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--hairline); }
@@ -213,11 +216,14 @@ main > section.home-hero + section.report::before { content: ""; border-top: var
 .home-contact p { max-width: 56ch; }
 .home-contact .contact__lead { color: var(--ink); font-size: var(--step-1); line-height: 1.45; }
 
-@media (max-width: 1080px) {
+/* The hero stacks a little earlier than the report sections: below 1250px the
+   exchange column is too narrow for the longest line of the request. */
+@media (max-width: 1249px) {
   .home-hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); padding-bottom: var(--space-8); }
   .home-hero__intro { padding-top: 0; }
-  .home-hero h1 { max-width: 14ch; }
   .home-hero .lede, .home-hero .hero-note, .hero-price { max-width: 60ch; }
+}
+@media (max-width: 1080px) {
   .report { grid-template-columns: minmax(0, 1fr); }
   .report__head { max-width: var(--measure); }
 }

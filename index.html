@@ -97,7 +97,7 @@
     <section class="wrap home-hero" aria-labelledby="hero-title">
       <div class="home-hero__intro">
         <p class="home-hero__for">For developers who need article text as JSON</p>
-        <h1 id="hero-title">Article URL in. Clean JSON out.</h1>
+        <h1 id="hero-title"><span>Article URL in.</span> <span>Clean JSON out.</span></h1>
         <p class="lede">PipFeed returns the title, author, date, text, HTML, Markdown, a key-sentence summary and a sentiment score. We host it and keep it running. You send a URL.</p>
         <p class="hero-price">From $4.99 a month for 5,000 calls. Free trial: 500 calls over 7 days, no card.</p>
         <div class="hero-actions">
@@ -110,12 +110,11 @@
       <figure class="exchange home-hero__demo" aria-label="A real PipFeed call and its reply">
         <div class="exchange__request">
           <p class="exchange__label"><span>Request: a real call, 24 December 2026</span><a href="https://pipfeed.com/#demo">Try it live</a></p>
-<pre><code><span class="c-cmd">curl</span> -X POST \
-  https://prod.api.market/<wbr>api/v1/pipfeed/parse/extract \
+<pre tabindex="0"><code><span class="c-cmd">curl</span> -X POST \
+  https://prod.api.market/api/v1/pipfeed/parse/extract \
   -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
   -H <span class="c-str">"content-type: application/json"</span> \
-  -d <span class="c-str">'{"url":
-  "https://simonwillison.net/<wbr>2024/Dec/22/link-blog/"}'</span></code></pre>
+  -d <span class="c-str">'{"url": "https://simonwillison.net/2024/Dec/22/link-blog/"}'</span></code></pre>
         </div>
         <div class="exchange__wire">
           <p><span class="exchange__time">2.2 s</span> median per call in our test</p>
@@ -123,16 +122,20 @@
         </div>
         <div class="exchange__reply">
           <p class="exchange__label"><span>Reply (JSON), long values cut</span></p>
-<pre><code>{
-  <span class="c-key">"title"</span>: <span class="c-str">"My approach to running a link blog"</span>,
-  <span class="c-key">"author"</span>: <span class="c-str">"Simon Willison"</span>,
-  <span class="c-key">"siteName"</span>: <span class="c-str">"Simon Willison’s Weblog"</span>,
-  <mark class="redmark"><span class="c-key">"date"</span>: <span class="c-str">""</span></mark>,<span class="redline-note"><code>date</code> came back empty on this one. Check it before you rely on it.</span>  <span class="c-key">"length"</span>: <span class="c-str">8248</span>,
-  <span class="c-key">"summary"</span>: [<span class="c-str">"So far I’ve published 7,607 link blog posts and counting."</span>, …],
-  <span class="c-key">"text"</span>: <span class="c-str">"… 8,248 characters"</span>,
-  <span class="c-key">"markdown"</span>: <span class="c-str">"22nd December 2024\n\nI started running a basic link blog …"</span>,
-  <span class="c-key">"sentiment"</span>: {<span class="c-key">"score"</span>: <span class="c-str">106</span>, …}
-}</code></pre>
+<pre><code><span class="ln">{
+</span><span class="ln">  <span class="c-key">"title"</span>: <span class="c-str">"My approach to running a <span class="nw">link blog"</span></span>,
+</span><span class="ln">  <span class="c-key">"author"</span>: <span class="c-str">"Simon Willison"</span>,
+</span><span class="ln">  <span class="c-key">"siteName"</span>: <span class="c-str">"Simon Willison’s <span class="nw">Weblog"</span></span>,
+</span><span class="ln">  <mark class="redmark"><span class="c-key">"date"</span>: <span class="c-str">""</span></mark>,
+</span><span class="redline-note"><code>date</code> came back empty on this one. Check it before you rely on it.</span><span class="ln">  <span class="c-key">"length"</span>: <span class="c-str">8248</span>,
+</span><span class="ln">  <span class="c-key">"summary"</span>: [
+</span><span class="ln ln--2">    <span class="c-str">"So far I’ve published 7,607 link blog posts and <span class="nw">counting."</span></span>,
+</span><span class="ln ln--2">    …
+</span><span class="ln">  ],
+</span><span class="ln">  <span class="c-key">"text"</span>: <span class="c-str">"… 8,248 <span class="nw">characters"</span></span>,
+</span><span class="ln">  <span class="c-key">"markdown"</span>: <span class="c-str">"22nd December 2024\n\nI started running a basic <span class="nw">link blog …"</span></span>,
+</span><span class="ln">  <span class="c-key">"sentiment"</span>: {<span class="c-key">"score"</span>: <span class="c-str">106</span>, <span class="nw">…}</span>
+</span><span class="ln">}</span></code></pre>
         </div>
       </figure>
     </section>
