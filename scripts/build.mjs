@@ -29,7 +29,7 @@ const SPRINT_URL = "https://inducive.ai/sprint/";
 const POST_OFFERS = {
   sprint: `Need a landing page? The <a href="${SPRINT_URL}">Landing Page Sprint</a> gets you a live,
           mobile-ready page on your domain within 48 hours, copy written for you.`,
-  pipfeed: `Rather not run the parser yourself? <a href="https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=extract-article-text">PipFeed</a>,
+  pipfeed: `Rather not run the parser yourself? <a href="https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign={utm}">PipFeed</a>,
           our article extraction API, has 500 free calls for 7 days.`,
   "lead-response": `Written enquiries going unanswered too? <a href="/lead-response/">Lead Response</a> drafts the reply for you to send.
           It does not answer the phone.`,
@@ -358,6 +358,7 @@ function loadPosts() {
         summary: data.summary,
         author: data.author,
         offer: data.offer || "sprint",
+        utm: data.utm || slug,
         tags,
         image: data.image ? absUrl(data.image) : "",
         slug,
@@ -541,7 +542,7 @@ ${p.html}
           </div>
         </aside>
         <p class="post-offer">
-          ${POST_OFFERS[p.offer]}
+          ${POST_OFFERS[p.offer].replaceAll("{utm}", encodeURIComponent(p.utm))}
         </p>
       </footer>
 ${related}    </article>
