@@ -106,15 +106,50 @@ main > section.flush { padding-top: 0; }
 
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-8);
+  grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+  gap: var(--space-7);
   align-items: start;
-  padding-top: var(--space-9);
+  padding-top: var(--space-7);
   padding-bottom: var(--space-8);
 }
-.home-hero h1 { max-width: 13ch; margin-bottom: var(--space-5); font-size: var(--step-6); }
-.home-hero .lede { max-width: 40ch; }
-.home-hero .hero-note { max-width: 40ch; }
+.home-hero h1 { max-width: 16ch; margin-bottom: var(--space-4); font-size: var(--step-6); }
+.home-hero .lede { max-width: 44ch; margin-bottom: var(--space-4); }
+.home-hero .hero-note { max-width: 52ch; }
+.hero-price { max-width: 44ch; margin: 0 0 var(--space-5); color: var(--ink); font-weight: var(--weight-medium); }
+.home-hero__demo { min-width: 0; }
+.home-hero__demo .code { margin-bottom: var(--space-3); }
+.home pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-note { margin: 0; color: var(--muted); font-size: var(--step--1); }
+
+.section-body { max-width: var(--measure); margin-top: var(--space-5); color: var(--muted); }
+.section-body > :last-child { margin-bottom: 0; }
+.fine { color: var(--muted); font-size: var(--step--1); }
+
+.rows { max-width: 920px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.rows li {
+  display: grid;
+  gap: var(--space-1) var(--space-5);
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.rows__key { color: var(--ink); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.rows__price { color: var(--ink); font-variant-numeric: tabular-nums; }
+.rows--facts li { grid-template-columns: 6.5rem minmax(0, 1fr); }
+.rows--compare li { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 5fr); }
+.home-pricing { max-width: 720px; }
+.home-pricing .pricing td, .home-pricing .pricing th { white-space: normal; }
+.faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-7);
+  max-width: 920px;
+}
+.faq h3 { margin: 0 0 var(--space-2); font-size: var(--step-1); }
+.faq p { margin: 0; color: var(--muted); }
+.home-more .board__row { grid-template-columns: 8px minmax(0, 1fr) auto 7.5rem; }
+.board__row .board__price--status { color: var(--muted); font-size: var(--step--1); font-weight: var(--weight-regular); }
 
 .board__head {
   display: flex;
@@ -170,7 +205,12 @@ main > section.flush { padding-top: 0; }
 @media (max-width: 1080px) {
   .home-hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
   .home-hero h1 { max-width: 18ch; }
-  .home-hero .lede, .home-hero .hero-note { max-width: 60ch; }
+  .home-hero .lede, .home-hero .hero-note, .hero-price { max-width: 60ch; }
+}
+@media (max-width: 720px) {
+  .home-hero { padding-top: var(--space-6); }
+  .rows--compare li { grid-template-columns: minmax(0, 1fr); }
+  .faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 }
 @media (max-width: 560px) {
   .board__row {
@@ -179,60 +219,13 @@ main > section.flush { padding-top: 0; }
     row-gap: var(--space-2);
   }
   .board__price { text-align: left; }
+  .home-more .board__row { grid-template-columns: 8px minmax(0, 1fr) auto; }
+  .rows--facts li { grid-template-columns: 5.5rem minmax(0, 1fr); }
 }
-
-/* Roster: the real agents, flat rows in two columns. */
-.crew {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-8);
-  align-items: start;
-}
-.crew h2 { margin-bottom: var(--space-3); }
-.crew .sub { margin: 0; }
-.roster {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--space-6);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--ink);
-}
-.roster li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--line);
-}
-.roster__name { font-weight: var(--weight-semibold); }
-.roster__role { margin-left: auto; color: var(--muted); font-size: var(--step--1); }
-@media (max-width: 1080px) { .crew { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } }
-@media (max-width: 560px) { .roster { grid-template-columns: minmax(0, 1fr); } }
 
 /* A second block under a code figure (the response shape) */
 .code pre:has(+ pre) { border-radius: 0; }
 .code pre + pre { border-top: 1px solid var(--ink-line); }
-
-/* ---------------------------------------------------------------- what's live (ledger) */
-
-.shipped { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); align-items: start; }
-.shipped-code { min-width: 0; }
-@media (max-width: 960px) { .shipped { grid-template-columns: minmax(0, 1fr); } }
-.ledger { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.ledger li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "name status" "what status";
-  align-items: center;
-  gap: 2px var(--space-4);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--line);
-}
-.ledger-name { grid-area: name; font-weight: var(--weight-semibold); }
-.ledger-what { grid-area: what; color: var(--muted); font-size: var(--step--1); }
-.ledger .status { grid-area: status; }
 
 /* ---------------------------------------------------------------- long-form */
 
@@ -597,12 +590,8 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
   .lr-price .btn { width: 100%; white-space: normal; }
 }
 
-/* reviewer fixes (ENG-14 round 3): Demo status dot differs from Live; hero proof link */
-.ledger .status--demo::before { background: var(--muted); }
+/* reviewer fixes (ENG-14 round 3): Demo status dot differs from Live */
 .board__dot--demo { background: var(--muted); }
-#more .btn { margin-top: var(--space-5); }
-.hero-proof { margin: var(--space-2) 0 var(--space-4); max-width: 60ch; font-size: var(--step--1); color: var(--muted); }
-.hero-proof a { color: var(--ink); font-weight: var(--weight-semibold); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------------------------------------------------------------- everything (/everything/)
    The full list: group heading on the left, the priced rows on the right. */

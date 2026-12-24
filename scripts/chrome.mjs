@@ -48,8 +48,23 @@ function fillKeeps(html, keeps) {
 }
 
 const PAGE_CTA = {
+  "/lead-response/": '<a class="btn btn-small site-nav__cta" href="/lead-response/">See how it works</a>',
   "/cross-stitch-pattern-from-photo.html": '<a class="btn btn-small site-nav__cta" href="#notify">Tell me when it opens</a>',
 };
+
+const PAGE_SHARE = {
+  "/": {
+    file: "og-pipfeed.png",
+    alt: "PipFeed by Inducive: article URL in, clean JSON out. From $4.99 a month for 5,000 calls.",
+  },
+};
+
+const useShare = (html, share) =>
+  share
+    ? html
+        .replaceAll("/assets/brand/og-image.png", () => `/assets/brand/${share.file}`)
+        .replace(/((?:og|twitter):image:alt" content=")[^"]*/g, (_, start) => start + share.alt)
+    : html;
 
 const useCta = (html, cta) => (cta ? html.replace(/<a class="btn btn-small site-nav__cta"[^>]*>[^<]*<\/a>/, () => cta) : html);
 
@@ -58,6 +73,7 @@ const useCta = (html, cta) => (cta ? html.replace(/<a class="btn btn-small site-
 export function chrome(partials, region, { urlPath = "", keeps = {} } = {}) {
   let html = fillKeeps(partials[region], keeps);
   if (region === "header") html = useCta(markCurrent(html, urlPath), PAGE_CTA[urlPath]);
+  if (region === "head") html = useShare(html, PAGE_SHARE[urlPath]);
   return html;
 }
 
