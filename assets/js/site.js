@@ -63,7 +63,7 @@
 // real source in GA4.
 (() => {
   const DESTINATIONS = [
-    "api.market", "buy.stripe.com", "sedo.com", "leanpub.com",
+    "api.market", "buy.stripe.com", "forsale.godaddy.com", "leanpub.com",
     "thegeeklabs.com", "pipfeed.com", "hackiteasy.com", "induciveai.substack.com",
   ];
   const destinationOf = (link) => {
