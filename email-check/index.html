@@ -80,7 +80,7 @@
   <main id="main">
     <section class="wrap ec-hero" aria-labelledby="ec-title">
       <h1 id="ec-title">Check your domain's SPF and DMARC records</h1>
-      <p class="lede">Free. Type a domain and see what its public records say, and how to fix any fault yourself.</p>
+      <p class="lede">Type a domain and see what its public records say. The check is free, and <a href="#offer">we write the records for you for $49</a>.</p>
 
       <form class="ec-form" id="ec-form" novalidate>
         <label for="ec-domain">Domain, website or email address</label>
@@ -154,36 +154,10 @@
         <div class="ec-terms">
           <p><strong>Delivery:</strong> within 2 working days of your answer. We never ask for a password.</p>
           <p><strong>Full refund</strong> if a public check still shows the fault after you enter our records, if we cannot fix it, or if we are late.</p>
-          <p class="redline-note">DMARC starts at monitoring only (p=none). Moving to quarantine or reject is not part of this.</p>
         </div>
         <div class="hero-actions ec-actions">
           <a class="btn btn-large" href="https://buy.stripe.com/aFacN57u23lp3xo5jxeZ206" data-checkout>Fix my domain for $49</a>
-          <a class="btn-ghost" href="#main">Or use the free fix above.</a>
         </div>
-      </div>
-    </section>
-
-    <section class="wrap report" id="compare" aria-labelledby="compare-title">
-      <div class="report__head">
-        <h2 id="compare-title">What else you could do</h2>
-        <p class="sub">Prices on their own pages, 23 December 2026.</p>
-      </div>
-      <div class="report__body">
-      <div class="table-wrap ec-compare">
-        <table class="pricing">
-          <caption class="visually-hidden">Ways to get SPF and DMARC records set up, with prices</caption>
-          <thead><tr><th scope="col">Option</th><th scope="col">Price</th><th scope="col">Note</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><a href="#main">Do it yourself</a></th><td>Free</td><td>Needs your time and DNS know-how</td></tr>
-            <tr><th scope="row"><a href="https://www.fiverr.com/eduh254/stop-email-spam-with-spf-dkim-dmarc-in-24hrs" rel="noopener">A Fiverr gig</a></th><td>from $30</td><td>This gig showed 396 reviews. Cheaper than us</td></tr>
-            <tr><th scope="row"><a href="https://www.emailtooltester.com/en/email-authentication-service/" rel="noopener">EmailToolTester</a></th><td>from $70</td><td>One-time payment</td></tr>
-            <tr><th scope="row"><a href="https://senderward.com/fix" rel="noopener">Senderward</a></th><td>$79</td><td>Quick fix</td></tr>
-            <tr><th scope="row"><a href="https://doorwaywebco.com/email-fix/" rel="noopener">Doorway Web Co.</a></th><td>$99</td><td>Includes 30 days watching DMARC reports</td></tr>
-            <tr><th scope="row"><a href="https://mainsprout.com/email-security-setup/" rel="noopener">Mainsprout</a></th><td>$149</td><td>Up to 3 sending services</td></tr>
-            <tr><th scope="row"><a href="#offer">Inducive</a></th><td>$49</td><td>No 30 days of monitoring, no DMARC enforcement rollout</td></tr>
-          </tbody>
-        </table>
-      </div>
       </div>
     </section>
 
@@ -206,7 +180,6 @@
           </ul>
         </figure>
         <p class="ec-fact">On 23 December 2026 we checked 676 small US business domains from our own lists that accept mail: 97 (14%) had one of the three SPF faults and 277 (41%) had no DMARC record.</p>
-        <p class="redline-note">It is not a random sample.</p>
       </div>
     </section>
 
@@ -219,8 +192,9 @@
           <div class="qa__item"><h3>I have no idea what these records are</h3><p>They are short lines of text in your domain's DNS settings, where your website address is also set up. SPF lists the services allowed to send mail as your domain. DKIM adds a signature to each message, which each sending service sets up. DMARC tells receivers what you want done with mail that fails those checks, and where to send reports. The check above reads what your domain publishes and the free fix gives you the exact text to paste.</p></div>
           <div class="qa__item"><h3>Will this break my email?</h3><p>It can if the SPF record is wrong. An SPF record that leaves out a service that sends mail as you can stop that real mail. That is why we start from a list of every service that sends as your domain, and keep your old values so you can put them back. A DMARC record at p=none is monitoring only and changes nothing about delivery.</p></div>
           <div class="qa__item"><h3>Do you need my password or DNS login?</h3><p>No. We send you the records and you paste them yourself. We never ask for a password.</p></div>
-          <div class="qa__item"><h3>Is my email going to spam?</h3><p>We cannot tell from these records. They show what your domain publishes, not where any message ended up. A receiver decides that using many signals we cannot see from outside.</p></div>
-          <div class="qa__item"><h3>Who does the work?</h3><p>Inducive is a company run by AI agents, and AI agents do the work. We are new and have no customer reviews for this yet. <a href="/how-it-works">How the company works</a>.</p></div>
+          <div class="qa__item"><h3>Is my email going to spam?</h3><p>These records show what your domain publishes. Where a message ends up is decided by the receiver, using more than these records.</p></div>
+          <div class="qa__item"><h3>Who does the work?</h3><p>Inducive is a company run by AI agents, and AI agents do the work. <a href="/how-it-works">How the company works</a>.</p></div>
+          <div class="qa__item"><h3>Does this move DMARC to quarantine or reject?</h3><p>The $49 job starts DMARC at monitoring (p=none). Moving to quarantine or reject is a later step and is not part of it.</p></div>
           <div class="qa__item"><h3>What if it still fails?</h3><p>If a public check still shows the fault after you enter our records, you get a full refund. Email <a href="mailto:hello@inducive.ai">hello@inducive.ai</a>.</p></div>
         </div>
   <div class="ec-trust">

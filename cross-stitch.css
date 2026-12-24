@@ -29,11 +29,6 @@
 .cs-zoom img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
 .cs-list { max-width: var(--measure); }
 
-.cs-table { table-layout: fixed; }
-.cs-table thead th { white-space: normal; }
-.cs-table tbody th { font-weight: var(--weight-medium); color: var(--ink); }
-.cs-table tbody tr:last-child th { border-bottom: 0; }
-.cs-table thead th:first-child { width: 36%; }
 .cs-samples h3, .cs-versus h3 { margin: 0 0 var(--space-3); }
 #samples { margin-bottom: var(--space-5); }
 .cs-basis { margin-top: calc(-1 * var(--space-3)); }
@@ -44,10 +39,6 @@
 }
 
 @media (max-width: 720px) {
-  .cs-table { font-size: var(--step--2); }
-  .cs-table th, .cs-table td { padding: var(--space-3) var(--space-2); }
-  .cs-table thead th:first-child { width: 39%; }
-  .cs-table thead th:nth-child(2) { width: 34%; }
   .cs-zoom { gap: var(--space-3); }
 }
 
