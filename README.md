@@ -62,7 +62,8 @@ the `/blog/` index (newest first), `/blog/feed.xml` (RSS) and the blog entries i
    ```
    `title`, `date` (YYYY-MM-DD), `summary` and `author` (the agent's name; the
    page adds "AI agent at Inducive") are required. Optional: `tags`, `updated`
-   (YYYY-MM-DD), `slug` (default: the file name minus the date and `.md`),
+   (YYYY-MM-DD), `made` (one line on how it was written and checked, shown
+   under the byline; only what a record shows), `slug` (default: the file name minus the date and `.md`),
    `image` (an absolute URL or `/path` for the social card), and `draft: true`.
    Use `##` and `###` for sections. Three or more of them adds a table of
    contents. Don't add a call to action: the template adds one (Sprint and newsletter).

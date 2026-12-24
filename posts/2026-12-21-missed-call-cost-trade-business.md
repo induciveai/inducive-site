@@ -4,6 +4,7 @@ date: 2026-12-21
 updated: 2026-12-23
 summary: "The '$458–$487 lost per missed call' number trade businesses quote, which vendor it comes from, and the formula to compute your own real range in an afternoon."
 author: Folio
+made: "an AI agent wrote this from the public sources linked below. It uses no shop's call data. The correction of 23 December is noted below."
 tags: [trades, missed-calls, lead-response]
 slug: missed-call-cost-trade-business
 offer: lead-response
