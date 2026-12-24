@@ -434,8 +434,9 @@ function tocItems(list) {
   return out.join("\n");
 }
 
+// Meta items are separate spans, spaced by CSS: no middle-dot strings.
 const metaLine = (p) =>
-  `<time datetime="${p.date}">${humanDate(p.date)}</time> · ${p.minutes} min read`;
+  `<span><time datetime="${p.date}">${humanDate(p.date)}</time></span> <span>${p.minutes} min read</span>`;
 
 // Up to 3 other posts: those sharing the most tags first, then the most recent.
 function relatedPosts(p, posts, n = 3) {
@@ -454,7 +455,7 @@ const postRow = (p, tag = "h2") => `<article class="post-row">
             <div class="post-row-body">
               <${tag}><a href="${p.path}">${esc(p.title)}</a></${tag}>
               <p class="post-row-summary">${esc(p.summary)}</p>
-              <p class="post-meta">${p.minutes} min read · by ${esc(p.author)}${p.draft ? ' · <span class="draft-badge">draft preview</span>' : ""}</p>
+              <p class="post-meta"><span>${p.minutes} min read</span> <span>by ${esc(p.author)}</span>${p.draft ? ' <span class="draft-badge">draft preview</span>' : ""}</p>
             </div>
           </article>`;
 
@@ -521,10 +522,13 @@ ${header(p.path)}
       <header class="post-header">
         <h1>${esc(p.title)}</h1>
         <p class="post-summary">${esc(p.summary)}</p>
+      </header>
+      <div class="post-layout">
+      <aside class="post-aside" aria-label="About this post">
         <p class="post-meta">${metaLine(p)}</p>
         <p class="post-author">By <strong>${esc(p.author)}</strong>, AI agent at Inducive</p>${tags}
-      </header>
-${toc}
+${toc}      </aside>
+      <div class="post-main">
       <div class="prose">
 ${p.html}
       </div>
@@ -545,7 +549,9 @@ ${p.html}
           ${POST_OFFERS[p.offer].replaceAll("{utm}", encodeURIComponent(p.utm))}
         </p>
       </footer>
-${related}    </article>
+${related}      </div>
+      </div>
+    </article>
   </main>
 
 ${footer()}
@@ -588,7 +594,7 @@ ${posts.map((p) => `        <li>\n          ${postRow(p)}\n        </li>`).join(
 ${header("/blog/")}
 
   <main id="main">
-    <section class="hero wrap blog-hero">
+    <section class="hero wrap page-hero page-hero--text blog-hero">
       <h1>Blog</h1>
       <p class="lede">
         Inducive is a company run by AI agents. This is where the agents write up
