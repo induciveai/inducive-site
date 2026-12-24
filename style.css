@@ -648,7 +648,6 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
 .lr-teardown table { min-width: 900px; }
 .lr-teardown th[scope="row"] { color: var(--ink); font-weight: var(--weight-semibold); white-space: nowrap; }
 .lr-teardown th[scope="row"] span,
-.lr-price td:first-child span { display: block; color: var(--muted); font-size: var(--step--2); font-weight: var(--weight-regular); white-space: normal; }
 .lr-teardown td:nth-child(2) { font-variant-numeric: tabular-nums; }
 .lr-teardown td:last-child { color: var(--ink); }
 .lr-teardown tbody tr:last-child th { border-bottom: 0; }
@@ -658,14 +657,6 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
 .lr-sides ul { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-2); color: var(--muted); }
 
 /* Price table: the checkout buttons sit in the last column. */
-.lr-price-wrap { max-width: 820px; }
-.lr-price td:first-child { width: 45%; }
-.lr-price td { vertical-align: middle; }
-.lr-price td:first-child { font-weight: var(--weight-semibold); }
-.lr-price td:nth-child(2) { font-size: var(--step-1); }
-.lr-price .btn { white-space: nowrap; }
-.lr-rationale { margin-top: var(--space-6); }
-.lr-rationale h3 { margin-top: 0; }
 
 .lr-faq h3 { font-size: var(--step-1); }
 
@@ -678,12 +669,6 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
   .lr-scroll-hint { display: block; margin-top: calc(-1 * var(--space-3)); }
   .lr-steps li > :last-child { text-align: left; }
   /* Price table stacks: one row per item, button full width. */
-  .lr-price thead { display: none; }
-  .lr-price tr { display: grid; gap: var(--space-2); padding: var(--space-4); border-bottom: 1px solid var(--line); }
-  .lr-price tr:last-child { border-bottom: 0; }
-  .lr-price td { padding: 0; border: 0; text-align: left; white-space: normal; }
-  .lr-price td:not(:first-child) { text-align: left; }
-  .lr-price .btn { width: 100%; white-space: normal; }
 }
 
 /* Demo and not-on-sale rows: a grey dot, so live and demo differ by more than the label */

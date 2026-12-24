@@ -143,6 +143,12 @@ test('every destination the old header linked to is in the header or footer', as
   }
 });
 
+test('lead response is a demo: no checkout link, no offer data', async ({ request }) => {
+  const html = await (await request.get('/lead-response/')).text();
+  expect(html).not.toMatch(/buy\.stripe\.com|InStock|retainer|refund|Set it up for/i);
+  expect(html).toContain('not on sale');
+});
+
 // The buying clicks are the only way we see a buyer, so a silent break matters.
 test('outbound clicks are tagged and sent to GA4; internal links are not', async ({ page, context }) => {
   await context.route(/^https:\/\//, (route) => route.abort());
