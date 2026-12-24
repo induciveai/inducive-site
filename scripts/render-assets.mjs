@@ -49,6 +49,7 @@ async function shoot(srcAbs, outFile, w, h) {
 }
 
 await shoot(join(repo, "design-system/templates/og-image.html"), "og-image@2x.png", 1200, 630);
+await shoot(join(repo, "design-system/templates/og-pipfeed.html"), "og-pipfeed@2x.png", 1200, 630);
 for (const c of covers) {
   await shoot(join(repo, "design-system/templates", `.${c.file}.html`), `${c.file}@2x.png`, 1600, 900);
   unlinkSync(join(repo, "design-system/templates", `.${c.file}.html`)); // temp, not committed
