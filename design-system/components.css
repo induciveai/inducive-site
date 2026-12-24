@@ -357,15 +357,18 @@ pre:focus-visible { outline-color: var(--focus-ring); }
 .exchange { margin: 0; min-width: 0; }
 .exchange__label {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
   margin: 0;
   padding: var(--space-2) var(--space-4);
   font-size: var(--step--2);
   font-weight: var(--weight-medium);
 }
-.exchange__label a { font-weight: var(--weight-medium); }
+/* The caption wraps inside its own column; a link beside it stays on the
+   right of the first line instead of dropping under it as a stray line. */
+.exchange__label > span { min-width: 0; }
+.exchange__label a { flex: none; font-weight: var(--weight-medium); white-space: nowrap; }
 
 .exchange__request {
   background: var(--surface-raised);
@@ -435,6 +438,18 @@ pre:focus-visible { outline-color: var(--focus-ring); }
 .exchange__reply .ln { display: block; padding-left: 4ch; text-indent: -4ch; }
 .exchange__reply .ln--2 { padding-left: 6ch; text-indent: -6ch; }
 .exchange__reply .nw { white-space: nowrap; }
+/* Panes that carry a list instead of code (a brief in, a page out): the
+   same sheet and panel, in the sans. */
+.exchange__body { margin: 0; padding: var(--space-4) var(--space-5) var(--space-5); font-size: var(--step--1); line-height: 1.5; }
+ul.exchange__body, ol.exchange__body { display: grid; gap: var(--space-2); padding-left: calc(var(--space-5) + 1.1em); }
+.exchange__request .exchange__body { color: var(--ink); }
+.exchange__reply .exchange__body { color: var(--on-ink); }
+.exchange__reply .exchange__body a { color: var(--on-ink); text-decoration-color: var(--on-ink-muted); }
+.exchange__body .redline-note { margin-top: var(--space-2); }
+.exchange__reply .exchange__body .redline-note { border-left-color: var(--redline-on-ink); color: var(--redline-on-ink); }
+.exchange__body code.exchange__record { display: block; padding: var(--space-2) var(--space-3); background: var(--surface); border-radius: var(--radius-sm); color: var(--ink); font-size: var(--step--1); white-space: pre-wrap; overflow-wrap: anywhere; }
+.exchange__reply .exchange__body code.exchange__record { background: var(--ink-raised); color: var(--on-ink); }
+
 /* On a phone the samples are set fully condensed and a size down. */
 @media (max-width: 560px) {
   .exchange pre { padding: var(--space-3) var(--space-4); font-size: 0.6875rem; font-stretch: 75%; }
@@ -657,6 +672,58 @@ td:first-child > code:only-child { white-space: nowrap; overflow-wrap: normal; }
 }
 @media (max-width: 340px) {
   .footer-top { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+}
+
+/* ---------------------------------------------------------------- steps
+   A process laid along the wire: each step sits on an ink line that ends in
+   an arrowhead, left to right on wide screens, top to bottom on phones. */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-5);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+.steps > li { position: relative; min-width: 0; padding-top: var(--space-5); border-top: 2px solid var(--ink); }
+.steps > li::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -7px;
+  border: 6px solid transparent;
+  border-left: 8px solid var(--ink);
+  border-right: 0;
+}
+.steps h3 { margin: 0 0 var(--space-2); font-size: var(--step-1); }
+.steps p { margin: 0 0 var(--space-2); color: var(--muted); }
+.steps > li > :last-child { margin-bottom: 0; }
+@media (max-width: 720px) {
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .steps > li { padding: 0 0 var(--space-6) var(--space-5); border-top: 0; border-left: 2px solid var(--ink); }
+  .steps > li:last-child { padding-bottom: var(--space-2); }
+  .steps > li::after { display: none; }
+  .steps > li:last-child::after { display: block; right: auto; top: auto; left: -7px; bottom: -8px; border: 6px solid transparent; border-top: 8px solid var(--ink); border-bottom: 0; }
+}
+
+/* ---------------------------------------------------------------- questions
+   Question on the left, answer on the right, hairlines between: a ledger of
+   answers instead of a grid of cards. */
+
+.qa { margin: 0 0 var(--space-5); border-top: 1px solid var(--ink); }
+.qa__item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-5) 0;
+  border-bottom: var(--hairline);
+}
+.qa__item > h3 { margin: 0; font-size: var(--step-0); line-height: var(--leading-body); letter-spacing: 0; }
+.qa__item > div > :last-child, .qa__item > p { margin-bottom: 0; }
+.qa__item p { color: var(--muted); }
+@media (max-width: 720px) {
+  .qa__item { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------------------------------------------------------------- utilities */
