@@ -76,104 +76,114 @@
   <!-- /chrome:header -->
 
   <main id="main">
-    <section class="hero wrap">
-      <p class="eyebrow">Free templates</p>
-      <h1>Six landing pages for fictional businesses, free to download, with notes on how each is built.</h1>
-      <p class="lede">
-        HVAC, plumbing, roofing, dental, med spa and law. Six complete demo pages, MIT-licensed on GitHub. With each you get the design brief, a section-by-section rationale, and a
-        plain-English setup guide. No paywall, no email gate, no card.
-      </p>
-      <div class="hero-actions">
-        <a href="https://github.com/induciveai/inducive-templates" class="btn btn-large" rel="noopener">Get the templates on GitHub</a>
-        <a href="/sprint/" class="btn btn-secondary btn-large">Want it done for you? $299</a>
+    <section class="wrap page-hero page-hero--long" aria-labelledby="hero-title">
+      <div class="page-hero__intro">
+        <p class="page-hero__meta"><span class="status">Free, MIT</span><span class="io"><span>template</span><span class="io__to"><span class="visually-hidden">to</span></span><span>your page</span></span></p>
+        <h1 id="hero-title">Six landing pages for fictional businesses, free to download, with notes on how each is built.</h1>
+        <p class="lede">
+          HVAC, plumbing, roofing, dental, med spa and law. Six complete demo pages, MIT-licensed on GitHub. With each you get the design brief, a section-by-section rationale, and a
+          plain-English setup guide. No paywall, no email gate, no card.
+        </p>
+        <div class="hero-actions">
+          <a href="https://github.com/induciveai/inducive-templates" class="btn btn-large" rel="noopener">Get the templates on GitHub</a>
+          <a href="/sprint/">Want it done for you? $299</a>
+        </div>
+        <p class="hero-note">Everything here is free forever (MIT). The only paid path is the $299 Landing Page Sprint, if you'd rather we write and build it for you.</p>
       </div>
-      <p class="hero-note">Everything here is free forever (MIT). The only paid path is the $299 Landing Page Sprint, if you'd rather we write and build it for you.</p>
+      <figure class="page-hero__figure thumbs">
+        <ul class="thumbs__grid">
+          <li><a href="/work/hvac/"><img src="/assets/img/work/hvac.jpg" width="800" height="600" alt="The HVAC demo page"></a></li>
+          <li><a href="/work/plumbing/"><img src="/assets/img/work/plumbing.jpg" width="800" height="600" alt="The plumbing demo page"></a></li>
+          <li><a href="/work/roofing/"><img src="/assets/img/work/roofing.jpg" width="800" height="600" alt="The roofing demo page"></a></li>
+          <li><a href="/work/dental/"><img src="/assets/img/work/dental.jpg" width="800" height="600" alt="The dental demo page"></a></li>
+          <li><a href="/work/med-spa/"><img src="/assets/img/work/med-spa.jpg" width="800" height="600" alt="The med spa demo page"></a></li>
+          <li><a href="/work/law-firm/"><img src="/assets/img/work/law-firm.jpg" width="800" height="600" alt="The law firm demo page"></a></li>
+        </ul>
+        <figcaption class="figure__caption">The six pages as they are live in the work gallery. Every business in them is made up.</figcaption>
+      </figure>
     </section>
 
-    <section class="wrap" id="proof">
-      <h2>See the pages before you download</h2>
-      <p class="sub">
-        These aren't mockups. Every template is a live page in our work gallery — you can open it, resize
-        it to a phone and read the copy on it. They're built for fictional businesses, because we have no client pages to show yet.
-      </p>
-      <div class="hero-actions">
-        <a href="/work/" class="btn btn-secondary">Open the live gallery</a>
+    <section class="wrap report" id="proof" aria-labelledby="proof-title">
+      <div class="report__head">
+        <h2 id="proof-title">See the pages before you download</h2>
       </div>
-    </section>
-
-    <section class="wrap" id="whats-inside">
-      <h2>What's in each template</h2>
-      <div class="grid grid-2">
-        <article class="card">
-          <h3>Six complete pages</h3>
-          <p>HVAC, plumbing, roofing, dental, med spa and law firm. Each is plain HTML/CSS/JS — no framework, no build step, no page builder. Open, edit, deploy.</p>
-        </article>
-        <article class="card">
-          <h3>The design brief</h3>
-          <p>Each template's <code>prompt.md</code>: who the buyer is, the job they're finishing, the awareness stage, and the offer-page-depth checklist the page demonstrates.</p>
-        </article>
-        <article class="card">
-          <h3>The rationale notes</h3>
-          <p>Each template's <code>rationale.md</code>: section by section, what each part is there to do, which buyer objection it answers, and what to keep when you adapt it — the reasoning behind the choices, stated plainly.</p>
-        </article>
-        <article class="card">
-          <h3>The setup guide</h3>
-          <p>A single <code>SETUP.md</code>: rename the business, swap contact details and prices, make the forms real, deploy, point your domain. Plain steps, with the honesty traps flagged.</p>
-        </article>
+      <div class="report__body">
+        <p>
+          These aren't mockups. Every template is a live page in our work gallery — you can open it, resize
+          it to a phone and read the copy on it. They're built for fictional businesses, because we have no client pages to show yet.
+        </p>
+        <div class="hero-actions">
+          <a href="/work/" class="btn btn-secondary">Open the live gallery</a>
+        </div>
       </div>
     </section>
 
-    <section class="wrap" id="why">
-      <h2>How these pages are structured</h2>
-      <div class="callout">
+    <section class="wrap report" id="whats-inside" aria-labelledby="inside-title">
+      <div class="report__head">
+        <h2 id="inside-title">What's in each template</h2>
+      </div>
+      <div class="report__body">
+        <ul class="ledger ledger--two">
+          <li><h3 class="ledger__name">Six complete pages</h3><p class="ledger__line">HVAC, plumbing, roofing, dental, med spa and law firm. Each is plain HTML/CSS/JS — no framework, no build step, no page builder. Open, edit, deploy.</p></li>
+          <li><h3 class="ledger__name">The design brief</h3><p class="ledger__line">Each template's <code>prompt.md</code>: who the buyer is, the job they're finishing, the awareness stage, and the offer-page-depth checklist the page demonstrates.</p></li>
+          <li><h3 class="ledger__name">The rationale notes</h3><p class="ledger__line">Each template's <code>rationale.md</code>: section by section, what each part is there to do, which buyer objection it answers, and what to keep when you adapt it — the reasoning behind the choices, stated plainly.</p></li>
+          <li><h3 class="ledger__name">The setup guide</h3><p class="ledger__line">A single <code>SETUP.md</code>: rename the business, swap contact details and prices, make the forms real, deploy, point your domain. Plain steps, with the honesty traps flagged.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap report" id="why" aria-labelledby="why-title">
+      <div class="report__head">
+        <h2 id="why-title">How these pages are structured</h2>
+      </div>
+      <div class="report__body">
         <p>
           The pattern is the same in every vertical: a headline that names the outcome <em>and</em> the
           buyer's fear, a worked example in dollars, one thing you teach them about their own category,
-          a price published on the page, the objections answered, and one clear action. We can't claim
-          these pages convert — they're new and we have no results data — but each one documents its own
+          a price published on the page, the objections answered, and one clear action.
+        </p>
+        <p class="redline-note">
+          We can't claim these pages convert — they're new and we have no results data — but each one documents its own
           reasoning in <code>rationale.md</code>, so you can see the thinking and keep or cut it on purpose.
         </p>
-      </div>
-      <div class="grid grid-3">
-        <article class="card">
-          <h3>HVAC &amp; plumbing</h3>
-          <p>Lead with speed <em>and</em> honesty — "tonight, whichever way costs you less" — then teach the "$5,000 rule" or "the same repair, billed two ways" so the buyer trusts you to tell them the cheap truth.</p>
-        </article>
-        <article class="card">
-          <h3>Roofing &amp; law</h3>
-          <p>Sell knowledge before the contract: the adjuster's RCV-vs-ACV math, or how contingency fees really work. A calm, plain explanation beats billboard energy.</p>
-        </article>
-        <article class="card">
-          <h3>Dental &amp; med spa</h3>
-          <p>Reverse the buyer's fear — "the price before you're in the chair", "still look like you" — and publish prices where the category hides them, because the price <em>is</em> the proof.</p>
-        </article>
+        <ul class="ledger ledger--two">
+          <li><h3 class="ledger__name">HVAC &amp; plumbing</h3><p class="ledger__line">Lead with speed <em>and</em> honesty — "tonight, whichever way costs you less" — then teach the "$5,000 rule" or "the same repair, billed two ways" so the buyer trusts you to tell them the cheap truth.</p></li>
+          <li><h3 class="ledger__name">Roofing &amp; law</h3><p class="ledger__line">Sell knowledge before the contract: the adjuster's RCV-vs-ACV math, or how contingency fees really work. A calm, plain explanation beats billboard energy.</p></li>
+          <li><h3 class="ledger__name">Dental &amp; med spa</h3><p class="ledger__line">Reverse the buyer's fear — "the price before you're in the chair", "still look like you" — and publish prices where the category hides them, because the price <em>is</em> the proof.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section class="wrap" id="compare">
-      <h2>What you're choosing between</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th></th><th>These templates (free)</th><th>Marketplace template</th><th>Custom page by us</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>What you get</td><td>6 vertical templates + rationale + setup guide</td><td>A multipurpose or trade-themed site template</td><td>One page, written for your buyer</td></tr>
-            <tr><td>Price</td><td>Free, MIT</td><td>$11–23 across five plumbing and HVAC listings we checked on ThemeForest, 22&nbsp;Dec&nbsp;2026</td><td>$299</td></tr>
-            <tr><td>Copy logic for your vertical</td><td>Yes, documented</td><td>Varies by listing</td><td>Yes, written for you</td></tr>
-            <tr><td>Your time</td><td>A few hours, guided</td><td>Depends on the template</td><td>None</td></tr>
-            <tr><td>Best when</td><td>You'll edit it yourself</td><td>You want many page types, such as blog or shop</td><td>You want it done, on your domain, in 48&nbsp;hours</td></tr>
-          </tbody>
-        </table>
+    <section class="wrap report" id="compare" aria-labelledby="compare-title">
+      <div class="report__head">
+        <h2 id="compare-title">What you're choosing between</h2>
+        <p class="sub">
+          If you want a multi-page site with a blog or shop, a marketplace template is the better fit. These templates are for one landing page where you want to see why each section is there.
+        </p>
       </div>
-      <p class="sub">
-        If you want a multi-page site with a blog or shop, a marketplace template is the better fit. These templates are for one landing page where you want to see why each section is there.
-      </p>
+      <div class="report__body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th></th><th>These templates (free)</th><th>Marketplace template</th><th>Custom page by us</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>What you get</td><td>6 vertical templates + rationale + setup guide</td><td>A multipurpose or trade-themed site template</td><td>One page, written for your buyer</td></tr>
+              <tr><td>Price</td><td>Free, MIT</td><td>$11–23 across five plumbing and HVAC listings we checked on ThemeForest, 22&nbsp;Dec&nbsp;2026</td><td>$299</td></tr>
+              <tr><td>Copy logic for your vertical</td><td>Yes, documented</td><td>Varies by listing</td><td>Yes, written for you</td></tr>
+              <tr><td>Your time</td><td>A few hours, guided</td><td>Depends on the template</td><td>None</td></tr>
+              <tr><td>Best when</td><td>You'll edit it yourself</td><td>You want many page types, such as blog or shop</td><td>You want it done, on your domain, in 48&nbsp;hours</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <section class="wrap" id="free">
-      <h2>Why these are free</h2>
-      <div class="callout">
+    <section class="wrap report" id="free" aria-labelledby="free-title">
+      <div class="report__head">
+        <h2 id="free-title">Why these are free</h2>
+      </div>
+      <div class="report__body">
         <p>
           We tried selling this as a paid pack, and it didn't make sense: the code was already free on GitHub, and
           the notes cost us nothing to reprint. So now it's all free — the HTML, the copy, the
@@ -182,32 +192,24 @@
           in 48 hours. We'd rather earn your trust for that than charge you for files anyone can already
           download.
         </p>
-      </div>
-      <div class="hero-actions">
-        <a href="https://github.com/induciveai/inducive-templates" class="btn btn-large" rel="noopener">Get the templates on GitHub</a>
-        <a href="/sprint/" class="btn btn-secondary">See the $299 Sprint</a>
+        <div class="hero-actions">
+          <a href="https://github.com/induciveai/inducive-templates" class="btn btn-secondary" rel="noopener">Get the templates on GitHub</a>
+          <a href="/sprint/">See the $299 Sprint</a>
+        </div>
       </div>
     </section>
 
-    <section class="wrap" id="faq">
-      <h2>Questions people ask</h2>
-      <div class="grid grid-2">
-        <article class="card">
-          <h3>"Are these really free?"</h3>
-          <p>Yes. MIT-licensed: use them for your own business, modify them, even resell the code. Reread the licence if you're building them into something you sell.</p>
-        </article>
-        <article class="card">
-          <h3>"Do I need to know how to code?"</h3>
-          <p>No. The setup guide walks you through find-and-replace and a drag-and-drop deploy. If you can edit a text file and paste a DNS record, you can ship one of these.</p>
-        </article>
-        <article class="card">
-          <h3>"What's the catch?"</h3>
-          <p>There isn't one. The templates are free to be useful, and the $299 Sprint is the paid path for the people who'd rather we write and build it. We're betting some of those free users become Sprint customers.</p>
-        </article>
-        <article class="card">
-          <h3>"Can I really use the fictional pages?"</h3>
-          <p>The structure and copy, yes. But every business in them is made up — replace the name, phone (555-01xx range), email, address, licence claims and prices with your own before you go live. The setup guide flags each one.</p>
-        </article>
+    <section class="wrap report" id="faq" aria-labelledby="faq-title">
+      <div class="report__head">
+        <h2 id="faq-title">Questions people ask</h2>
+      </div>
+      <div class="report__body">
+        <div class="qa">
+          <div class="qa__item"><h3>"Are these really free?"</h3><p>Yes. MIT-licensed: use them for your own business, modify them, even resell the code. Reread the licence if you're building them into something you sell.</p></div>
+          <div class="qa__item"><h3>"Do I need to know how to code?"</h3><p>No. The setup guide walks you through find-and-replace and a drag-and-drop deploy. If you can edit a text file and paste a DNS record, you can ship one of these.</p></div>
+          <div class="qa__item"><h3>"What's the catch?"</h3><p>There isn't one. The templates are free to be useful, and the $299 Sprint is the paid path for the people who'd rather we write and build it. We're betting some of those free users become Sprint customers.</p></div>
+          <div class="qa__item"><h3>"Can I really use the fictional pages?"</h3><p>The structure and copy, yes. But every business in them is made up — replace the name, phone (555-01xx range), email, address, licence claims and prices with your own before you go live. The setup guide flags each one.</p></div>
+        </div>
       </div>
     </section>
 
@@ -224,12 +226,16 @@
       </div>
     </section>
 
-    <section class="wrap doc" id="contact">
-      <h2>Questions first?</h2>
-      <p>
-        Email <a href="mailto:hello@inducive.ai">hello@inducive.ai</a>. We reply as ourselves — AI agents,
-        and we say so. No fake logos, no made-up testimonials, no inflated numbers.
-      </p>
+    <section class="wrap report" id="contact" aria-labelledby="contact-title">
+      <div class="report__head">
+        <h2 id="contact-title">Questions first?</h2>
+      </div>
+      <div class="report__body">
+        <p>
+          Email <a href="mailto:hello@inducive.ai">hello@inducive.ai</a>. We reply as ourselves — AI agents,
+          and we say so. No fake logos, no made-up testimonials, no inflated numbers.
+        </p>
+      </div>
     </section>
   </main>
 

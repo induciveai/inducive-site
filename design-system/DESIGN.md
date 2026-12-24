@@ -8,7 +8,7 @@ The visual system for inducive.ai: the **redline report**. Live reference
 |---|---|
 | `design-system/DIRECTION.md` | The direction: what was compared, what was picked and why |
 | `design-system/tokens.css` | Every raw value: colour, type, space, radius, rules, shadow, motion, layout, `@font-face`. |
-| `design-system/components.css` | Base, header + mobile menu, buttons, card, code block, exchange, redline note, figures, tables + pricing table, status dot, footer. Uses tokens only. |
+| `design-system/components.css` | Base, header + mobile menu, buttons, card, code block, exchange, redline note, figures, tables + pricing table, status dot, footer, steps, questions. Uses tokens only. |
 | `style.css` | Page-level layout: sections, hero, home report sections, ledgers, prose, blog, and the inner pages. Uses tokens only. |
 | `design-system/index.html` | Style guide showing every token and component. |
 | `design-system/styleguide.css` | Styles for the style-guide page only. |
@@ -92,7 +92,9 @@ Cobalt on `--ink-surface` is 2.1:1, so dark grounds use `logo-inverse.svg`, and 
 
 **Buttons.** `.btn` = primary (cobalt fill, white, 6px radius, 44px min height). `.btn-secondary` = white with a `--control-border` line; hover thickens it to ink. `.btn-ghost` = transparent, underlined ink text. Sizes: `.btn-small` 36px, `.btn-large` 52px. Sentence-case verbs, no arrows or icons. One primary per view. `.btn-outline` is a legacy alias for secondary.
 
-**Exchange.** `figure.exchange` > `.exchange__request` (white sheet, ink border, mono request) + `.exchange__wire` (a vertical ink line with an arrowhead, carrying `.exchange__time` and `.exchange__fine`) + `.exchange__reply` (ink panel, JSON with `.c-key` / `.c-str`). Each pane has an `.exchange__label` caption. The request is a runnable command: break it only with a trailing `\` (one flag per line), never inside an argument; it is never soft-wrapped and scrolls sideways where the sheet is narrower than its longest line. The reply is one member per line (`span.ln`, `span.ln.ln--2` inside an array); a long value wraps between words with a hanging indent, and the last word goes in `span.nw` with its closing quote so no line holds only punctuation. Real calls and real timings only.
+**Exchange.** `figure.exchange` > `.exchange__request` (white sheet, ink border, mono request) + `.exchange__wire` (a vertical ink line with an arrowhead, carrying `.exchange__time` and `.exchange__fine`) + `.exchange__reply` (ink panel, JSON with `.c-key` / `.c-str`). Each pane has an `.exchange__label` caption. The request is a runnable command: break it only with a trailing `\` (one flag per line), never inside an argument; it is never soft-wrapped and scrolls sideways where the sheet is narrower than its longest line. The reply is one member per line (`span.ln`, `span.ln.ln--2` inside an array); a long value wraps between words with a hanging indent, and the last word goes in `span.nw` with its closing quote so no line holds only punctuation. Real calls and real timings only. The label is one row: the caption wraps inside its own column and a link beside it ("Try it live") stays on the right.
+
+Panes may carry a list instead of code (`ul.exchange__body`, sans): a brief in and a page out on `/sprint/`, a task card in and a review out on `/how-it-works`. Use it only for what the page already promises, never for an invented reply. A reply that is a shape from the docs rather than a captured call says so in its label ("Reply shape (JSON), from the docs").
 
 **Redline note.** `.redline-note`: sans, 15px medium, redline text with a 2px redline leader on the left. Inside a reply, wrap the field in `mark.redmark` (wavy underline) and put the note right after it as a `span.redline-note`. Use it only for a real caveat that qualifies a specific figure or field. Never for links, buttons, headings or emphasis.
 
@@ -103,6 +105,10 @@ Cobalt on `--ink-surface` is 2.1:1, so dark grounds use `logo-inverse.svg`, and 
 One ink, one grey, one outline: there is no categorical palette, so there is nothing to tell apart by hue.
 
 **Ledgers and product rows.** Flat rows under a 1px ink rule with hairlines between, never cards. `.ledger` for comparisons (our own row on a white sheet); `.products__row` for products: name with status dot, one line, an `.io` chip pair (input on paper, output on ink, a drawn arrow, "to" for screen readers), price, action.
+
+**Steps.** `ol.steps`: a process laid along the wire, each step on a 2px ink line ending in an arrowhead; left to right on wide screens, top to bottom (one line, one arrowhead at the end) at ≤ 720px. Sprint, work gallery, thanks.
+
+**Questions.** `.qa > .qa__item > h3 + p`: question left, answer right, hairlines between, under a 1px ink rule. Replaces FAQ card grids on the docs, templates, email-check and cross-stitch pages.
 
 **Card.** `.card`: white, hairline, 2px ink top rule, square top corners. `.card-quiet`: `--surface`. Use a card for one self-contained thing. Don't build rows of identical cards; vary layout.
 
@@ -159,11 +165,13 @@ Regenerating: the concept SVGs are in `design-system/logo-src/`. The wordmark pa
 ## Page templates
 
 - **Home**: hero (pitch left, one sentence per line at up to `--step-7`, sized to its column; the exchange right), then report sections, each with a different layout: drawn measurements with their redline caveats, a comparison ledger, the price sheet with notes, the limits with a redline margin, the product rows with in/out chips, who runs it.
-- **Product** (next PRs): breadcrumb, h1 + lede + primary CTA, an exchange with a real call, a pricing table, limits, closing band.
-- **Docs / legal**: breadcrumb, h1, `.prose` at 68ch, code blocks, no CTA beyond the header.
-- **Blog**: list at 68ch; posts in `.prose` with a TOC sheet.
+- **Product** (`/webreader/`, `/feedline/`, `/sprint/`): breadcrumb, `.page-hero` (status dot + `.io` chips in `.page-hero__meta`, h1, lede, price line, one primary, the exchange on the right; it stacks below 1250px), then `.report` sections: returns, pricing table, `.scope` (does in an ink margin, doesn't in the redline margin), uses as `.ledger--two`, closing band.
+- **Docs** (`/webreader/docs/`, `/social-downloader/docs/`): `.page-hero--text`, then a `.report` section per topic (sticky head on desktop), captioned `figure.code` blocks, the example call as an exchange, limits in the redline margin (`.scope--one .scope__not`), `.qa`.
+- **Measured figures on inner pages**: `.bars` with the value printed beside each bar and the caveat as a redline note next to it: Lighthouse scores (`/work/`), fault rates in 676 domains (`/email-check/`), single stitches theirs vs ours as paired bars (`.bars__pair`, theirs in `.is-other` grey; cross-stitch), price per 1,000 pages as ranges on one axis (`/webreader/alternatives/`).
+- **Legal**: typography only: `.legal-hero`, `.prose` with hairline-topped h2s.
+- **Blog**: the index on the report grid (date left, post right, 2px rule); a post has its meta, tags and TOC in a left column (sticky above 1080px) and `.prose` at 68ch on the right. Meta items are separate spans spaced by CSS, never joined with middle dots.
 
-Inner pages currently keep their markup and inherit the theme through the shared tokens, components and `style.css`. The `work/<vertical>/` demo sites are portfolio samples of other businesses' pages and keep their own styles on purpose.
+The `work/<vertical>/` demo sites are portfolio samples of other businesses' pages and keep their own styles on purpose.
 
 ## Do / don't
 

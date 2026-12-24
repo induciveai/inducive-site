@@ -157,7 +157,7 @@ main > section.home-hero + section.report::before { content: ""; border-top: var
 
 /* Ledgers: flat priced rows with hairlines, not cards. */
 .ledger { margin: 0 0 var(--space-4); padding: 0; list-style: none; border-top: 1px solid var(--ink); }
-.ledger li {
+.ledger > li {
   display: grid;
   gap: var(--space-1) var(--space-5);
   align-items: baseline;
@@ -165,10 +165,10 @@ main > section.home-hero + section.report::before { content: ""; border-top: var
   border-bottom: var(--hairline);
   color: var(--muted);
 }
-.ledger--compare li { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 5fr); }
+.ledger--compare > li { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 5fr); }
 .ledger__name { color: var(--ink); font-weight: var(--weight-semibold); }
 .ledger__price { color: var(--ink); font-variant-numeric: tabular-nums; }
-.ledger li.is-ours { padding-inline: var(--space-4); margin-inline: calc(-1 * var(--space-4)); background: var(--surface-raised); border-bottom: 1px solid var(--ink); }
+.ledger > li.is-ours { padding-inline: var(--space-4); margin-inline: calc(-1 * var(--space-4)); background: var(--surface-raised); border-bottom: 1px solid var(--ink); }
 #compare .redline-note { margin-top: var(--space-5); max-width: var(--measure); }
 
 .home-price { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-6); align-items: start; }
@@ -237,7 +237,7 @@ main > section.home-hero + section.report::before { content: ""; border-top: var
 }
 @media (max-width: 720px) {
   .home-hero { padding-top: var(--space-6); }
-  .ledger--compare li { grid-template-columns: minmax(0, 1fr); }
+  .ledger--compare > li { grid-template-columns: minmax(0, 1fr); }
   .limits { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
   .tally { grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 2px; }
 }
@@ -647,11 +647,25 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
 /* Teardown table: scrolls inside its frame on narrow screens. */
 .lr-teardown table { min-width: 900px; }
 .lr-teardown th[scope="row"] { color: var(--ink); font-weight: var(--weight-semibold); white-space: nowrap; }
-.lr-teardown th[scope="row"] span,
+.lr-teardown th[scope="row"] span { display: block; color: var(--muted); font-size: var(--step--2); font-weight: var(--weight-regular); white-space: normal; }
 .lr-teardown td:nth-child(2) { font-variant-numeric: tabular-nums; }
 .lr-teardown td:last-child { color: var(--ink); }
 .lr-teardown tbody tr:last-child th { border-bottom: 0; }
-.lr-scroll-hint { display: none; }
+/* Five prose columns cannot be compared by swiping on a phone, so each row stacks. */
+@media (max-width: 1024px) {
+  .lr-teardown table { display: block; min-width: 0; }
+  .lr-teardown thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lr-teardown tbody, .lr-teardown tr, .lr-teardown th, .lr-teardown td { display: block; }
+  .lr-teardown th[scope="row"] { white-space: normal; border-bottom: 0; padding-bottom: 0; }
+  .lr-teardown td { border-bottom: 0; padding-block: var(--space-2) 0; overflow-wrap: anywhere; }
+  .lr-teardown tr { border-bottom: var(--hairline); padding-bottom: var(--space-3); }
+  .lr-teardown tbody tr:last-child { border-bottom: 0; }
+  .lr-teardown td::before { display: block; color: var(--ink); font-weight: var(--weight-semibold); }
+  .lr-teardown td:nth-child(2)::before { content: "Price"; }
+  .lr-teardown td:nth-child(3)::before { content: "Promise"; }
+  .lr-teardown td:nth-child(4)::before { content: "Proof"; }
+  .lr-teardown td:nth-child(5)::before { content: "Weakest point"; }
+}
 
 .lr-sides h3 { margin: 0 0 var(--space-3); font-size: var(--step-1); }
 .lr-sides ul { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-2); color: var(--muted); }
@@ -666,7 +680,6 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
 @media (max-width: 720px) {
   .lr-notes, .lr-gap, .lr-proof { grid-template-columns: minmax(0, 1fr); }
   .lr-gap { gap: var(--space-5); }
-  .lr-scroll-hint { display: block; margin-top: calc(-1 * var(--space-3)); }
   .lr-steps li > :last-child { text-align: left; }
   /* Price table stacks: one row per item, button full width. */
 }
@@ -693,3 +706,198 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
 @media (max-width: 560px) {
   .all-group .board__row { grid-template-columns: 8px minmax(0, 1fr) auto; }
 }
+
+/* ---------------------------------------------------------------- inner pages
+   The homepage's language on every inner page: a product hero with the
+   exchange beside it, then report sections (heading left, material right). */
+
+.page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+  gap: var(--space-8);
+  align-items: start;
+  padding-bottom: var(--space-9);
+}
+.page-hero h1 { max-width: 17ch; margin-bottom: var(--space-5); font-size: var(--step-6); }
+.page-hero .lede { max-width: 46ch; margin-bottom: var(--space-4); }
+.page-hero .hero-price { margin-bottom: var(--space-6); }
+.page-hero .hero-note { max-width: 48ch; margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--hairline); }
+.page-hero--text { display: block; }
+.page-hero--text h1 { max-width: 22ch; }
+.page-hero--text .lede { max-width: 60ch; }
+.page-hero__intro { min-width: 0; padding-top: var(--space-2); }
+.page-hero__figure { min-width: 0; margin: 0; }
+/* Status and in/out chips: which product this is, before the headline. */
+.page-hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin: 0 0 var(--space-5); }
+.page-hero__meta .io { font-size: var(--step--1); }
+main > section.page-hero + section.report::before { content: ""; border-top: var(--rule); }
+@media (max-width: 1249px) {
+  .page-hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); padding-bottom: var(--space-8); }
+  .page-hero .lede, .page-hero .hero-note { max-width: 60ch; }
+  .page-hero h1 { max-width: 22ch; }
+}
+@media (max-width: 720px) {
+  .page-hero h1 { font-size: var(--step-5); }
+}
+
+/* Report sections inside inner pages: blocks in the body get the same rhythm. */
+.report__body h3 { margin: 0 0 var(--space-3); color: var(--ink); font-size: var(--step-1); }
+.report__body > * + h3 { margin-top: var(--space-7); }
+.report__body > p, .report__body > ul:not([class]) { max-width: var(--measure); }
+.report__body > ul:not([class]) { display: grid; gap: var(--space-2); padding-left: var(--space-5); }
+.report__body > p strong { color: var(--ink); }
+.report__body .table-wrap, .report__body .code, .report__body .exchange { margin-bottom: var(--space-5); }
+.report__body .hero-actions { margin-top: var(--space-5); }
+.report__body .redline-note { max-width: var(--measure); margin-bottom: var(--space-5); }
+.report__body .callout p { color: var(--ink); }
+
+/* Does / doesn't: an ink margin for what it does, the redline for each limit. */
+.scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); }
+.scope h3 { margin: 0 0 var(--space-4); }
+.scope ul { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.scope li { padding-left: var(--space-4); border-left: 2px solid var(--ink); color: var(--muted); }
+.scope__not li { border-left-color: var(--redline); }
+.scope li strong { color: var(--ink); }
+
+/* Two-column ledger: a name and one line, for uses and contents. */
+.ledger--two > li { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.ledger h3.ledger__name { margin: 0; font-size: var(--step-0); line-height: var(--leading-body); letter-spacing: 0; }
+.ledger--two .ledger__line, .ledger--compare .ledger__line { margin: 0; }
+.ledger code { white-space: nowrap; }
+@media (max-width: 720px) {
+  .scope { grid-template-columns: minmax(0, 1fr); }
+  .ledger--two > li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* A figure on an inner page: printed values, the caveat beside them. */
+.report__body .figure { margin-bottom: var(--space-6); }
+.figure .bars .redline-note { margin: var(--space-1) 0 0; }
+.figure .scale__ticks { margin-top: var(--space-2); }
+/* Paired bars: theirs and ours on one row, ours in ink, theirs outlined. */
+.bars__fill.is-other { background: var(--control-border); }
+.bars__pair { display: grid; gap: var(--space-1); }
+
+/* ---------------------------------------------------------------- WebReader, Feedline, Social Downloader */
+
+/* Price per 1,000 pages: ranges on a $0–$4 axis. */
+.r-jina      { left: 1.625%; width: 0; }
+.r-webreader { left: 6.5%; width: 4.75%; }
+.r-firecrawl { left: 18.75%; width: 76.25%; }
+.price-ranges .bars__fill { min-width: 6px; }
+
+/* ---------------------------------------------------------------- work gallery: Lighthouse scores (0–100) */
+.w-78 { width: 78%; }
+.w-82 { width: 82%; }
+.w-83 { width: 83%; }
+.w-84 { width: 84%; }
+.w-87 { width: 87%; }
+.w-90 { width: 90%; }
+.work-scores { max-width: 760px; }
+
+/* ---------------------------------------------------------------- email check: faults in 676 domains */
+.w-97of676  { width: 14.35%; }
+.w-277of676 { width: 40.98%; }
+
+/* ---------------------------------------------------------------- cross-stitch: single stitches, on a 0–645 axis */
+.w-645 { width: 100%; }
+.w-250 { width: 38.76%; }
+.w-48  { width: 7.44%; }
+.w-29  { width: 4.5%; }
+.w-35  { width: 5.43%; }
+.w-14  { width: 2.17%; }
+
+/* ---------------------------------------------------------------- the review checklist (/working-files-kit/sample/) */
+.checks { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.checks > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3) var(--space-6); padding: var(--space-5) 0; border-bottom: var(--hairline); }
+.checks h3 { margin: 0; font-size: var(--step-0); line-height: var(--leading-body); letter-spacing: 0; }
+.checks__body { display: grid; gap: var(--space-3); }
+.checks__body > p { margin: 0; }
+.checks__do { color: var(--ink); }
+.checks__do strong { font-weight: var(--weight-semibold); }
+@media (max-width: 720px) {
+  .checks > li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------------- 404 */
+.notfound__code { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-stretch: var(--mono-stretch); font-size: var(--step-6); font-weight: var(--weight-semibold); line-height: 1; color: var(--ink); }
+.scope--one { grid-template-columns: minmax(0, 1fr); max-width: var(--measure); }
+.page-hero--text { padding-bottom: var(--space-8); }
+.readers .ledger__line p { margin: 0 0 var(--space-3); }
+.readers__facts { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-size: var(--step--1); }
+.readers__facts strong { color: var(--ink); font-weight: var(--weight-medium); }
+.report__body .redline-note strong { color: inherit; }
+.work-card__more { align-self: center; padding: var(--space-2) var(--space-1); font-size: var(--step--1); font-weight: var(--weight-medium); }
+.work-card__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.work-made { margin-bottom: var(--space-6); }
+.work-scores .bars__head .fine { margin-left: var(--space-2); }
+.report__body .work-footnote { margin-top: 0; }
+/* One product row whose action is a full sentence ("Get the template — $19"). */
+.products--single .products__row { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+@media (max-width: 900px) {
+  .products--single .products__row { grid-template-columns: minmax(0, 1fr) auto auto; }
+}
+@media (max-width: 560px) {
+  .products--single .products__row { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* ---------------------------------------------------------------- templates: the six live pages as thumbnails */
+.thumbs__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.thumbs__grid a { display: block; line-height: 0; border: 1px solid var(--ink); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-raised); box-shadow: var(--shadow-1); }
+.thumbs__grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top center; }
+@media (max-width: 560px) { .thumbs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* A headline that is a full sentence: one step down, so it stays a headline. */
+.page-hero--long h1 { max-width: 24ch; font-size: var(--step-5); }
+.ledger__line > p { margin: 0 0 var(--space-3); } .ledger__line > :last-child { margin-bottom: 0; }
+.board__io { margin-top: var(--space-2); }
+main > section.all-group + section.all-group::before { border-top: var(--rule); }
+.all-group__head { min-width: 0; }
+@media (min-width: 1081px) {
+  .all-group__head { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+}
+
+/* ---------------------------------------------------------------- blog on the report grid
+   The index lines dates up with the report heads; a post keeps its meta and
+   contents in the left column (sticky on desktop) and the prose on the right. */
+.post-meta > span + span::before { content: ""; display: inline-block; width: var(--space-3); }
+.blog-list .post-list { max-width: none; padding-top: var(--space-5); border-top: var(--rule); }
+.blog-list .post-list .post-row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2) var(--space-8); }
+.blog-list .post-row-body { max-width: var(--measure); }
+.blog-list .post-row h2 a { text-decoration-color: transparent; }
+.blog-list .post-row h2 a:hover { text-decoration-color: currentColor; }
+
+.post { max-width: calc(var(--container) + 2 * var(--gutter)); }
+.post-header { margin-bottom: var(--space-7); }
+.post-header h1 { max-width: 24ch; font-size: var(--step-5); }
+.post-header .post-summary { max-width: 56ch; }
+.post-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-6) var(--space-8);
+  align-items: start;
+  padding-top: var(--space-6);
+  border-top: var(--rule);
+}
+.post-aside { min-width: 0; }
+.post-aside .post-meta { margin: 0 0 var(--space-1); color: var(--ink); }
+.post-aside .post-tags { margin-bottom: var(--space-5); }
+.post-aside .toc { margin-bottom: 0; }
+.post-main { min-width: 0; }
+.post-main .prose { max-width: var(--measure); }
+.post-main .post-end, .post-main .related { max-width: var(--measure); }
+@media (min-width: 1081px) {
+  .post-aside { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+}
+@media (max-width: 1080px) {
+  .post-layout, .blog-list .post-list .post-row { grid-template-columns: minmax(0, 1fr); }
+  .post-header { max-width: none; }
+}
+/* A prompt is prose, not a command: it wraps inside the sheet. */
+.exchange__request pre.pre-wrap { white-space: pre-wrap; overflow-wrap: anywhere; background: none; }
+.thanks-steps { max-width: 960px; margin: var(--space-6) 0 var(--space-7); }
+
+/* ---------------------------------------------------------------- legal (privacy, terms): typography only */
+.legal-hero h1 { font-size: var(--step-5); }
+.legal-hero .lede { font-size: var(--step-0); }
+.legal-hero + section .prose h2 { margin-top: 2.2em; padding-top: var(--space-4); border-top: var(--hairline); font-size: var(--step-1); }
+.legal-hero + section .prose h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.legal-hero + section .prose p { color: var(--ink); }

@@ -92,7 +92,8 @@
       <a href="/">Home</a> <span>/</span> <a href="/webreader/">WebReader</a> <span>/</span> <span aria-current="page">Docs</span>
     </nav>
 
-    <section class="hero wrap">
+    <section class="wrap hero page-hero page-hero--text">
+      <p class="page-hero__meta"><span class="status">Live on api.market</span><span class="io"><span>URL</span><span class="io__to"><span class="visually-hidden">to</span></span><span>Markdown</span></span></p>
       <h1>WebReader documentation</h1>
       <p class="lede">
         One endpoint: send a URL, get clean Markdown and metadata back. All calls
@@ -100,72 +101,99 @@
       </p>
     </section>
 
-    <section class="wrap doc" id="endpoint">
-      <h2>Endpoint</h2>
-      <pre><code>POST https://prod.api.market/api/v1/inducive/webreader/extract</code></pre>
-      <p>Send your api.market key in the <code>x-api-market-key</code> header. Get your key from the <a href="https://api.market/store/inducive/webreader" rel="nofollow">WebReader listing</a>.</p>
-    </section>
-
-    <section class="wrap doc" id="request">
-      <h2>Request</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>url</code></td><td>string</td><td>yes</td><td>Full page URL, starting with <code>http://</code> or <code>https://</code></td></tr>
-          </tbody>
-        </table>
+    <section class="wrap report" id="endpoint" aria-labelledby="endpoint-title">
+      <div class="report__head">
+        <h2 id="endpoint-title">Endpoint</h2>
       </div>
-      <p>A JSON body is preferred. A form-encoded <code>url</code> field (<code>application/x-www-form-urlencoded</code>) also works.</p>
-    </section>
-
-    <section class="wrap doc" id="response">
-      <h2>What it returns</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>url</code></td><td>string</td><td>The page you requested</td></tr>
-            <tr><td><code>title</code></td><td>string | null</td><td>Page or article title</td></tr>
-            <tr><td><code>author</code></td><td>string | null</td><td>Byline when the page declares one</td></tr>
-            <tr><td><code>published_at</code></td><td>string | null</td><td>ISO 8601 timestamp when the page declares one</td></tr>
-            <tr><td><code>image</code></td><td>string | null</td><td>Main / hero image URL when the page declares one</td></tr>
-            <tr><td><code>description</code></td><td>string | null</td><td>Meta description or <code>og:description</code> when present</td></tr>
-            <tr><td><code>markdown</code></td><td>string</td><td>The main content as Markdown, with headings, links, lists, code blocks and tables; navigation, ads and most boilerplate removed. See the <a href="#errors">limits</a> for what can be lost</td></tr>
-            <tr><td><code>word_count</code></td><td>integer</td><td>Words in the extracted Markdown</td></tr>
-          </tbody>
-        </table>
+      <div class="report__body">
+        <figure class="code">
+          <figcaption><span>Endpoint</span></figcaption>
+          <pre tabindex="0"><code>POST https://prod.api.market/api/v1/inducive/webreader/extract</code></pre>
+        </figure>
+        <p>Send your api.market key in the <code>x-api-market-key</code> header. Get your key from the <a href="https://api.market/store/inducive/webreader" rel="nofollow">WebReader listing</a>.</p>
       </div>
-      <p>Fields the page does not declare come back as <code>null</code>, not missing.</p>
-      <h3>Example response</h3>
-      <p>Real response (Markdown truncated here for length):</p>
-      <pre><code>{
-  "url": "https://en.wikipedia.org/wiki/Markdown",
-  "title": "Markdown - Wikipedia",
-  "author": null,
-  "published_at": null,
-  "image": "https://en.wikipedia.org/static/images/icons/enwiki-25.svg",
-  "description": null,
-  "markdown": "# Markdown - Wikipedia\n\nFrom Wikipedia, the free encyclopedia\n\nPlain text markup language\n\n...",
-  "word_count": 2491
-}</code></pre>
     </section>
 
-    <section class="wrap doc" id="examples">
-      <h2>Examples</h2>
+    <section class="wrap report" id="request" aria-labelledby="request-title">
+      <div class="report__head">
+        <h2 id="request-title">Request</h2>
+      </div>
+      <div class="report__body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>url</code></td><td>string</td><td>yes</td><td>Full page URL, starting with <code>http://</code> or <code>https://</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A JSON body is preferred. A form-encoded <code>url</code> field (<code>application/x-www-form-urlencoded</code>) also works.</p>
+      </div>
+    </section>
 
-      <h3>curl</h3>
-      <pre><code>curl -X POST https://prod.api.market/api/v1/inducive/webreader/extract \
+    <section class="wrap report" id="response" aria-labelledby="response-title">
+      <div class="report__head">
+        <h2 id="response-title">What it returns</h2>
+      </div>
+      <div class="report__body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>url</code></td><td>string</td><td>The page you requested</td></tr>
+              <tr><td><code>title</code></td><td>string | null</td><td>Page or article title</td></tr>
+              <tr><td><code>author</code></td><td>string | null</td><td>Byline when the page declares one</td></tr>
+              <tr><td><code>published_at</code></td><td>string | null</td><td>ISO 8601 timestamp when the page declares one</td></tr>
+              <tr><td><code>image</code></td><td>string | null</td><td>Main / hero image URL when the page declares one</td></tr>
+              <tr><td><code>description</code></td><td>string | null</td><td>Meta description or <code>og:description</code> when present</td></tr>
+              <tr><td><code>markdown</code></td><td>string</td><td>The main content as Markdown, with headings, links, lists, code blocks and tables; navigation, ads and most boilerplate removed. See the <a href="#errors">limits</a> for what can be lost</td></tr>
+              <tr><td><code>word_count</code></td><td>integer</td><td>Words in the extracted Markdown</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Fields the page does not declare come back as <code>null</code>, not missing.</p>
+        <h3>Example response</h3>
+        <p>Real response (Markdown truncated here for length):</p>
+        <figure class="exchange" aria-label="A WebReader request and its real response">
+          <div class="exchange__request">
+            <p class="exchange__label"><span>Request</span></p>
+<pre tabindex="0"><code><span class="c-cmd">curl</span> -X POST \
+  https://prod.api.market/api/v1/inducive/webreader/extract \
+  -H <span class="c-str">"content-type: application/json"</span> \
+  -H <span class="c-str">"x-api-market-key: YOUR_API_KEY"</span> \
+  -d <span class="c-str">'{"url":"https://en.wikipedia.org/wiki/Markdown"}'</span></code></pre>
+          </div>
+          <div class="exchange__wire">
+            <p>One POST through the api.market gateway</p>
+          </div>
+          <div class="exchange__reply">
+            <p class="exchange__label"><span>Real response (JSON), Markdown truncated</span></p>
+<pre><code><span class="ln">{</span><span class="ln">  <span class="c-key">"url"</span>: <span class="c-str">"https://en.wikipedia.org/wiki/Markdown"</span>,</span><span class="ln">  <span class="c-key">"title"</span>: <span class="c-str">"Markdown - <span class="nw">Wikipedia"</span></span>,</span><span class="ln">  <mark class="redmark"><span class="c-key">"author"</span>: null</mark>,</span><span class="ln">  <mark class="redmark"><span class="c-key">"published_at"</span>: null</mark>,</span><span class="redline-note">Not declared on this page, so <code>null</code>, not missing.</span><span class="ln">  <span class="c-key">"image"</span>: <span class="c-str">"https://en.wikipedia.org/static/images/icons/enwiki-25.svg"</span>,</span><span class="ln">  <span class="c-key">"description"</span>: null,</span><span class="ln">  <span class="c-key">"markdown"</span>: <span class="c-str">"# Markdown - Wikipedia\n\nFrom Wikipedia, the free encyclopedia\n\nPlain text markup <span class="nw">language\n\n..."</span></span>,</span><span class="ln">  <span class="c-key">"word_count"</span>: <span class="c-str">2491</span></span><span class="ln">}</span></code></pre>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap report" id="examples" aria-labelledby="examples-title">
+      <div class="report__head">
+        <h2 id="examples-title">Examples</h2>
+      </div>
+      <div class="report__body">
+        <figure class="code">
+          <figcaption><span>curl</span></figcaption>
+          <pre tabindex="0"><code>curl -X POST https://prod.api.market/api/v1/inducive/webreader/extract \
   -H "content-type: application/json" \
   -H "x-api-market-key: YOUR_API_KEY" \
   -d '{"url":"https://en.wikipedia.org/wiki/Markdown"}'</code></pre>
+        </figure>
 
-      <h3>Python</h3>
-      <pre><code>import requests
+        <figure class="code">
+          <figcaption><span>Python</span></figcaption>
+          <pre tabindex="0"><code>import requests
 
 API_KEY = "YOUR_API_KEY"
 URL = "https://prod.api.market/api/v1/inducive/webreader/extract"
@@ -181,9 +209,11 @@ page = resp.json()
 
 print(page["title"], "—", page["word_count"], "words")
 open("page.md", "w").write(page["markdown"])</code></pre>
+        </figure>
 
-      <h3>JavaScript (Node 18+)</h3>
-      <pre><code>const API_KEY = process.env.API_MARKET_KEY;
+        <figure class="code">
+          <figcaption><span>JavaScript (Node 18+)</span></figcaption>
+          <pre tabindex="0"><code>const API_KEY = process.env.API_MARKET_KEY;
 const URL = "https://prod.api.market/api/v1/inducive/webreader/extract";
 
 const r = await fetch(URL, {
@@ -197,44 +227,56 @@ const page = await r.json();
 
 console.log(page.title, "—", page.word_count, "words");
 // page.markdown is ready for embeddings, a prompt, or a file.</code></pre>
-    </section>
-
-    <section class="wrap doc" id="errors">
-      <h2>Errors and limits</h2>
-      <p>The API and the api.market gateway return JSON errors.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Status</th><th>Meaning</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>400</td><td>No <code>url</code> in the request body, or <code>url</code> is not a valid <code>http://</code>/<code>https://</code> URL</td></tr>
-            <tr><td>400</td><td>Missing api.market key (from the gateway)</td></tr>
-            <tr><td>5xx</td><td>The target page could not be fetched (unreachable, blocked, or bot-protected)</td></tr>
-          </tbody>
-        </table>
+        </figure>
       </div>
-      <ul>
-        <li>One URL per request. No batch endpoint yet.</li>
-        <li>Public pages only. Login, paywall, or aggressive bot protection may return an upstream error.</li>
-        <li>WebReader fetches and parses the HTML; it does not run a headless browser. Content that only appears after JavaScript runs may come back thin.</li>
-        <li>Some headings and sections are dropped when their HTML class or id contains a word such as "pagination", "cookie", "search", "login" or "header". On 23 December 2026, Django's pagination docs page returned only its title.</li>
-        <li>Every <code>.dev</code> address (for example go.dev), and cloudflare.com with its subdomains (including the Cloudflare docs), is refused with a 403.</li>
-        <li>Code blocks and tables inside list items, and code blocks inside table cells, lose their layout and come back as one line. Nested list items are joined into their parent line.</li>
-        <li>Typical response under 1 second; very large pages take longer.</li>
-        <li>Rate limit: 10 requests per second per customer by default (the plan's TPS). Raise it on request.</li>
-      </ul>
     </section>
 
-    <section class="wrap" id="faq">
-      <h2>FAQ</h2>
-      <div class="grid grid-3">
-        <article class="card"><h3>Does WebReader use an LLM?</h3><p>No. It fetches the page and extracts the main article with deterministic parsing. The output is the page's own text, so it is reproducible and cheap per call.</p></article>
-        <article class="card"><h3>What does it cost?</h3><p>Free trial gives 1,000 calls. Paid plans start at $9/month for 20,000 calls ($0.45 per 1,000 pages).</p></article>
-        <article class="card"><h3>Can it read JavaScript-heavy pages?</h3><p>It reads the HTML the server returns. Pages whose content only appears after scripts run may come back thin. Test your target sites on the free tier first.</p></article>
-        <article class="card"><h3>Can I send a PDF?</h3><p>No, this endpoint reads web pages. Point it at an HTML URL.</p></article>
-        <article class="card"><h3>Is the response cached?</h3><p>No, each call fetches the page live, so you always get the current version.</p></article>
-        <article class="card"><h3>What about robots.txt and terms?</h3><p>You are responsible for reading pages you're allowed to read. WebReader sends a normal fetch; it does not bypass paywalls or authentication.</p></article>
+    <section class="wrap report" id="errors" aria-labelledby="errors-title">
+      <div class="report__head">
+        <h2 id="errors-title">Errors and limits</h2>
+      </div>
+      <div class="report__body">
+        <p>The API and the api.market gateway return JSON errors.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Status</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>400</td><td>No <code>url</code> in the request body, or <code>url</code> is not a valid <code>http://</code>/<code>https://</code> URL</td></tr>
+              <tr><td>400</td><td>Missing api.market key (from the gateway)</td></tr>
+              <tr><td>5xx</td><td>The target page could not be fetched (unreachable, blocked, or bot-protected)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="scope scope--one"><div class="scope__not">
+        <ul>
+          <li>One URL per request. No batch endpoint yet.</li>
+          <li>Public pages only. Login, paywall, or aggressive bot protection may return an upstream error.</li>
+          <li>WebReader fetches and parses the HTML; it does not run a headless browser. Content that only appears after JavaScript runs may come back thin.</li>
+          <li>Some headings and sections are dropped when their HTML class or id contains a word such as "pagination", "cookie", "search", "login" or "header". On 23 December 2026, Django's pagination docs page returned only its title.</li>
+          <li>Every <code>.dev</code> address (for example go.dev), and cloudflare.com with its subdomains (including the Cloudflare docs), is refused with a 403.</li>
+          <li>Code blocks and tables inside list items, and code blocks inside table cells, lose their layout and come back as one line. Nested list items are joined into their parent line.</li>
+          <li>Typical response under 1 second; very large pages take longer.</li>
+          <li>Rate limit: 10 requests per second per customer by default (the plan's TPS). Raise it on request.</li>
+        </ul>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="wrap report" id="faq" aria-labelledby="faq-title">
+      <div class="report__head">
+        <h2 id="faq-title">FAQ</h2>
+      </div>
+      <div class="report__body">
+        <div class="qa">
+          <div class="qa__item"><h3>Does WebReader use an LLM?</h3><p>No. It fetches the page and extracts the main article with deterministic parsing. The output is the page's own text, so it is reproducible and cheap per call.</p></div>
+          <div class="qa__item"><h3>What does it cost?</h3><p>Free trial gives 1,000 calls. Paid plans start at $9/month for 20,000 calls ($0.45 per 1,000 pages).</p></div>
+          <div class="qa__item"><h3>Can it read JavaScript-heavy pages?</h3><p>It reads the HTML the server returns. Pages whose content only appears after scripts run may come back thin. Test your target sites on the free tier first.</p></div>
+          <div class="qa__item"><h3>Can I send a PDF?</h3><p>No, this endpoint reads web pages. Point it at an HTML URL.</p></div>
+          <div class="qa__item"><h3>Is the response cached?</h3><p>No, each call fetches the page live, so you always get the current version.</p></div>
+          <div class="qa__item"><h3>What about robots.txt and terms?</h3><p>You are responsible for reading pages you're allowed to read. WebReader sends a normal fetch; it does not bypass paywalls or authentication.</p></div>
+        </div>
       </div>
     </section>
   </main>
