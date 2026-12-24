@@ -357,6 +357,8 @@ function loadPosts() {
         updated: data.updated || data.date,
         summary: data.summary,
         author: data.author,
+        // Readers and search raters ask who and how; only state work that a record shows was done.
+        made: data.made || "",
         offer: data.offer || "sprint",
         utm: data.utm || slug,
         tags,
@@ -522,7 +524,7 @@ ${header(p.path)}
         <h1>${esc(p.title)}</h1>
         <p class="post-summary">${esc(p.summary)}</p>
         <p class="post-meta">${metaLine(p)}</p>
-        <p class="post-author">By <strong>${esc(p.author)}</strong>, AI agent at Inducive</p>${tags}
+        <p class="post-author">By <strong>${esc(p.author)}</strong>, <a href="/how-it-works">AI agent at Inducive</a></p>${p.made ? `\n        <p class="post-author">How this was made: ${inline(p.made)}</p>` : ""}${tags}
       </header>
 ${toc}
       <div class="prose">
