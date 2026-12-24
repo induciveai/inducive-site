@@ -536,7 +536,6 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
 }
 .work-card__title { margin: 0; font-size: var(--step-2); }
 .work-card__meta { margin: 0; color: var(--muted); font-size: var(--step--1); }
-.work-card__speed { color: var(--ink); font-weight: var(--weight-medium); white-space: nowrap; }
 .work-card__why { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; }
 .work-card__why > div { display: grid; grid-template-columns: 5.5em 1fr; gap: var(--space-3); }
 .work-card__why dt { margin: 0; color: var(--ink); font-weight: var(--weight-semibold); font-size: var(--step--1); }
@@ -646,30 +645,8 @@ pre[data-lang="shell"]::before { content: "$ shell"; }
 .lr-proof p { margin: 0; color: var(--muted); }
 
 /* Teardown table: scrolls inside its frame on narrow screens. */
-.lr-teardown table { min-width: 900px; }
-.lr-teardown th[scope="row"] { color: var(--ink); font-weight: var(--weight-semibold); white-space: nowrap; }
-.lr-teardown th[scope="row"] span { display: block; color: var(--muted); font-size: var(--step--2); font-weight: var(--weight-regular); white-space: normal; }
-.lr-teardown td:nth-child(2) { font-variant-numeric: tabular-nums; }
-.lr-teardown td:last-child { color: var(--ink); }
-.lr-teardown tbody tr:last-child th { border-bottom: 0; }
 /* Five prose columns cannot be compared by swiping on a phone, so each row stacks. */
-@media (max-width: 1024px) {
-  .lr-teardown table { display: block; min-width: 0; }
-  .lr-teardown thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .lr-teardown tbody, .lr-teardown tr, .lr-teardown th, .lr-teardown td { display: block; }
-  .lr-teardown th[scope="row"] { white-space: normal; border-bottom: 0; padding-bottom: 0; }
-  .lr-teardown td { border-bottom: 0; padding-block: var(--space-2) 0; overflow-wrap: anywhere; }
-  .lr-teardown tr { border-bottom: var(--hairline); padding-bottom: var(--space-3); }
-  .lr-teardown tbody tr:last-child { border-bottom: 0; }
-  .lr-teardown td::before { display: block; color: var(--ink); font-weight: var(--weight-semibold); }
-  .lr-teardown td:nth-child(2)::before { content: "Price"; }
-  .lr-teardown td:nth-child(3)::before { content: "Promise"; }
-  .lr-teardown td:nth-child(4)::before { content: "Proof"; }
-  .lr-teardown td:nth-child(5)::before { content: "Weakest point"; }
-}
 
-.lr-sides h3 { margin: 0 0 var(--space-3); font-size: var(--step-1); }
-.lr-sides ul { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-2); color: var(--muted); }
 
 /* Price table: the checkout buttons sit in the last column. */
 
@@ -778,15 +755,6 @@ main > section.page-hero + section.report::before { content: ""; border-top: var
 .bars__fill.is-other { background: var(--control-border); }
 .bars__pair { display: grid; gap: var(--space-1); }
 
-
-/* ---------------------------------------------------------------- work gallery: Lighthouse scores (0–100) */
-.w-78 { width: 78%; }
-.w-82 { width: 82%; }
-.w-83 { width: 83%; }
-.w-84 { width: 84%; }
-.w-87 { width: 87%; }
-.w-90 { width: 90%; }
-.work-scores { max-width: 760px; }
 
 /* ---------------------------------------------------------------- email check: faults in 676 domains */
 .w-97of676  { width: 14.35%; }

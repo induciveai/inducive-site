@@ -97,11 +97,6 @@ code.ec-record {
 .ec-terms .redline-note { margin-top: var(--space-4); }
 .ec-actions .btn-ghost { padding: var(--space-2) 0; }
 
-.ec-compare { max-width: 820px; }
-.ec-compare th[scope="row"] { font-weight: var(--weight-semibold); }
-.ec-compare td:last-child,
-.ec-compare th:last-child { white-space: normal; text-align: left; }
-.ec-compare tbody tr:last-child th { border-bottom: 0; }
 
 .ec-fact { max-width: var(--measure); }
 .ec-figure { max-width: 720px; }
@@ -116,12 +111,6 @@ code.ec-record {
   .ec-dns > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   .ec-dns dt { padding-top: 0; }
   .ec-dns > div > dd:not(.ec-value) { padding-top: 0; }
-  .ec-compare thead { display: none; }
-  .ec-compare tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); row-gap: var(--space-1); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); }
-  .ec-compare tbody tr:last-child { border-bottom: 0; }
-  .ec-compare th, .ec-compare td { padding: 0; border: 0; }
-  .ec-compare td:last-child { grid-column: 1 / -1; }
-  .ec-compare td:last-child:empty { display: none; }
 }
 @media (max-width: 420px) {
   .ec-form .btn { padding-inline: var(--space-4); }
