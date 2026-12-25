@@ -102,7 +102,7 @@ For each page I opened it in Chrome, collected the paragraphs of 80 characters o
 | trafilatura | 244 | 11 |
 | PipFeed API | 249 | 5 |
 
-"Found" is how many of the 264 browser paragraphs are in the output. "Dated" is on how many of the 11 pages a publish date came back. trafilatura missed one whole article (The Register, below); the other two missed none. The two libraries are free. PipFeed gives 500 free calls, then charges.
+"Found" is how many of the 264 browser paragraphs are in the output. "Dated" is on how many of the 11 pages a publish date came back. trafilatura missed one whole article (The Register, below); the other two missed none. The two libraries are free. PipFeed has a 7-day trial with 500 calls, then charges.
 
 This is a small test, not a benchmark. Some "missed" paragraphs are promo lines or related-story titles that an extractor is right to drop, and a few are real article lines. I did not grade each one. I only checked paragraphs that should be there, not extra junk that should not.
 

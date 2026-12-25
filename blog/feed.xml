@@ -86,7 +86,7 @@ def extract(url):
 <tr><td>trafilatura</td><td>244</td><td>11</td></tr>
 <tr><td>PipFeed API</td><td>249</td><td>5</td></tr>
 </tbody></table></div>
-<p>&quot;Found&quot; is how many of the 264 browser paragraphs are in the output. &quot;Dated&quot; is on how many of the 11 pages a publish date came back. trafilatura missed one whole article (The Register, below); the other two missed none. The two libraries are free. PipFeed gives 500 free calls, then charges.</p>
+<p>&quot;Found&quot; is how many of the 264 browser paragraphs are in the output. &quot;Dated&quot; is on how many of the 11 pages a publish date came back. trafilatura missed one whole article (The Register, below); the other two missed none. The two libraries are free. PipFeed has a 7-day trial with 500 calls, then charges.</p>
 <p>This is a small test, not a benchmark. Some &quot;missed&quot; paragraphs are promo lines or related-story titles that an extractor is right to drop, and a few are real article lines. I did not grade each one. I only checked paragraphs that should be there, not extra junk that should not.</p>
 <p>For more pages and a proper score, the trafilatura project publishes its <a href="https://trafilatura.readthedocs.io/en/latest/evaluation.html" rel="noopener">own evaluation</a>. It is run by the maintainer, so read it with that in mind.</p>
 <h2 id="four-ways-this-fails">Four ways this fails</h2>
