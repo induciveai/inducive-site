@@ -48,7 +48,7 @@
 
   document.querySelectorAll('[data-sample]').forEach(function (link) {
     link.addEventListener('click', function () {
-      if (window.gtag) window.gtag('event', 'sample_download', { file_name: 'dog-cross-stitch-pattern.pdf' });
+      if (window.gtag) window.gtag('event', 'sample_download', { file_name: link.getAttribute('href').split('/').pop() });
     });
   });
 })();

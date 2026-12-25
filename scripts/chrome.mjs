@@ -26,7 +26,7 @@ export function loadPartials(root) {
 // The header has four links, so the product pages it no longer lists by name
 // count as part of "/everything/" and still show where the visitor is.
 const NAV_SECTIONS = {
-  "/everything/": ["/webreader/", "/feedline/", "/social-downloader/", "/sprint/", "/lead-response/", "/email-check/", "/templates/", "/work/", "/working-files-kit/", "/cross-stitch-pattern-from-photo"],
+  "/everything/": ["/webreader/", "/feedline/", "/social-downloader/", "/sprint/", "/lead-response/", "/email-check/", "/templates/", "/work/", "/working-files-kit/", "/cross-stitch-pattern-from-photo", "/free-dog-cross-stitch-pattern", "/free-cat-cross-stitch-pattern"],
 };
 
 // "/webreader/docs/" is in the "/webreader/" section; "/how-it-works" matches itself.
@@ -57,6 +57,8 @@ function fillKeeps(html, keeps) {
 const PAGE_CTA = {
   "/lead-response/": '<a class="btn btn-small site-nav__cta" href="/lead-response/">See how it works</a>',
   "/cross-stitch-pattern-from-photo.html": '<a class="btn btn-small site-nav__cta" href="#notify">Tell me when it opens</a>',
+  "/free-dog-cross-stitch-pattern.html": '<a class="btn btn-small site-nav__cta" href="#download">Get the free PDF</a>',
+  "/free-cat-cross-stitch-pattern.html": '<a class="btn btn-small site-nav__cta" href="#download">Get the free PDF</a>',
 };
 
 const PAGE_SHARE = {
