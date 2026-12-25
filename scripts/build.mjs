@@ -712,11 +712,13 @@ if (fs.existsSync(blogDir)) {
   }
 }
 
-const pricedPage = path.join(OUT, "cross-stitch-pattern-from-photo.html");
-fs.writeFileSync(
-  pricedPage,
-  fs.readFileSync(pricedPage, "utf8").replace(/(<span data-price="cross-stitch">)[^<]*(?=<\/span>)/g, (_, open) => open + CROSS_STITCH_PRICE)
-);
+for (const name of ["cross-stitch-pattern-from-photo", "free-dog-cross-stitch-pattern", "free-cat-cross-stitch-pattern"]) {
+  const pricedPage = path.join(OUT, `${name}.html`);
+  fs.writeFileSync(
+    pricedPage,
+    fs.readFileSync(pricedPage, "utf8").replace(/(<span data-price="cross-stitch">)[^<]*(?=<\/span>)/g, (_, open) => open + CROSS_STITCH_PRICE)
+  );
+}
 
 for (const p of posts) write(`blog/${p.slug}/index.html`, postPage(p, posts));
 write("blog/index.html", indexPage(posts));

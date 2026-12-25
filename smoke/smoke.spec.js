@@ -29,6 +29,8 @@ const pages = [
   '/everything/',
   '/email-check/',
   '/cross-stitch-pattern-from-photo.html',
+  '/free-dog-cross-stitch-pattern.html',
+  '/free-cat-cross-stitch-pattern.html',
   '/privacy.html',
 ];
 
@@ -384,6 +386,22 @@ test('cross-stitch: sample download is recorded and the file is served', async (
   const file = await request.get('/assets/cross-stitch/dog-cross-stitch-pattern.pdf');
   expect(file.headers()['content-type']).toBe('application/pdf');
 });
+
+for (const animal of ['dog', 'cat']) {
+  test(`cross-stitch: free ${animal} page records its download and serves the PDF`, async ({ page, request }) => {
+    await page.addInitScript(() => { window.sent = []; });
+    await page.goto(`${BASE}/free-${animal}-cross-stitch-pattern.html`);
+    await page.evaluate(() => {
+      window.gtag = (...args) => window.sent.push(args);
+      document.addEventListener('click', (e) => e.preventDefault());
+    });
+    await page.click('#download');
+    expect(await page.evaluate(() => window.sent)).toEqual([['event', 'sample_download', { file_name: `${animal}-cross-stitch-pattern.pdf` }]]);
+    const file = await request.get(`/assets/cross-stitch/${animal}-cross-stitch-pattern.pdf`);
+    expect(file.status()).toBe(200);
+    expect(file.headers()['content-type']).toBe('application/pdf');
+  });
+}
 
 for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) {
   test(`cross-stitch: "Not on sale yet" and the price are in the first screen at ${width}`, async ({ page }) => {

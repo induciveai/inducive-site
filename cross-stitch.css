@@ -4,6 +4,8 @@
 .cs-hero__art img { display: block; width: 100%; height: auto; max-width: 420px; margin-inline: auto; border-radius: var(--radius-lg); }
 .cs-hero figcaption, .cs-samples figcaption, .cs-versus figcaption, .cs-zoom figcaption { margin-top: var(--space-2); color: var(--muted); font-size: var(--step--2); }
 .cs-hero__art figcaption { text-align: center; }
+.cs-hero--free { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.cs-hero--free figcaption { text-align: center; }
 .cs-price { font-size: var(--step-1); }
 .cs-wide { max-width: var(--measure); }
 .cs-fine { max-width: var(--measure); color: var(--muted); font-size: var(--step--1); }
@@ -34,7 +36,7 @@
 .cs-basis { margin-top: calc(-1 * var(--space-3)); }
 
 @media (max-width: 900px) {
-  .cs-hero { grid-template-columns: minmax(0, 1fr); }
+  .cs-hero, .cs-hero--free { grid-template-columns: minmax(0, 1fr); }
   .cs-samples, .cs-versus-list { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
 }
 
