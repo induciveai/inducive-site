@@ -20,19 +20,19 @@ One of the tools in that chart is ours: the [PipFeed API](https://api.market/sto
 
 The loss is uneven. News pages mostly survive 1.1.0. Long documentation and tutorial pages do not.
 
-| Page | 1.1.0 | 1.2.0 | PipFeed |
-| --- | --- | --- | --- |
-| [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) | 9% | 99% | 97% |
-| [Python docs](https://docs.python.org/3/tutorial/classes.html) | 13% | 100% | 99% |
-| [Stack Overflow](https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/) | 22% | 100% | 100% |
-| The Verge | 33% | 100% | 67% |
-| [Wikipedia](https://en.wikipedia.org/wiki/Web_scraping) | 54% | 80% | 100% |
-| [Martin Fowler](https://martinfowler.com/articles/practical-test-pyramid.html) | 80% | 100% | 96% |
-| BBC | 96% | 96% | 96% |
-| GitHub blog | 96% | 100% | 96% |
-| TechCrunch | 100% | 100% | 100% |
-| Cloudflare | 100% | 100% | 100% |
-| Paul Graham | 100% | 100% | 100% |
+| Page | 1.1.0 | 1.2.0 |
+| --- | --- | --- |
+| [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) | 9% | 99% |
+| [Python docs](https://docs.python.org/3/tutorial/classes.html) | 13% | 100% |
+| [Stack Overflow](https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/) | 22% | 100% |
+| The Verge | 33% | 100% |
+| [Wikipedia](https://en.wikipedia.org/wiki/Web_scraping) | 54% | 80% |
+| [Martin Fowler](https://martinfowler.com/articles/practical-test-pyramid.html) | 80% | 100% |
+| BBC | 96% | 96% |
+| GitHub blog | 96% | 100% |
+| TechCrunch | 100% | 100% |
+| Cloudflare | 100% | 100% |
+| Paul Graham | 100% | 100% |
 
 The figures are the share of each page's paragraphs that came through. trafilatura kept 99% or more on every page.
 
@@ -120,8 +120,6 @@ print("boilerpy3  ", len(text))
 text = trafilatura.extract(html) or ""
 print("trafilatura", len(text))
 ```
-
-For a new Python project we would start with trafilatura. It is free and maintained. Choose BoilerPy3 if you want behaviour close to the boilerpipe you know.
 
 ## What happened to the boilerpipe web API?
 
