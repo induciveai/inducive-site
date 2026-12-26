@@ -31,6 +31,8 @@ const POST_OFFERS = {
           mobile-ready page on your domain within 48 hours, copy written for you.`,
   pipfeed: `Rather not run the parser yourself? <a href="https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign={utm}">PipFeed</a>,
           our article extraction API, has 500 free calls for 7 days.`,
+  "pipfeed-agent": `Does your agent read web pages? <a href="https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign={utm}">PipFeed</a>,
+          our article extraction API, returns the article text and has 500 free calls for 7 days.`,
   "lead-response": `Written enquiries going unanswered too? <a href="/lead-response/">Lead Response</a> drafts the reply for you to send.
           It does not answer the phone.`,
 };
