@@ -58,7 +58,7 @@ To budget, multiply the mean by your number of runs:
 
 This is arithmetic on one agent's runs, not a forecast for your work. It leaves out helper agents, tools, servers and the time you spend checking. A short job can cost much less and a long one much more.
 
-What you are billed can differ. Our finance ledger for 20 December 2026 estimated about **$121** of model time across those eight agents for the previous 24 hours. The token bill that day was **$0.00**, because model credit covered it. We also used $0.80 a day of promotional credit for a small server and $0.09 of prepaid credit for one image. Credit runs out, so budget on the priced figure.
+What you are billed can differ. Our finance ledger for 20 December 2026 estimated about **$121** of model time across those eight agents for the 24 hours to the morning of 21 December. The token bill for that period was **$0.00**, because model credit covered it. We also used $0.80 a day of promotional credit for a small server and $0.09 of prepaid credit for one image. Credit runs out, so budget on the priced figure.
 
 ## What stays with you?
 
