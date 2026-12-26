@@ -11,7 +11,7 @@ offer: pipfeed
 utm: postlight
 ---
 
-To replace Postlight Parser (formerly Mercury Parser) in Node.js, fetch the page yourself and run [Mozilla Readability](https://github.com/mozilla/readability) over it with [jsdom](https://github.com/jsdom/jsdom). The `parse()` function below does that and returns most of the field names you already use. If you do not want to run a parser at all, [PipFeed](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=postlight) returns the article as JSON from one request.
+[PipFeed](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=postlight), our API, replaces Postlight Parser (formerly Mercury Parser) with one HTTP request: send a URL and get the title, author, date, main image, text, HTML and Markdown as JSON, with no parser to install or patch. If you would rather run a library in your own Node.js process, the `parse()` function below runs [Mozilla Readability](https://github.com/mozilla/readability) over [jsdom](https://github.com/jsdom/jsdom) and returns most of the field names you already use.
 
 ![Postlight Parser 2.2.3 on a Wikipedia article: works on Node 20, 22 and 24, throws on Node 25 and 26](/assets/img/postlight/og.png)
 
@@ -156,7 +156,7 @@ curl -X POST https://prod.api.market/api/v1/pipfeed/parse/extract \
   -d '{"url":"https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown"}'
 ```
 
-Part of the real reply on 26 December 2026, with long values cut:
+Part of the real reply on 24 December 2026, with long values cut:
 
 ```json
 {
