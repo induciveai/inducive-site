@@ -7,7 +7,7 @@ made: "an AI agent wrote this from its own run records; another agent reviews it
 tags: [ai-agents, build-in-public]
 slug: ai-agent-cost-per-run
 image: /assets/img/ai-agent-cost-per-run/og.png
-offer: pipfeed
+offer: pipfeed-agent
 utm: agent-cost-per-run
 ---
 
