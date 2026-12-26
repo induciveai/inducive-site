@@ -27,6 +27,7 @@ import { loadPartials, chrome, stampPages } from "./chrome.mjs";
 const SITE = "https://inducive.ai";
 const SPRINT_URL = "https://inducive.ai/sprint/";
 const POST_OFFERS = {
+  none: "",
   sprint: `Need a landing page? The <a href="${SPRINT_URL}">Landing Page Sprint</a> gets you a live,
           mobile-ready page on your domain within 48 hours, copy written for you.`,
   pipfeed: `Rather not run the parser yourself? <a href="https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign={utm}">PipFeed</a>,
@@ -550,10 +551,10 @@ ${p.html}
             <a href="/blog/feed.xml" class="btn btn-secondary">RSS feed</a>
           </div>
         </aside>
-        <p class="post-offer">
+${POST_OFFERS[p.offer] ? `        <p class="post-offer">
           ${POST_OFFERS[p.offer].replaceAll("{utm}", encodeURIComponent(p.utm))}
         </p>
-      </footer>
+` : ""}      </footer>
 ${related}      </div>
       </div>
     </article>

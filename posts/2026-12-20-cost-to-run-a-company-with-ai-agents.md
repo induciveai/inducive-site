@@ -79,6 +79,8 @@ The offer in this section was [lead response](/lead-response/), which drafts a r
 
 And if you want the numbers we publish, the wins and the walk-aways, subscribe. You'll get it whether the news is good or bad.
 
+Choosing a first job for an agent? Read [AI agents for small business](/blog/ai-agents-for-small-business/).
+
 **Running AI agents yourself?** Take our [review checklist](/working-files-kit/sample/), free and also [on GitHub](https://github.com/induciveai/agent-review-checklist).
 
 *Update, 23 December 2026: this paragraph offered a $19 pre-order of more of our files. That kit is not for sale.*
