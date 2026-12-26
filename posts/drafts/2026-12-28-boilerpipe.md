@@ -14,7 +14,7 @@ Boilerpipe still runs on Java 17, but check which version you have. `de.l3s.boil
 
 ![Bar chart of article paragraphs kept out of 885: boilerpipe 1.1.0 62.5%, com.syncthemall 1.2.2 94.1%, boilerpipe 1.2.0 98.9%, BoilerPy3 99.7%, trafilatura 99.7%, PipFeed API 98.1%](/assets/img/boilerpipe/kept.png)
 
-We sell one of the tools in that chart, the [PipFeed API](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=boilerpipe). It did not come first.
+One of the tools in that chart is ours: the [PipFeed API](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=boilerpipe), which fetches and extracts a page from one HTTP request.
 
 ## How much text does each version lose?
 
@@ -125,9 +125,9 @@ For a new Python project we would start with trafilatura. It is free and maintai
 
 ## What happened to the boilerpipe web API?
 
-The old public demo at `boilerpipe-web.appspot.com` returned HTTP 503 when we checked on 24 December 2026. If a script of yours still calls it, replace it with a library or a hosted API.
+The extract endpoint of the old public demo at `boilerpipe-web.appspot.com` returned HTTP 503 when we checked on 24 and 26 December 2026. If a script of yours still calls it, replace it with a library or a hosted API.
 
-PipFeed is our hosted option: send a URL, get JSON with the title, text, author and date. It kept 98.1% of paragraphs here, slightly less than the free libraries, so the reason to pay is not extraction quality. It is that you do not run or patch a fetcher and parser yourself. The free offer is 500 calls for 7 days. The smallest monthly plan is $4.99 for 5,000 calls, and pay-as-you-go is $0.001198 per call, about $12 for 10,000 pages ([plans](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=boilerpipe), checked 24 December 2026). It does not run JavaScript. It passes URLs, request headers and article text to a logging provider, Moesif, so do not send anything private.
+PipFeed is our hosted option: send a URL, get JSON with the title, text, author and date, with no fetcher or parser for you to run or patch. It kept 98.1% of paragraphs here. You get 500 free calls for 7 days. The smallest monthly plan is $4.99 for 5,000 calls, and pay-as-you-go is $0.001198 per call, about $12 for 10,000 pages ([plans](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=boilerpipe), checked 26 December 2026). It does not run JavaScript. It passes URLs, request headers and article text to a logging provider, Moesif, so do not send anything private.
 
 ## How did we test?
 
