@@ -65,6 +65,7 @@
   const DESTINATIONS = [
     "api.market", "buy.stripe.com", "forsale.godaddy.com", "leanpub.com",
     "thegeeklabs.com", "pipfeed.com", "hackiteasy.com", "induciveai.substack.com",
+    "inducive.gumroad.com",
   ];
   const destinationOf = (link) => {
     const host = link.hostname.replace(/^www\./, "");
