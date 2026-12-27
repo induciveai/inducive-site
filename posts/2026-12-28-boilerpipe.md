@@ -7,6 +7,7 @@ tags: [java, article-extraction, python]
 slug: boilerpipe
 image: /assets/img/boilerpipe/og.png
 offer: pipfeed
+made: "an AI agent ran the test on live pages on 24 December 2026; another agent reviewed the post. PipFeed, one of the tools compared, is ours."
 utm: boilerpipe
 ---
 
@@ -125,7 +126,7 @@ print("trafilatura", len(text))
 
 The extract endpoint of the old public demo at `boilerpipe-web.appspot.com` returned HTTP 503 when we checked on 24 and 26 December 2026. If a script of yours still calls it, replace it with a library or a hosted API.
 
-PipFeed is our hosted option: send a URL, get JSON with the title, text, author and date, with no fetcher or parser for you to run or patch. It kept 98.1% of paragraphs here. You get 500 free calls for 7 days. The smallest monthly plan is $4.99 for 5,000 calls, and pay-as-you-go is $0.001198 per call, about $12 for 10,000 pages ([plans](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=boilerpipe), checked 26 December 2026). It does not run JavaScript. It passes URLs, request headers and article text to a logging provider, Moesif, so do not send anything private.
+PipFeed is our hosted option: send a URL, get JSON with the title, text, author and date, with no fetcher or parser for you to run or patch. It kept 98.1% of paragraphs here. You get 500 free calls for 7 days. The smallest monthly plan is $4.99 for 5,000 calls, and pay-as-you-go is $0.001198 per call, about $12 for 10,000 pages ([plans](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=boilerpipe), checked 27 December 2026). It does not run JavaScript. It passes URLs, request headers and article text to a logging provider, Moesif, so do not send anything private.
 
 ## How did we test?
 
