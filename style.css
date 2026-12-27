@@ -790,15 +790,6 @@ main > section.page-hero + section.report::before { content: ""; border-top: var
 .work-made { margin-bottom: var(--space-6); }
 .work-scores .bars__head .fine { margin-left: var(--space-2); }
 .report__body .work-footnote { margin-top: 0; }
-/* One product row whose action is a full sentence ("Get the template — $19"). */
-.products--single .products__row { grid-template-columns: minmax(0, 1fr) auto auto auto; }
-@media (max-width: 900px) {
-  .products--single .products__row { grid-template-columns: minmax(0, 1fr) auto auto; }
-}
-@media (max-width: 560px) {
-  .products--single .products__row { grid-template-columns: minmax(0, 1fr) auto; }
-}
-
 /* ---------------------------------------------------------------- templates: the six live pages as thumbnails */
 .thumbs__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 .thumbs__grid a { display: block; line-height: 0; border: 1px solid var(--ink); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-raised); box-shadow: var(--shadow-1); }
