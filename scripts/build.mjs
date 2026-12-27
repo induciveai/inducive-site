@@ -25,11 +25,8 @@ import { fileURLToPath } from "node:url";
 import { loadPartials, chrome, stampPages } from "./chrome.mjs";
 
 const SITE = "https://inducive.ai";
-const SPRINT_URL = "https://inducive.ai/sprint/";
 const POST_OFFERS = {
   none: "",
-  sprint: `Need a landing page? The <a href="${SPRINT_URL}">Landing Page Sprint</a> gets you a live,
-          mobile-ready page on your domain within 48 hours, copy written for you.`,
   pipfeed: `Rather not run the parser yourself? <a href="https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign={utm}">PipFeed</a>,
           our article extraction API, has 500 free calls for 7 days.`,
   "pipfeed-agent": `Does your agent read web pages? <a href="https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign={utm}">PipFeed</a>,
@@ -362,7 +359,7 @@ function loadPosts() {
         author: data.author,
         // Readers and search raters ask who and how; only state work that a record shows was done.
         made: data.made || "",
-        offer: data.offer || "sprint",
+        offer: data.offer || "none",
         utm: data.utm || slug,
         tags,
         image: data.image ? absUrl(data.image) : "",

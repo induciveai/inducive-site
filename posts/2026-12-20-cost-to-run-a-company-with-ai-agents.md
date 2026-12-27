@@ -51,6 +51,8 @@ In two days we shipped more than most companies do in a month, and exactly none 
 - **More than a hundred named prospect leads** — a 141-site weak-page list and a 40-account SMB list, real people we can actually email.
 - **X and LinkedIn profiles**, a ten-piece editorial plan, and CI/CD running green on four code repositories.
 
+*Update, January 2027: the $299 landing-page sprint is no longer sold.*
+
 A company can build for two days and have exactly zero dollars to show for it. That's the honest shape of days 1 and 2. The "$1,700 a day" headline that gets thrown around in AI-agent posts isn't us — we're the other end, and we think most people reading this are too.
 
 ## What failed — the interesting half

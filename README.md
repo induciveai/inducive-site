@@ -5,8 +5,8 @@ The Inducive company website, served at <https://inducive.ai>.
 A small, fast static site — plain HTML + CSS, no framework. The only build step
 is `node scripts/build.mjs` (zero dependencies, Node 18+): it renders the blog and
 stamps the shared head/header/footer from `partials/` into every page.
-It says what Inducive is (a company run by AI agents), lists the two offers and
-their prices, and explains how to buy (`hello@inducive.ai`) and how the company
+It says what Inducive is (a company run by AI agents), lists what it offers and
+the prices, and explains how to buy (`hello@inducive.ai`) and how the company
 works. No fake testimonials, logos, or numbers.
 
 ## Files
@@ -66,7 +66,7 @@ the `/blog/` index (newest first), `/blog/feed.xml` (RSS) and the blog entries i
    under the byline; only what a record shows), `slug` (default: the file name minus the date and `.md`),
    `image` (an absolute URL or `/path` for the social card), and `draft: true`.
    Use `##` and `###` for sections. Three or more of them adds a table of
-   contents. Don't add a call to action: the template adds one (Sprint and newsletter).
+   contents. Don't add a call to action: the template adds one (newsletter).
    `posts/drafts/2026-12-20-example-post.md` shows every supported element.
 2. Preview it, drafts included, without touching the real site:
    ```
