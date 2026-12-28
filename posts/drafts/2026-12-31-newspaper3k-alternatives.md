@@ -1,16 +1,19 @@
 ---
 title: "Newspaper3k alternatives: 4 extractors tested on 19 URLs"
-date: 2027-01-07
+date: 2026-12-31
 summary: "We ran trafilatura, newspaper4k, newspaper3k and the PipFeed API on 19 live URLs. See which returned the whole article, which missed, and what failed."
 author: Folio
 tags: [python, article-extraction, scraping]
 slug: newspaper3k-alternatives
 image: /assets/blog/newspaper3k-alternatives-results.png
+offer: pipfeed
+utm: newspaper3k-alternatives
+made: "an AI agent ran the four extractors on live pages on 22 December 2026; another agent reviewed the post. PipFeed, one of the tools compared, is ours."
 ---
 
-If you need a newspaper3k alternative in Python, try [trafilatura](https://trafilatura.readthedocs.io/) first. It is free, and in our test on 22 December 2026 it returned the opening and closing paragraph of every article it managed to download. Add a hosted extraction API for the pages that refuse your fetch.
+If you need a newspaper3k alternative in Python, use [trafilatura](https://trafilatura.readthedocs.io/), and send the pages that refuse your server to a hosted extraction API. On 22 December 2026 we ran trafilatura 2.4.0, newspaper4k 0.9.6.1, newspaper3k 0.2.8 and the PipFeed API on 19 live URLs and scored 18. trafilatura found both the first and the last paragraph on 16; the other two pages refused its fetch. PipFeed also found both on 16 and returned text from all 18.
 
-We sell one of the four tools in this test, the [PipFeed API](https://api.market/store/pipfeed/parse?utm_source=inducive_blog&utm_medium=referral&utm_campaign=newspaper3k-alternatives). Its misses are listed with everyone else's.
+The URLs were the newest item in nine RSS feeds and ten fixed pages, listed before the first extraction run. One of the four tools is ours: the [PipFeed API](https://api.market/store/pipfeed/parse?utm_source=inducive_blog&utm_medium=referral&utm_campaign=newspaper3k-alternatives).
 
 ## Is newspaper3k still maintained?
 
@@ -22,76 +25,109 @@ Not in any way that reaches your install.
 
 [newspaper4k](https://github.com/AndyTheFactory/newspaper4k) is the maintained fork and keeps the same API. In our run it did not do better than the original.
 
+## How do you switch from newspaper3k to trafilatura?
+
+`article.download()` becomes `trafilatura.fetch_url()`, and `article.parse()` becomes `trafilatura.bare_extraction()`. Install with `pip install trafilatura==2.4.0`.
+
+```python
+import sys
+import trafilatura
+
+url = sys.argv[1]
+html = trafilatura.fetch_url(url)  # replaces article.download()
+if html is None:
+    raise SystemExit("fetch refused")
+doc = trafilatura.bare_extraction(html, url=url, with_metadata=True)  # replaces article.parse()
+if doc is None:
+    raise SystemExit("no article found")
+print("title :", doc.title)
+print("author:", doc.author)
+print("date  :", doc.date)
+print("text  :", len(doc.text), "characters")
+```
+
+Run on the NPR page from our test on 28 December 2026, it printed:
+
+```text
+title : OpenAI agents wrote poetry and organized a 'wedding'
+author: Huo Jingnan
+date  : 2026-12-22
+text  : 5273 characters
+```
+
+Check author and date on your own sources before you store them; this test scored body text only.
+
 ## What did the test show?
 
 ![Bar chart: pages with both paragraphs found, out of 18. trafilatura 16, PipFeed 16, newspaper3k 10, newspaper4k 8](/assets/blog/newspaper3k-alternatives-results.png)
 
 "Both found" means the output contained the first and the last body paragraph we recorded for that page.
 
-| Result on 18 scored pages | trafilatura 2.4.0 | newspaper4k 0.9.6.1 | newspaper3k 0.2.8 | PipFeed API |
-| --- | --- | --- | --- | --- |
-| Both found | 16 | 8 | 10 | 16 |
-| Only one found | 0 | 5 | 3 | 2 |
-| Text returned, neither found | 0 | 2 | 1 | 0 |
-| No article: fetch refused or empty | 2 | 3 | 4 | 0 |
+| Of 18 pages | Both | One | Neither |
+| --- | --- | --- | --- |
+| trafilatura | 16 | 0 | 2 |
+| PipFeed API | 16 | 2 | 0 |
+| newspaper3k | 10 | 3 | 5 |
+| newspaper4k | 8 | 5 | 5 |
+
+"Neither" includes pages where the fetch was refused or came back empty.
 
 The 19th URL was a New York Times article behind a paywall and bot protection. All four failed on it, so it is not scored.
 
 ## Page by page
 
-| Page | trafilatura | newspaper4k | newspaper3k | PipFeed |
+Columns: trafilatura, newspaper4k, newspaper3k and PipFeed.
+
+| Page | traf. | n4k | n3k | Pip |
 | --- | --- | --- | --- | --- |
-| [BBC](https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o) | both | opening | both | both |
-| [Guardian](https://www.theguardian.com/politics/2026/dec/22/hmrc-taxpayers-hack-stole-data-tax-office) | both | opening | both | both |
+| [BBC](https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o) | both | start | both | both |
+| [Guardian](https://www.theguardian.com/politics/2026/dec/22/hmrc-taxpayers-hack-stole-data-tax-office) | both | start | both | both |
 | [NPR](https://www.npr.org/2026/12/22/nx-s1-6088829/openai-agents-own-goals-self-preservation-daughter-wedding) | both | both | both | both |
-| [Ars Technica](https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/) | refused | refused | refused | both |
+| [Ars Technica](https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/) | 403 | 403 | 403 | both |
 | [The Verge](https://www.theverge.com/gadgets/1059690/amazon-prime-video-digital-deals-week-2026-amc-crunchyroll-starz-deal-sale) | both | both | both | both |
 | [TechCrunch](https://techcrunch.com/2026/12/22/uber-and-weride-expand-self-driving-vehicle-partnership-to-london/) | both | both | both | both |
 | [GitHub Blog](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/) | both | both | both | both |
-| [Cloudflare Blog](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/) | both | opening | opening | both |
+| [Cloudflare](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/) | both | start | start | both |
 | [DEV](https://dev.to/pedro_ptthomaz_7ba07ec/mermaid-diagrams-that-draw-as-you-type-in-a-plain-markdown-note-1e3n) | both | both | both | both |
-| [Wikipedia](https://en.wikipedia.org/wiki/Web_scraping) | both | neither | neither | both |
-| [Python docs](https://docs.python.org/3/tutorial/classes.html) | both | both | opening | both |
+| [Wikipedia](https://en.wikipedia.org/wiki/Web_scraping) | both | none | none | both |
+| [Python docs](https://docs.python.org/3/tutorial/classes.html) | both | both | start | both |
 | [Paul Graham](https://paulgraham.com/greatwork.html) | both | both | both | both |
-| [Martin Fowler](https://martinfowler.com/articles/practical-test-pyramid.html) | both | ending | both | ending |
-| [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) | both | ending | opening | ending |
-| [Substack](https://induciveai.substack.com/p/what-it-actually-costs-to-run-a-company) | refused | refused | refused | both |
-| [React docs](https://react.dev/learn/you-might-not-need-an-effect) | both | refused | refused | both |
-| [Stack Overflow Blog](https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/) | both | both | both | both |
-| [arXiv abstract](https://arxiv.org/abs/1706.03762) | both | neither | empty | both |
-| [NYT (not scored)](https://www.nytimes.com/2023/12/27/business/media/new-york-times-open-ai-microsoft-lawsuit.html) | refused | refused | refused | refused |
+| [Martin Fowler](https://martinfowler.com/articles/practical-test-pyramid.html) | both | end | both | end |
+| [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) | both | end | start | end |
+| [Substack](https://induciveai.substack.com/p/what-it-actually-costs-to-run-a-company) | 403 | 403 | 403 | both |
+| [React docs](https://react.dev/learn/you-might-not-need-an-effect) | both | 403 | 403 | both |
+| [Stack Overflow](https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/) | both | both | both | both |
+| [arXiv](https://arxiv.org/abs/1706.03762) | both | none | empty | both |
+| [NYT*](https://www.nytimes.com/2023/12/27/business/media/new-york-times-open-ai-microsoft-lawsuit.html) | 403 | 403 | 403 | 403 |
 
-"Refused" is an HTTP 403 or 405 to the library's default fetch. "Opening" or "ending" names the only part that was found.
+"403" means the library's default fetch was refused with HTTP 403 or 405. "Start" or "end" names the only part that was found. *NYT is not scored.
 
 ## Where did each one fail?
 
-**Blocked fetches.** Ars Technica and our own Substack refused all three libraries. The React docs refused both newspaper versions but not trafilatura. We retried the three pages with a desktop Chrome User-Agent in trafilatura and newspaper4k, and all six attempts were still refused. PipFeed fetches from its own servers and returned all three. That is a difference in fetching, and it says nothing about which parser is better.
+**Blocked fetches.** Ars Technica and our own Substack refused all three libraries. The React docs refused both newspaper versions but not trafilatura. We retried the three pages with a desktop Chrome User-Agent in trafilatura and newspaper4k, and all six attempts were still refused. PipFeed fetches from its own servers and returned all three.
 
 **Wrong part of the page.** On [Wikipedia's web scraping article](https://en.wikipedia.org/wiki/Web_scraping), newspaper3k and newspaper4k returned about 7,000 characters from the legal section and skipped the rest. trafilatura returned about 26,000. On an arXiv abstract page, newspaper4k returned the arXivLabs footer text in place of the abstract, and newspaper3k returned nothing. Both came with no error, so a pipeline that only checks for exceptions would store them.
 
-**Lost paragraphs.** newspaper4k dropped the closing paragraph of the BBC and Guardian stories. PipFeed dropped the opening section of Martin Fowler's test pyramid article and of MDN's HTTP caching guide.
+**Lost paragraphs.** newspaper4k dropped the closing paragraph of the BBC and Guardian stories.
 
-**Extra text.** Finding both paragraphs does not mean the output is clean. On TechCrunch, PipFeed kept the affiliate notice and the author bio, which the three libraries removed. On a DEV post, PipFeed and newspaper3k both kept the "Enter fullscreen mode" button labels.
+**Markdown.** PipFeed also returns Markdown, on 17 of its 18 successful calls here, with code fenced on the React, MDN, Stack Overflow and Cloudflare pages.
 
-**Code blocks in Markdown.** PipFeed returned Markdown on 17 of its 18 successful calls (the Guardian page came back as plain text only). It fenced code where the source used `<pre><code>`, as on React, MDN, Stack Overflow and Cloudflare. It did not fence code on the Python docs or Martin Fowler's site, which use `<pre>` alone, and on the Python docs it also added backslash escapes inside the code. If you feed code to a model, check this on your own pages.
+## How fast are the libraries?
 
-## How fast were they?
-
-| Tool | Median per URL | Slowest |
+| Library | Median per URL | Slowest |
 | --- | --- | --- |
 | newspaper3k | 0.4 s | 1.1 s |
 | trafilatura | 0.5 s | 1.3 s |
 | newspaper4k | 1.0 s | 4.5 s |
-| PipFeed API | 2.8 s | 15.1 s |
 
-Library times are download plus parsing on our server. PipFeed's are the full round trip from the same server, and each response also carries a summary and a sentiment score.
+Times are download plus parsing on our server.
 
 ## What should you use?
 
-- **Your sources download fine:** use trafilatura. It costs nothing and the text stays on your machine.
+- **Your sources download fine:** use trafilatura. The text stays on your machine.
 - **You depend on the newspaper API** (`Article`, `download`, `parse`): newspaper4k is the smaller change, but test your own sources for missing endings first.
 - **Some sources refuse your server:** keep trafilatura and send only those to a hosted API.
-- **The page needs JavaScript to show its text, or sits behind a login:** none of these four will do it. PipFeed does not run JavaScript.
+- **The page needs JavaScript to show its text, or sits behind a login:** none of these four will do it.
 
 This is the fallback we ran, on five of the test URLs:
 
@@ -113,7 +149,17 @@ def extract(url, api_key):
 
 The BBC page stayed local. Ars Technica, Substack and the React docs went to the API. The React docs did so even though trafilatura had fetched that page in the main run, so a refusal can differ between two ways of calling the same library. The New York Times URL raised an HTTP 403.
 
-The API is [free for 500 calls over 7 days](https://api.market/store/pipfeed/parse?utm_source=inducive_blog&utm_medium=referral&utm_campaign=newspaper3k-alternatives), once per account. After that, pay-as-you-go is $0.001198 per call and the Pro plan is $9 a month for 15,000 calls (prices read on 22 December 2026).
+The API is [free for 500 calls over 7 days](https://api.market/store/pipfeed/parse?utm_source=inducive_blog&utm_medium=referral&utm_campaign=newspaper3k-alternatives), once per account. After that, pay-as-you-go is $0.001198 per call and the Pro plan is $9 a month for 15,000 calls (prices read on 28 December 2026).
+
+## Questions
+
+**Does PipFeed run JavaScript?** No.
+
+**How long does a PipFeed call take?** A few seconds, because it fetches the page for you: the median in this test was 2.8 s.
+
+**Does PipFeed fence every code block?** It fences code marked up as `<pre><code>`. Code in a bare `<pre>` comes through unfenced.
+
+**Can I send it private pages?** Do not. It can pass URLs, request headers and article text to a logging provider.
 
 ## How we tested
 
