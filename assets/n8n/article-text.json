@@ -1,0 +1,146 @@
+{
+ "id": "inducivetest0002",
+ "name": "article text from links",
+ "active": false,
+ "nodes": [
+  {
+   "id": "1",
+   "name": "Start",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "2",
+   "name": "Links",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    200,
+    0
+   ],
+   "parameters": {
+    "jsCode": "return [\"https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/\", \"https://blog.cloudflare.com/tepd-disaggregation/\", \"https://hacks.mozilla.org/2026/08/intent-to-ship-jpeg-xl/\", \"https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent/\", \"https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/\", \"https://wordpress.org/news/2026/12/wp-browser-extension-firefox/\", \"https://www.bbc.co.uk/news/articles/c6wyy9080x2mo\", \"https://www.theverge.com/tech/1059074/yoto-mini-4th-gen-kids-music-player-hands-on\", \"https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/\", \"https://go.dev/blog/go-256ecc-pqc\"].map(url => ({ json: { url } }));"
+   }
+  },
+  {
+   "id": "3",
+   "name": "Get page",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    400,
+    -100
+   ],
+   "parameters": {
+    "url": "={{ $json.url }}",
+    "options": {
+     "response": {
+      "response": {
+       "responseFormat": "text"
+      }
+     }
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "4",
+   "name": "HTML node",
+   "type": "n8n-nodes-base.html",
+   "typeVersion": 1.2,
+   "position": [
+    600,
+    -200
+   ],
+   "parameters": {
+    "operation": "extractHtmlContent",
+    "dataPropertyName": "data",
+    "extractionValues": {
+     "values": [
+      {
+       "key": "article",
+       "cssSelector": "article",
+       "returnValue": "text",
+       "skipSelectors": "nav, aside, footer"
+      },
+      {
+       "key": "main",
+       "cssSelector": "main",
+       "returnValue": "text",
+       "skipSelectors": "nav, aside, footer"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "7",
+   "name": "Clean text",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    800,
+    -200
+   ],
+   "parameters": {
+    "jsCode": "const links = $('Links').all();\nreturn $input.all().map((item, i) => {\n  const raw = item.json.article || item.json.main || '';\n  const text = raw\n    .replace(/\\s?\\[(?:https?:|mailto:|\\/|#)[^\\]\\s]*\\]/g, '')\n    .replace(/(?<!\\n)\\n(?!\\n| ?\\*)/g, ' ')\n    .trim();\n  return { json: { url: links[i].json.url, chars: text.length, text } };\n});"
+   }
+  }
+ ],
+ "connections": {
+  "Start": {
+   "main": [
+    [
+     {
+      "node": "Links",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Links": {
+   "main": [
+    [
+     {
+      "node": "Get page",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get page": {
+   "main": [
+    [
+     {
+      "node": "HTML node",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTML node": {
+   "main": [
+    [
+     {
+      "node": "Clean text",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ }
+}
