@@ -254,7 +254,7 @@ console.log(page.title, "—", page.word_count, "words");
         <ul>
           <li>One URL per request.</li>
           <li>Public pages only, read from the HTML the server returns. JavaScript is not run.</li>
-          <li>Elements whose HTML class or id contains a word such as <code>pagination</code>, <code>cookie</code>, <code>search</code>, <code>login</code> or <code>header</code> are treated as page furniture and left out. The id does not count on headings and definition lists, or on a section that holds a heading, unless it names page chrome such as <code>comments</code> or <code>related</code>.</li>
+          <li>Elements whose HTML class or id contains a word such as <code>pagination</code>, <code>cookie</code>, <code>search</code>, <code>login</code> or <code>header</code> are treated as page furniture and left out. The id does not count on headings or on definition terms and descriptions, or on a section that holds a heading unless the id names page chrome such as <code>comments</code> or <code>related</code>.</li>
           <li>cloudflare.com and its subdomains return 403, except developers.cloudflare.com. So do preview and tunnel hosts such as workers.dev, pages.dev and ngrok.dev. Other <code>.dev</code> addresses work.</li>
           <li>Code blocks and tables inside list items, and code blocks inside table cells, are returned on one line. Nested list items join their parent line.</li>
           <li>A typical reply takes under 1 second.</li>
