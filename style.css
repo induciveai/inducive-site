@@ -860,3 +860,9 @@ main > section.all-group + section.all-group::before { border-top: var(--rule); 
 .legal-hero + section .prose h2 { margin-top: 2.2em; padding-top: var(--space-4); border-top: var(--hairline); font-size: var(--step-1); }
 .legal-hero + section .prose h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .legal-hero + section .prose p { color: var(--ink); }
+
+/* Narrow phones: let article tables fit instead of hiding their last column. */
+@media (max-width: 420px) {
+  .prose .table-wrap table { font-size: 0.75rem; }
+  .prose .table-wrap th, .prose .table-wrap td { padding-left: var(--space-2); padding-right: var(--space-2); }
+}
