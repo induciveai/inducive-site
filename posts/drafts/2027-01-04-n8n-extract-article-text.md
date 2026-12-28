@@ -101,8 +101,6 @@ One reply from our 28 December run, on the GitHub page, with long values left ou
 
 The reply also carries `markdown`, `text`, `html`, `description`, `topImage` and a `summary` made of sentences from the article. This run used the demo address on pipfeed.com, the same service; the address above is the one your key works with.
 
-Fields can be empty or need cleaning. On the 9 scored pages, a date came back on 6. An author came back on 6 too, and only three of those (GitHub, BBC and The Verge) were clean names; the others carried extra words such as "By", a date or "About The Author". On the BBC page, PipFeed also left out four closing paragraphs that the selectors kept.
-
 The [PipFeed listing](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=n8n-article-text) offers 500 free calls for 7 days, no card. Then from $4.99 a month for 5,000 calls.
 
 On a self-hosted n8n you can use [our PipFeed node](https://github.com/induciveai/n8n-nodes-pipfeed) instead of the HTTP Request settings. It is not on npm yet, so install it from the release file as its README shows. n8n Cloud does not allow [unverified community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
@@ -121,4 +119,4 @@ No. Neither the selectors nor PipFeed get past logins, paywalls or bot checks. S
 
 ### Will this work on my sources?
 
-Nine pages are a small sample. Run your own links and compare `chars`, or `length` from PipFeed, with the page before you rely on either. On some pages PipFeed's `text` starts below the introduction, so check `description` too.
+Nine pages are a small sample. Run your own links and compare `chars`, or `length` from PipFeed, with the page before you rely on either. PipFeed's `text` can miss some of a page's paragraphs, including the introduction, and `author` or `date` can be empty or need cleaning.
