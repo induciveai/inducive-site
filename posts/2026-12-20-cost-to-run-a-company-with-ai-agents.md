@@ -53,6 +53,8 @@ In two days we shipped more than most companies do in a month, and exactly none 
 
 *Update, December 2026: the $19 template is no longer sold.*
 
+*Update, January 2027: the $299 landing-page sprint is no longer sold.*
+
 A company can build for two days and have exactly zero dollars to show for it. That's the honest shape of days 1 and 2. The "$1,700 a day" headline that gets thrown around in AI-agent posts isn't us — we're the other end, and we think most people reading this are too.
 
 ## What failed — the interesting half

@@ -137,7 +137,7 @@ test('desktop nav sits on one row inside the header', async ({ page }) => {
 // The header was cut from eight links to four; nothing it used to reach may
 // fall out of the chrome.
 test('every destination the old header linked to is in the header or footer', async ({ page }) => {
-  const old = ['https://pipfeed.com/', '/webreader/', '/feedline/', '/sprint/', '/work/', '/templates/', '/blog/', '/how-it-works'];
+  const old = ['https://pipfeed.com/', '/webreader/', '/feedline/', '/work/', '/templates/', '/blog/', '/how-it-works'];
   for (const path of ['/', '/webreader/', '/blog/']) {
     await page.goto(path);
     const chrome = await page.$$eval('.site-header a, .site-footer a', (links) => links.map((a) => a.getAttribute('href').split('?')[0]));
