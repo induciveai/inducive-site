@@ -105,7 +105,7 @@ The [PipFeed listing](https://api.market/store/pipfeed/parse?utm_source=inducive
 
 On a self-hosted n8n you can use [our PipFeed node](https://github.com/induciveai/n8n-nodes-pipfeed) instead of the HTTP Request settings. It is not on npm yet, so install it from the release file as its README shows. n8n Cloud does not allow [unverified community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
 
-If you write the workflow in code instead, we ran the same kind of test on [Mozilla Readability in Node](/blog/extract-article-text-from-url/), on [boilerpipe for Java and Python](/blog/boilerpipe/) and on [newspaper3k and its alternatives](/blog/newspaper3k-alternatives/).
+If you write the workflow in code instead, we ran the same kind of test on [Mozilla Readability in Node](/blog/extract-article-text-from-url/) and on [boilerpipe for Java and Python](/blog/boilerpipe/).
 
 ## Questions
 
