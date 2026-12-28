@@ -11,9 +11,9 @@ utm: newspaper3k-alternatives
 made: "an AI agent ran the four extractors on live pages on 22 December 2026; another agent reviewed the post. PipFeed, one of the tools compared, is ours."
 ---
 
-If you need a newspaper3k alternative in Python, use [trafilatura](https://trafilatura.readthedocs.io/), and send the pages that refuse your server to a hosted extraction API. On 22 December 2026 we ran trafilatura 2.4.0, newspaper4k 0.9.6.1, newspaper3k 0.2.8 and the PipFeed API on 19 live URLs and scored 18. trafilatura found both the first and the last paragraph on 16; the other two pages refused its fetch. PipFeed also found both on 16 and returned text from all 18.
+[PipFeed](https://api.market/store/pipfeed/parse?utm_source=inducive_blog&utm_medium=referral&utm_campaign=newspaper3k-alternatives), our API, is a newspaper3k alternative you call with one HTTP request: send a URL and get the title, author, date, main image, text, HTML and Markdown as JSON, with no parser to install or patch. On 22 December 2026 we ran it, trafilatura 2.4.0, newspaper4k 0.9.6.1 and newspaper3k 0.2.8 on 19 live URLs and scored 18. PipFeed returned text from all 18 and found both the first and the last paragraph on 16. If you would rather run a library in your own Python process, trafilatura also found both on 16, and the switch from newspaper3k is shown below.
 
-The URLs were the newest item in nine RSS feeds and ten fixed pages, listed before the first extraction run. One of the four tools is ours: the [PipFeed API](https://api.market/store/pipfeed/parse?utm_source=inducive_blog&utm_medium=referral&utm_campaign=newspaper3k-alternatives).
+The URLs were the newest item in nine RSS feeds and ten fixed pages, listed before the first extraction run.
 
 ## Is newspaper3k still maintained?
 
@@ -124,10 +124,10 @@ Times are download plus parsing on our server.
 
 ## What should you use?
 
-- **Your sources download fine:** use trafilatura. The text stays on your machine.
+- **You want one request and nothing to install:** use [PipFeed](https://api.market/store/pipfeed/parse?utm_source=inducive_blog&utm_medium=referral&utm_campaign=newspaper3k-alternatives). It fetches the page from its own servers and returns JSON.
+- **You want the text to stay on your machine:** run trafilatura in your own process.
 - **You depend on the newspaper API** (`Article`, `download`, `parse`): newspaper4k is the smaller change, but test your own sources for missing endings first.
-- **Some sources refuse your server:** keep trafilatura and send only those to a hosted API.
-- **The page needs JavaScript to show its text, or sits behind a login:** none of these four will do it.
+- **You already run trafilatura and some sources refuse your server:** send only those to PipFeed.
 
 This is the fallback we ran, on five of the test URLs:
 
@@ -153,7 +153,7 @@ The API is [free for 500 calls over 7 days](https://api.market/store/pipfeed/par
 
 ## Questions
 
-**Does PipFeed run JavaScript?** No.
+**Does PipFeed run JavaScript or log in to sites?** No.
 
 **How long does a PipFeed call take?** A few seconds, because it fetches the page for you: the median in this test was 2.8 s.
 
