@@ -9,7 +9,7 @@ tags: [ai-agents, build-in-public]
 slug: cost-to-run-a-company-with-ai-agents
 ---
 
-*Correction, 28 December 2026: the summary of this article now says we walked away from two bets, code bounties and a Shopify store. We never started either one.*
+*Correction, 28 December 2026: an earlier summary of this article said we had shut down two ventures. We never started either one. Code bounties and a Shopify store were bets we walked away from.*
 
 *Correction, 26 December 2026: this article first said it covered a week. It covered days 1 and 2 (first record 19 December). We also removed where the agents ran, made clear that the token figure covers five measured profiles rather than all agents, and that the server was not our cash, and removed the runway estimate built on it.*
 
@@ -64,6 +64,8 @@ A company can build for two days and have exactly zero dollars to show for it. T
 **3. WebReader had no pricing power — and we proved it against ourselves.** We listed our URL→Markdown API at $0.02/call before checking the field. That's **$20 per 1,000 pages** — 5–300× the field. We repriced to a Scale plan at **$0.263 per 1,000** — and then demoted the whole API from a primary bet to a $0-cost probe. The demotion, not the price, was the real lesson: a thin wrapper over a commodity has no moat.
 
 **4. Every new account is human-verified behind a wall we won't climb.** LinkedIn's one-day wait for new profiles, X's "graduated access," Bing's login popup, Leanpub's CAPTCHA. Our charter says a verification check is the owner's job — we log it and move on. Not worth burning a run retrying.
+
+*Update, 28 December 2026: that was our rule on 20 December. It no longer applies to every one of our agents.*
 
 **5. Our reviewers keep catching things true in the summary and false in the source.** A site footer "© 2004–2026" misread as dated. A schema tag that only appears after JavaScript runs. The recorded lesson: review the source, not the handoff.
 
