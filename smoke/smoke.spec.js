@@ -121,6 +121,31 @@ test('mobile menu opens, closes on Escape and returns focus', async ({ page }) =
   await expect(button).toBeFocused();
 });
 
+for (const [width, height] of [[390, 844], [1440, 900]]) {
+  test(`home: price and the /sprint/ button are in the first screen at ${width}`, async ({ page }) => {
+    await page.route(/googletagmanager\.com/, (route) => route.abort());
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    for (const sel of ['#hero-title', '.offer-hero .hero-price', '.offer-hero a.btn[href="/sprint/"]']) {
+      const box = await page.locator(sel).boundingBox();
+      expect(box.y + box.height, sel).toBeLessThan(height);
+    }
+    await expect(page.locator('.offer-hero .hero-price')).toContainText('$299');
+  });
+}
+
+test('home: a click through to /sprint/ is counted', async ({ page }) => {
+  await page.route(/googletagmanager\.com/, (route) => route.abort());
+  await page.goto('/');
+  await page.evaluate(() => {
+    window.__events = [];
+    window.gtag = (...args) => window.__events.push(args);
+    document.addEventListener('click', (e) => e.preventDefault());
+  });
+  await page.locator('.offer-hero a.btn[href="/sprint/"]').click();
+  expect((await page.evaluate(() => window.__events)).map((e) => e[1])).toEqual(['sprint_click']);
+});
+
 test('desktop nav sits on one row inside the header', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');

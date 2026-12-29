@@ -94,3 +94,13 @@
   document.addEventListener("click", track);
   document.addEventListener("auxclick", track);
 })();
+
+// 4. Homepage clicks through to the Sprint page, counted as `sprint_click`.
+(() => {
+  if (window.location.pathname !== "/") return;
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href="/sprint/"]');
+    if (!link || typeof window.gtag !== "function") return;
+    window.gtag("event", "sprint_click", { link_url: link.href, page_path: "/" });
+  });
+})();
