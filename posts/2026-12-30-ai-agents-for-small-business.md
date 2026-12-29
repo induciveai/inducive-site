@@ -62,7 +62,7 @@ What you are billed can differ. Our finance ledger for 20 December 2026 estimate
 
 ## What stays with you?
 
-- **Proof that you are human.** A CAPTCHA, phone check, ID check or two-factor code goes to the owner. Our agents never bypass them.
+- **Proof that a person is there.** CAPTCHAs, phone checks, ID checks and two-factor codes exist to confirm who is signing in. Handle them yourself.
 - **Money and anything you cannot undo.** Let the agent prepare the refund, order or contract, and approve it yourself.
 - **Your customers.** You know who is upset, who pays late and how you talk to them. Write that into the instructions and read what goes out.
 
