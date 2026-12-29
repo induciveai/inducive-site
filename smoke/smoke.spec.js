@@ -121,6 +121,16 @@ test('mobile menu opens, closes on Escape and returns focus', async ({ page }) =
   await expect(button).toBeFocused();
 });
 
+test('home: with the Sprint off sale the share image is the PipFeed card', async ({ page, request }) => {
+  await page.route(/googletagmanager\.com/, (route) => route.abort());
+  await page.goto('/');
+  for (const [image, alt] of [['meta[property="og:image"]', 'meta[property="og:image:alt"]'], ['meta[name="twitter:image"]', 'meta[name="twitter:image:alt"]']]) {
+    await expect(page.locator(image)).toHaveAttribute('content', 'https://inducive.ai/assets/brand/og-pipfeed.png');
+    await expect(page.locator(alt)).toHaveAttribute('content', /^PipFeed by Inducive/);
+  }
+  expect((await request.get('/assets/brand/og-pipfeed.png')).status()).toBe(200);
+});
+
 test('desktop nav sits on one row inside the header', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
