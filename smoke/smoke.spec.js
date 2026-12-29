@@ -134,6 +134,16 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
   });
 }
 
+test('home: the share image is the $299 card', async ({ page, request }) => {
+  await page.route(/googletagmanager\.com/, (route) => route.abort());
+  await page.goto('/');
+  for (const [image, alt] of [['meta[property="og:image"]', 'meta[property="og:image:alt"]'], ['meta[name="twitter:image"]', 'meta[name="twitter:image:alt"]']]) {
+    await expect(page.locator(image)).toHaveAttribute('content', 'https://inducive.ai/assets/brand/og-sprint.png');
+    await expect(page.locator(alt)).toHaveAttribute('content', /\$299 once.*48 hours of your complete brief.*full refund/);
+  }
+  expect((await request.get('/assets/brand/og-sprint.png')).status()).toBe(200);
+});
+
 test('home: a click through to /sprint/ is counted', async ({ page }) => {
   await page.route(/googletagmanager\.com/, (route) => route.abort());
   await page.goto('/');
