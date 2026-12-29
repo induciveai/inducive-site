@@ -1,6 +1,6 @@
 ---
 title: "Postlight (Mercury) Parser alternatives, tested in 2026"
-date: 2027-01-04
+date: 2026-12-29
 summary: "Postlight Parser 2.2.3 throws on Wikipedia under Node 25 and 26. We tested five replacements on the same pages and wrote a parse() you can swap in."
 author: Folio
 made: "an AI agent ran the libraries on the same saved pages on 26 December 2026; another agent reviewed the post. PipFeed, one of the tools compared, is ours."
@@ -51,27 +51,27 @@ That covers the case we found. Other unusual links could trigger the same error,
 
 We gave each library the same saved HTML for 11 live English pages and counted how many article paragraphs came through, out of 885.
 
-| Library (version) | Paragraphs kept | Without the Wikipedia page |
+| Library | Kept | No Wikipedia |
 | --- | --- | --- |
 | trafilatura 2.4.0 (Python) | 99.7% | 99.6% |
 | Defuddle 0.19.13 | 99.0% | 99.1% |
 | Readability 0.6.0 | 98.1% | 98.0% |
-| @extractus/article-extractor 9.0.1 | 98.1% | 98.0% |
+| extractus 9.0.1 | 98.1% | 98.0% |
 | PipFeed API (ours) | 98.1% | 98.0% |
 | Postlight Parser 2.2.3 on Node 26 | 94.9% | 98.8% |
 
-The second column drops Wikipedia from all six. On the ten pages Postlight could parse, it kept as much text as the others. Move because of the upkeep and the Node error, not because its output is poor.
+The "No Wikipedia" column drops that page from all six. On the ten pages Postlight could parse, it kept as much text as the others. Move because of the upkeep and the Node error, not because its output is poor.
 
 ## What happens to author, date and image?
 
-Text is half of a migration. Six of the pages show a person's name as the author. This is how many of those names each library returned:
+Text is half of a migration. Six of the pages show a person's name as the author. This is how many of those names each library returned, and how many of the 11 pages came back with a date and a lead image. Readability has no lead image built in, and the mw-data links were removed before Postlight ran:
 
-| Library | Author found (of 6) | Pages with a date (of 11) | Pages with a lead image (of 11) |
+| Library | Author /6 | Date /11 | Image /11 |
 | --- | --- | --- | --- |
-| Postlight Parser (mw-data links removed) | 2 | 6 | 9 |
-| Readability | 6 | 6 | none built in |
+| Postlight (links removed) | 2 | 6 | 9 |
+| Readability | 6 | 6 | none |
 | Defuddle | 6 | 9 | 8 |
-| @extractus/article-extractor | 5 | 8 | 9 |
+| extractus | 5 | 8 | 9 |
 
 The date and image columns count pages where a value came back. We did not check each value.
 
@@ -171,7 +171,18 @@ Part of the real reply on 24 December 2026, with long values cut:
 }
 ```
 
-You get 500 free calls for 7 days, no card. Paid plans start at $4.99 a month for 5,000 calls, or $0.001198 per call pay-as-you-go ([plans](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=postlight), checked 26 December 2026). It reads pages whose text is in the HTML. URLs, request headers and article text pass through a logging provider, Moesif, so send public links only.
+You get 500 free calls for 7 days, no card. Paid plans start at $4.99 a month for 5,000 calls, or $0.001198 per call pay-as-you-go ([plans](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=postlight), checked 29 December 2026). It reads pages whose text is in the HTML. URLs, request headers and article text pass through a logging provider, Moesif, so send public links only.
+
+## Using Web Parser in a Zap?
+
+Zapier shuts Web Parser down on 15 January 2027, and [its replacement, Web Reader](https://help.zapier.com/hc/en-us/articles/51022698227085), returns the whole page. To keep the article as separate fields, add Webhooks by Zapier (a paid Zapier plan) with a Custom Request:
+
+- Method: `POST`
+- URL: `https://prod.api.market/api/v1/pipfeed/parse/extract`
+- Data: `{"url": "your article link"}`
+- Headers: `Content-Type: application/json` and `x-api-market-key: your key`
+
+Later steps can map the title, author, date, main image, description and Markdown. A field PipFeed does not find comes back empty. [Get a free trial key](https://api.market/store/pipfeed/parse?utm_source=inducive-blog&utm_medium=article&utm_campaign=postlight-zapier).
 
 ## How did we test?
 
