@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  /* "Redline report" theme (design-system/DIRECTION.md): paper, navy ink, the
+     2px ink rule of a printed sheet. Colours are tokens.css values. */
+  @font-face{font-family:"General Sans";src:url("../../assets/fonts/GeneralSans-Variable.woff2") format("woff2");font-weight:200 700;font-style:normal;}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+  :root{--bg:#F3F4EF;--ink:#0F1B2D;--muted:#4D5767;--line:#D6DAD0;}
+  html,body{width:1200px;height:630px;}
+  body{background:var(--bg);color:var(--ink);font-family:"General Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       display:flex;flex-direction:column;justify-content:space-between;padding:60px 64px 56px;}
+  .lockup{height:44px;width:186px;display:block;align-self:flex-start;}
+  .hero{border-top:2px solid var(--ink);padding-top:44px;}
+  .headline{font-size:92px;line-height:1.02;font-weight:600;letter-spacing:-0.035em;}
+  .sub{margin-top:28px;font-size:30px;line-height:1.35;color:var(--muted);font-weight:400;max-width:960px;text-wrap:balance;}
+  .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;}
+  .foot span{font-size:22px;color:var(--muted);font-weight:500;letter-spacing:-0.01em;}
+</style>
+</head>
+<body>
+  <svg class="lockup" viewBox="0 0 135.25 32" role="img" aria-label="Inducive">
+    <g fill="#1F3BCC"><path d="M16 3v6a7 7 0 1 0 7 7h6A13 13 0 1 1 16 3z"/><circle cx="24.5" cy="7.5" r="4.5"/></g>
+    <path fill="#13161A" transform="translate(42 0)" d="M3.60 24.50L3.60 7.50L0 7.50L0 24.50ZM10.09 17.61C10.09 15.57 11.20 14.53 12.50 14.53C13.99 14.53 14.73 15.57 14.73 17.44L14.73 24.50L17.99 24.50L17.99 16.33C17.99 13.28 16.24 11.62 13.71 11.62C12.05 11.62 10.75 12.40 9.83 13.66L9.83 11.86L6.80 11.86L6.80 24.50L10.09 24.50ZM20.01 18.18C20.01 21.87 22.21 24.74 25.62 24.74C27.25 24.74 28.63 24.00 29.62 22.68L29.62 24.50L32.63 24.50L32.63 7.50L29.36 7.50L29.36 13.49C28.41 12.28 27.13 11.62 25.62 11.62C22.21 11.62 20.01 14.44 20.01 18.18ZM23.39 18.18C23.39 15.76 24.74 14.53 26.35 14.53C27.96 14.53 29.34 15.74 29.34 18.13C29.34 20.52 27.99 21.80 26.35 21.80C24.74 21.80 23.39 20.55 23.39 18.18ZM43.26 19.17C43.26 20.88 42.12 21.82 40.94 21.82C39.61 21.82 38.74 21.04 38.74 19.27L38.74 11.86L35.44 11.86L35.44 19.91C35.44 23.20 37.29 24.74 39.82 24.74C41.43 24.74 42.83 23.96 43.52 22.84L43.52 24.50L46.53 24.50L46.53 11.86L43.26 11.86ZM54.81 24.74C58.20 24.74 60.57 22.58 60.94 19.10L57.49 19.10C57.30 20.83 56.33 21.82 54.81 21.82C53.08 21.82 52.02 20.45 52.02 18.18C52.02 15.93 53.11 14.53 54.81 14.53C56.30 14.53 57.32 15.57 57.49 17.25L60.94 17.25C60.54 13.85 58.10 11.62 54.81 11.62C51.26 11.62 48.66 14.39 48.66 18.18C48.66 22.04 51.17 24.74 54.81 24.74ZM66.86 8.92C66.86 7.76 65.96 6.93 64.66 6.93C63.38 6.93 62.48 7.76 62.48 8.92C62.48 10.03 63.38 10.86 64.66 10.86C65.96 10.86 66.86 10.03 66.86 8.92ZM66.34 24.50L66.34 11.86L63.05 11.86L63.05 24.50ZM80.67 11.86L77.35 11.86L74.32 20.76L71.31 11.86L67.76 11.86L72.43 24.50L76.03 24.50ZM87.15 24.71C90.23 24.71 92.43 23.08 93.14 20.21L89.88 20.21C89.50 21.47 88.53 22.18 87.08 22.18C85.40 22.18 84.41 21.04 84.19 18.98L93.17 18.98C93.76 14.86 91.11 11.62 87.11 11.62C83.46 11.62 80.83 14.37 80.83 18.13C80.83 22.08 83.37 24.71 87.15 24.71ZM87.04 14.03C88.60 14.03 89.59 15.15 89.69 16.90L84.24 16.90C84.53 15.03 85.50 14.03 87.04 14.03Z"/>
+  </svg>
+  <div class="hero">
+    <div class="headline">AI agents for<br>small business</div>
+    <div class="sub">What they do, what 74 runs cost, and how to test one job in a week.</div>
+  </div>
+  <div class="foot">
+    <span>inducive.ai/blog</span>
+    <span>From our own records</span>
+  </div>
+</body>
+</html>
