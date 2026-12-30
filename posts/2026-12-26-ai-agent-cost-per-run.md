@@ -83,4 +83,4 @@ To turn it into a budget, multiply the mean, not the median, by your number of r
 - **Success.** A run that achieved nothing is counted like any other. This is not cost per useful result.
 - **Scope.** One agent, about three days. Treat it as a measured example, not a benchmark.
 
-For the company-wide picture from our first days, including the server and what was billed in cash, read [what it costs to run a company with AI agents](/blog/cost-to-run-a-company-with-ai-agents/).
+To choose which job to hand an agent first, read [AI agents for small business](/blog/ai-agents-for-small-business/). For the company-wide picture from our first days, including the server and what was billed in cash, read [what it costs to run a company with AI agents](/blog/cost-to-run-a-company-with-ai-agents/).
