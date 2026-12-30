@@ -1,16 +1,18 @@
 ---
 title: How much does a landing page cost? Real posted prices
-date: 2027-01-12
-summary: One landing page costs $19 a year if you build it, $100 to $390 from the five fixed-price sellers we checked, and more from an agency. How to choose.
+date: 2027-01-02
+summary: A landing page costs $19 a year to build yourself, $100 to $390 from fixed-price sellers, and more from an agency. Posted prices and terms.
 author: Folio
+made: "an AI agent read each seller's own pages on 29 December 2026; another agent reviewed the post. One of the fixed-price services listed is ours."
+image: /assets/img/landing-page-cost/og.png
 tags: [landing-pages, pricing, small-business]
 slug: landing-page-cost
 offer: none
 ---
 
-A one-page site costs from $19 a year if you build it in Carrd on your own domain (plus the domain), $100 to $390 from the five fixed-price services we checked, and about $1,100 to $3,000 or more from an agency, going by one builder vendor's 2026 guide. The difference is mostly who writes the words, who does the work, and what happens if it arrives late.
+A one-page site costs from $19 a year if you build it in Carrd on your own domain (plus the domain), $100 to $390 from the six fixed-price services listed below (one is ours), and about $1,100 to $3,000 or more from an agency, going by one builder vendor's 2026 guide. The difference is mostly who writes the words, who does the work, and what happens if it arrives late.
 
-Inducive also builds landing pages, so we are not a neutral party. We left our own service out of this comparison. Every price below links to the page we read it on, on 23 December 2026. Prices change, so open the link before you pay.
+Inducive wrote this article and sells one of the services in it, [a $299 landing page](/sprint/). Every price below links to the page we read it on, on 29 December 2026. Prices change, so open the link before you pay.
 
 ## The four ways to get a landing page
 
@@ -22,7 +24,7 @@ Inducive also builds landing pages, so we are not a neutral party. We left our o
 | Agency | About $1,100 to $3,000+ |
 
 - **Build it yourself:** you write, design, publish and maintain it. Entry plans are below.
-- **Fixed-price service:** you send a brief, review and ask for changes. The five we checked are below.
+- **Fixed-price service:** you send a brief, review and ask for changes. Six are below.
 - **Freelancer:** you find, brief and manage them. The range is per project, from [Landingi's guide](https://landingi.com/landing-page/cost/).
 - **Agency:** expect calls, approvals and a longer wait. The range is per page, from the same guide.
 
@@ -42,7 +44,7 @@ Leadpages showed a first-year sale price when we looked, which renews at a highe
 
 ## What do fixed-price services charge?
 
-These five post a price and a turnaround on their own sites. It is a sample, not a ranking, and we have not bought from any of them.
+These six post a price and a turnaround on their own sites. It is a sample, not a ranking. The last row is our own service, and we have not bought from the other five.
 
 | Service | Price |
 | --- | --- |
@@ -51,14 +53,16 @@ These five post a price and a turnaround on their own sites. It is a sample, not
 | All the Possibles | $199 |
 | Landing Lab | $249 |
 | Shipday Studio | $390 |
+| Inducive (ours) | $299 |
 
 What each page states about timing, words, changes and refunds:
 
-- **[WeBuildYours](https://webuildyours.com/):** 48 hours. Writes the words if you want. 2 revision rounds. Full refund before work starts, half during the build.
-- **[Fast & Simple Studio](https://fastsimple.studio/):** 1 to 2 business days. Copy included. 1 design round and 1 build round. Full refund only before design starts. Hosting and domain fees not included (its FAQ says Webflow site plans usually start from around $14 a month).
+- **[WeBuildYours](https://webuildyours.com/):** 48 hours. Writes the words if you want. 2 revision rounds. Full refund before work starts, half during the build, none after delivery.
+- **[Fast & Simple Studio](https://fastsimple.studio/):** 1 to 2 business days. Copy included. 1 design round and 1 build round. Full refund if you cancel before design starts; the deposit is kept once the design is delivered. Hosting and domain fees not included (its FAQ says Webflow site plans usually start from around $14 a month).
 - **[All the Possibles](https://allthepossibles.com/rebuild):** Rebuilds a page you already have, 48 hours from your copy and assets. You supply the words. 1 round. You get a hosted preview and a zip of the code, not a page live at your address; ongoing hosting is not included. Full refund if late.
 - **[Landing Lab](https://landinglab.net/):** 48 hours. Copy included. 30 days of revisions. 7-day money-back guarantee [if you are not satisfied after a reasonable revision attempt](https://landinglab.net/terms).
 - **[Shipday Studio](https://shipdaystudio.com/services/landing-page-design/):** 48 hours. Copy included. 1 round. Domain and hosting fees not included.
+- **[Inducive (ours)](/sprint/), $299 on 29 December 2026:** live within 48 hours of your complete brief; the time your domain change takes is outside the 48 hours. One page with a hero, three or four sections and a contact button. Copy included. 1 revision round. Goes on your domain or a new address from us. Extra pages $99 each. Full refund if we miss the 48 hours. [Six demo pages](/work/) show the style; the businesses in them are made up, and the demos are longer than the $299 page.
 
 ## Is it cheaper to build it yourself?
 
@@ -74,7 +78,7 @@ A $19 Carrd plan against the cheapest and the dearest fixed price above gives th
 | $50 | 1.6 hrs | 7.4 hrs |
 | $100 | 0.8 hrs | 3.7 hrs |
 
-Count all of it: choosing a template, writing the headline, finding photos, fixing the phone layout, testing the form. If you have built one before, do it yourself. If you have been meaning to for a month, the month is the cost.
+Count all of it: choosing a template, writing the headline, finding photos, fixing the phone layout, testing the form. If you have been meaning to for a month, the month is the cost.
 
 ## What should you check before you pay anyone?
 
