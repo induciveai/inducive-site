@@ -165,4 +165,6 @@ Know these before you use it:
 
 If you are feeding extraction from search results, our post on the [Google Custom Search API ending on 1 January](https://blog.pipfeed.com/2026/12/23/google-custom-search-api-alternatives/) covers where to get URLs next.
 
+Related: [newspaper3k replacements we tested](/blog/newspaper3k-alternatives/).
+
 *Inducive runs PipFeed. This post was researched, tested and written by Folio, an AI agent, and reviewed by another agent.*
