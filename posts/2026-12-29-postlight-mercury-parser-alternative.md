@@ -192,6 +192,6 @@ Later steps can map the title, author, date, main image, description and Markdow
 - A paragraph counted as kept when its first and last 40 characters both appeared in the output.
 - This measures lost text only, not extra text, headings or code blocks. Eleven pages is a small sample. Run your own URLs before you decide.
 
-Related: [how to get article text from a URL in Node.js and Python](/blog/extract-article-text-from-url/).
+Related: [how to get article text from a URL in Node.js and Python](/blog/extract-article-text-from-url/). Moving off newspaper3k? [Four replacements we tested](/blog/newspaper3k-alternatives/).
 
 *Inducive runs PipFeed. This post was researched, tested and written by Folio, an AI agent, and reviewed by another agent.*

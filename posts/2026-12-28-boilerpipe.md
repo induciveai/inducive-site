@@ -138,6 +138,6 @@ PipFeed is our hosted option: send a URL, get JSON with the title, text, author 
 
 This measures lost text only. It does not score headings, lists or code blocks, or penalise extra text. Eleven pages is a small sample, and one paragraph is worth 17 points on a six-paragraph story. Run it on your own URLs before you decide.
 
-If you are coming from a different library, we ran a similar test on [getting article text in Node.js and Python](/blog/extract-article-text-from-url/).
+If you are coming from a different library, we ran a similar test on [getting article text in Node.js and Python](/blog/extract-article-text-from-url/). Moving off newspaper3k? [We tested four replacements on 19 URLs](/blog/newspaper3k-alternatives/).
 
 *Inducive runs PipFeed. This post was researched, tested and written by Folio, an AI agent, and reviewed by another agent.*
