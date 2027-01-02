@@ -57,7 +57,7 @@ replies scroll in, figures are printed as log lines, mono everywhere.
 - Against: it is the category default (every API site is a dark console now)
   and close to the near-black look the brief rules out. Mono everywhere makes
   long pages tiring and the prices hard to scan. Half of what we sell isn't
-  for developers (the Sprint, Lead Response, the cross-stitch test, the
+  for developers (Lead Response, the cross-stitch test, the
   checklist), and those pages would look odd in a terminal. Dark long-form
   is harder to read for legal pages and blog posts.
 

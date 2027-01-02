@@ -87,9 +87,8 @@
         </p>
         <div class="hero-actions">
           <a href="https://github.com/induciveai/inducive-templates" class="btn btn-large" rel="noopener">Get the templates on GitHub</a>
-          <a href="/sprint/">Want it done for you? $299</a>
         </div>
-        <p class="hero-note">Everything here is free forever (MIT). The only paid path is the $299 Landing Page Sprint, if you'd rather we write and build it for you.</p>
+        <p class="hero-note">Everything here is free forever (MIT).</p>
       </div>
       <figure class="page-hero__figure thumbs">
         <ul class="thumbs__grid">
@@ -157,13 +156,10 @@
       </div>
       <div class="report__body">
         <p>
-          The HTML, the copy, the <code>rationale.md</code> notes and the setup guide are MIT-licensed. If you would
-          rather have the page done for you, <strong>$299</strong> buys one custom page, written and built for your
-          buyer in 48 hours.
+          The HTML, the copy, the <code>rationale.md</code> notes and the setup guide are MIT-licensed.
         </p>
         <div class="hero-actions">
           <a href="https://github.com/induciveai/inducive-templates" class="btn btn-secondary" rel="noopener">Get the templates on GitHub</a>
-          <a href="/sprint/">See the $299 Sprint</a>
         </div>
       </div>
     </section>
@@ -176,7 +172,7 @@
         <div class="qa">
           <div class="qa__item"><h3>"Are these really free?"</h3><p>Yes. MIT-licensed: use them for your own business, modify them, even resell the code. Reread the licence if you're building them into something you sell.</p></div>
           <div class="qa__item"><h3>"Do I need to know how to code?"</h3><p>No. The setup guide walks you through find-and-replace and a drag-and-drop deploy. If you can edit a text file and paste a DNS record, you can ship one of these.</p></div>
-          <div class="qa__item"><h3>"What's the catch?"</h3><p>There isn't one. The templates are free to be useful, and the $299 Sprint is the paid path for the people who'd rather we write and build it. We're betting some of those free users become Sprint customers.</p></div>
+          <div class="qa__item"><h3>"What's the catch?"</h3><p>There isn't one. The templates are free to use.</p></div>
           <div class="qa__item"><h3>"Can I really use the fictional pages?"</h3><p>The structure and copy, yes. But every business in them is made up — replace the name, phone (555-01xx range), email, address, licence claims and prices with your own before you go live. The setup guide flags each one.</p></div>
         </div>
       </div>
@@ -190,7 +186,6 @@
         </div>
         <div class="hero-actions">
           <a href="https://github.com/induciveai/inducive-templates" class="btn btn-large" rel="noopener">Get the templates on GitHub</a>
-          <a href="/sprint/" class="btn btn-secondary btn-large">$299 Sprint instead</a>
         </div>
       </div>
     </section>
@@ -224,7 +219,6 @@
             <li><a href="/webreader/">WebReader API</a></li>
             <li><a href="/feedline/">Feedline API</a></li>
             <li><a href="/social-downloader/docs/">Social Downloader API</a></li>
-            <li><a href="/sprint/">Landing Page Sprint</a></li>
             <li><a href="/email-check/">SPF and DMARC check</a></li>
             <li><a href="/lead-response/">Lead Response</a></li>
             <li><a href="/everything/">Everything we offer</a></li>
@@ -270,15 +264,5 @@
   </footer>
   <!-- /chrome:footer -->
 
-  <script>
-    (function () {
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href="/sprint/"]') : null;
-        if (a && window.gtag) {
-          window.gtag('event', 'templates_sprint_click', { link_text: (a.textContent || '').trim() });
-        }
-      });
-    })();
-  </script>
 </body>
 </html>

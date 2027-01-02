@@ -121,39 +121,14 @@ test('mobile menu opens, closes on Escape and returns focus', async ({ page }) =
   await expect(button).toBeFocused();
 });
 
-for (const [width, height] of [[390, 844], [1440, 900]]) {
-  test(`home: price and the /sprint/ button are in the first screen at ${width}`, async ({ page }) => {
-    await page.route(/googletagmanager\.com/, (route) => route.abort());
-    await page.setViewportSize({ width, height });
-    await page.goto('/');
-    for (const sel of ['#hero-title', '.offer-hero .hero-price', '.offer-hero a.btn[href="/sprint/"]']) {
-      const box = await page.locator(sel).boundingBox();
-      expect(box.y + box.height, sel).toBeLessThan(height);
-    }
-    await expect(page.locator('.offer-hero .hero-price')).toContainText('$299');
-  });
-}
-
-test('home: the share image is the $299 card', async ({ page, request }) => {
+test('home: with the Sprint off sale the share image is the PipFeed card', async ({ page, request }) => {
   await page.route(/googletagmanager\.com/, (route) => route.abort());
   await page.goto('/');
   for (const [image, alt] of [['meta[property="og:image"]', 'meta[property="og:image:alt"]'], ['meta[name="twitter:image"]', 'meta[name="twitter:image:alt"]']]) {
-    await expect(page.locator(image)).toHaveAttribute('content', 'https://inducive.ai/assets/brand/og-sprint.png');
-    await expect(page.locator(alt)).toHaveAttribute('content', /\$299 once.*48 hours of your complete brief.*full refund/);
+    await expect(page.locator(image)).toHaveAttribute('content', 'https://inducive.ai/assets/brand/og-pipfeed.png');
+    await expect(page.locator(alt)).toHaveAttribute('content', /^PipFeed by Inducive/);
   }
-  expect((await request.get('/assets/brand/og-sprint.png')).status()).toBe(200);
-});
-
-test('home: a click through to /sprint/ is counted', async ({ page }) => {
-  await page.route(/googletagmanager\.com/, (route) => route.abort());
-  await page.goto('/');
-  await page.evaluate(() => {
-    window.__events = [];
-    window.gtag = (...args) => window.__events.push(args);
-    document.addEventListener('click', (e) => e.preventDefault());
-  });
-  await page.locator('.offer-hero a.btn[href="/sprint/"]').click();
-  expect((await page.evaluate(() => window.__events)).map((e) => e[1])).toEqual(['sprint_click']);
+  expect((await request.get('/assets/brand/og-pipfeed.png')).status()).toBe(200);
 });
 
 test('desktop nav sits on one row inside the header', async ({ page }) => {
@@ -172,7 +147,7 @@ test('desktop nav sits on one row inside the header', async ({ page }) => {
 // The header was cut from eight links to four; nothing it used to reach may
 // fall out of the chrome.
 test('every destination the old header linked to is in the header or footer', async ({ page }) => {
-  const old = ['https://pipfeed.com/', '/webreader/', '/feedline/', '/sprint/', '/work/', '/templates/', '/blog/', '/how-it-works'];
+  const old = ['https://pipfeed.com/', '/webreader/', '/feedline/', '/work/', '/templates/', '/blog/', '/how-it-works'];
   for (const path of ['/', '/webreader/', '/blog/']) {
     await page.goto(path);
     const chrome = await page.$$eval('.site-header a, .site-footer a', (links) => links.map((a) => a.getAttribute('href').split('?')[0]));

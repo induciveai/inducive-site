@@ -63,8 +63,8 @@ const PAGE_CTA = {
 
 const PAGE_SHARE = {
   "/": {
-    file: "og-sprint.png",
-    alt: "Inducive: a new web page for your business. $299 once. Written, built and live within 48 hours of your complete brief, or a full refund.",
+    file: "og-pipfeed.png",
+    alt: "PipFeed by Inducive: article URL in, clean JSON out. From $4.99 a month for 5,000 calls.",
   },
 };
 
