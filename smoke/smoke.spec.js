@@ -470,3 +470,25 @@ for (const slug of ['hvac', 'plumbing', 'roofing', 'dental', 'med-spa', 'law-fir
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1080);
   });
 }
+
+for (const slug of ['hvac', 'plumbing', 'roofing', 'dental', 'med-spa', 'law-firm']) {
+  test(`/work/${slug}/ open menu reaches every link on a sideways phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 568, height: 320 });
+    await page.goto(`/work/${slug}/`);
+    await page.locator('[data-menu-button]').click();
+    const menu = page.locator('#site-nav');
+    const links = menu.locator('a');
+    const box = await menu.boundingBox();
+    expect(box.y + box.height).toBeLessThanOrEqual(320);
+    for (let index = 0; index < await links.count(); index += 1) {
+      await expect(links.nth(index)).toBeFocused();
+      await expect(links.nth(index)).toBeInViewport({ ratio: 0.99 });
+      await page.keyboard.press('Tab');
+    }
+    await menu.evaluate((element) => element.scrollTo({ top: 0, behavior: 'instant' }));
+    await menu.hover();
+    await page.mouse.wheel(0, 1000);
+    await expect(links.last()).toBeInViewport({ ratio: 0.99 });
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+}
