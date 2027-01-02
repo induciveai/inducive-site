@@ -26,7 +26,7 @@ export function loadPartials(root) {
 // The header has four links, so the product pages it no longer lists by name
 // count as part of "/everything/" and still show where the visitor is.
 const NAV_SECTIONS = {
-  "/everything/": ["/webreader/", "/feedline/", "/social-downloader/", "/sprint/", "/lead-response/", "/email-check/", "/templates/", "/work/", "/working-files-kit/", "/cross-stitch-pattern-from-photo", "/free-dog-cross-stitch-pattern", "/free-cat-cross-stitch-pattern"],
+  "/everything/": ["/webreader/", "/feedline/", "/social-downloader/", "/sprint/", "/accessibility-audit/", "/lead-response/", "/email-check/", "/templates/", "/work/", "/working-files-kit/", "/cross-stitch-pattern-from-photo", "/free-dog-cross-stitch-pattern", "/free-cat-cross-stitch-pattern"],
 };
 
 // "/webreader/docs/" is in the "/webreader/" section; "/how-it-works" matches itself.
