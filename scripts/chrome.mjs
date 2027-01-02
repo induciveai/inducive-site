@@ -75,14 +75,17 @@ const useShare = (html, share) =>
         .replace(/((?:og|twitter):image:alt" content=")[^"]*/g, (_, start) => start + share.alt)
     : html;
 
+const dropShareImage = (html) => html.replace(/^.*(?:property="og:image|name="twitter:image).*\n/gm, "");
+
 const useCta = (html, cta) => (cta ? html.replace(/<a class="btn btn-small site-nav__cta"[^>]*>[^<]*<\/a>/, () => cta) : html);
 
 // Render one region. `urlPath` is the page's public path ("/blog/"), `keeps` maps
 // slot names to the preserved markup (including its keep markers).
-export function chrome(partials, region, { urlPath = "", keeps = {} } = {}) {
+export function chrome(partials, region, { urlPath = "", keeps = {}, ownShareImage = false } = {}) {
   let html = fillKeeps(partials[region], keeps);
   if (region === "header") html = useCta(markCurrent(html, urlPath), PAGE_CTA[urlPath]);
   if (region === "head") html = useShare(html, PAGE_SHARE[urlPath]);
+  if (region === "head" && ownShareImage) html = dropShareImage(html);
   return html;
 }
 
