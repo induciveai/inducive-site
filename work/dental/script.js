@@ -12,6 +12,7 @@
       btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       panel.classList.toggle("is-open", open);
       doc.classList.toggle("menu-open", open);
+      if (open) panel.querySelector("a").focus();
     };
     btn.addEventListener("click", function () {
       setOpen(btn.getAttribute("aria-expanded") !== "true");
