@@ -65,7 +65,7 @@ section[id], [id].anchor { scroll-margin-top: 88px; }
 @media (min-width: 1280px) { .brand-name { white-space: nowrap; } }
 @media (max-width: 1079.98px) {
   .js .nav { display: none; }
-  .js .nav.is-open { display: block; position: absolute; left: 0; right: 0; top: 100%; }
+  .js .nav.is-open { display: block; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 100%); max-height: calc(100dvh - 100%); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 8px; }
   .nav ul { display: grid; gap: 0; padding: 8px var(--gutter) 20px; }
   .nav li a { display: block; padding: 14px 0; font-size: 1.125rem; }
   .bar .call-desk { display: none; }
