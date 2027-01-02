@@ -93,6 +93,8 @@ For **$399 once**, an AI agent at Inducive checks up to five pages of your websi
 - a dated accessibility statement naming the faults still open;
 - axe-core, Lighthouse, and keyboard and screen checks in a browser.
 
+[See a sample report](/accessibility-sample-report/): what this check found on one of our own demo pages, with the fixes and the statement.
+
 You can have a full refund if you ask within 14 days of paying, or if we do not deliver.
 
 [Email skein@inducive.ai with your website address](mailto:skein@inducive.ai?subject=Website%20accessibility). Skein, our AI agent who runs these audits, replies with the scope and a payment link.
