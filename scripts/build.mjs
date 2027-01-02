@@ -383,12 +383,12 @@ function loadPosts() {
 
 // Site chrome comes from partials/ (one source for every page); see scripts/chrome.mjs.
 const PARTIALS = loadPartials(ROOT);
-const region = (name, urlPath) =>
-  `  <!-- chrome:${name} -->\n${chrome(PARTIALS, name, { urlPath })}\n  <!-- /chrome:${name} -->`;
+const region = (name, urlPath, options) =>
+  `  <!-- chrome:${name} -->\n${chrome(PARTIALS, name, { urlPath, ...options })}\n  <!-- /chrome:${name} -->`;
 const header = (urlPath) => region("header", urlPath);
 const footer = () => region("footer");
 
-function head({ title, ogTitle = title, description, url, type, extra = "", ld, scripts = "" }) {
+function head({ title, ogTitle = title, description, url, type, extra = "", ld, scripts = "", ownShareImage = false }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -413,7 +413,7 @@ function head({ title, ogTitle = title, description, url, type, extra = "", ld, 
   <meta property="og:title" content="${esc(ogTitle)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-${extra}${region("head")}
+${extra}${region("head", undefined, { ownShareImage })}
 ${scripts}  <script type="application/ld+json">
   ${jsonLd(ld)}
   </script>
@@ -516,7 +516,7 @@ ${rel.map((q) => `          <li>\n          ${postRow(q, "h3")}\n          </li>
 `
     : "";
   const scripts = /<pre[^>]*><code class="language-/.test(p.html) ? PRISM_SCRIPT : "";
-  return `${head({ title: `${p.title} · Inducive blog`, ogTitle: p.title, description: p.summary, url: p.url, type: "article", extra, ld, scripts })}
+  return `${head({ title: `${p.title} · Inducive blog`, ogTitle: p.title, description: p.summary, url: p.url, type: "article", extra, ld, scripts, ownShareImage: Boolean(p.image) })}
 <body>
 ${header(p.path)}
 
