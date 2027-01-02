@@ -451,3 +451,22 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) {
     await expect(page.locator('.cs-price')).toHaveText('Not on sale yet. Planned price $4.99, once.');
   });
 }
+
+for (const slug of ['hvac', 'plumbing', 'roofing', 'dental', 'med-spa', 'law-firm']) {
+  test(`/work/${slug}/ fits 320px and its open menu takes focus`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.goto(`/work/${slug}/`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    const button = page.locator('[data-menu-button]');
+    await expect(button).toBeInViewport({ ratio: 1 });
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#site-nav a').first()).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#site-nav a').nth(1)).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(button).toBeFocused();
+    await page.setViewportSize({ width: 1080, height: 720 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1080);
+  });
+}

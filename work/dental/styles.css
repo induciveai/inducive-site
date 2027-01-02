@@ -42,7 +42,7 @@ section[id], [id].anchor { scroll-margin-top: 88px; }
 /* header + mobile menu */
 .site-header { position: sticky; top: 0; z-index: 50; }
 .bar { display: flex; align-items: center; gap: 16px; min-height: 68px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; margin-right: auto; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; margin-right: auto; min-width: 0; }
 .brand svg { flex: none; }
 .menu-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -60,7 +60,9 @@ section[id], [id].anchor { scroll-margin-top: 88px; }
 .menu-btn[aria-expanded="true"] .bars::after { top: 0; transform: rotate(-45deg); }
 .nav ul { list-style: none; margin: 0; padding: 0; }
 .nav a { text-decoration: none; color: inherit; }
-.brand-name, .nav a, .bar .btn { white-space: nowrap; }
+.nav a, .bar .btn { white-space: nowrap; }
+.brand-name { line-height: 1.15; }
+@media (min-width: 1280px) { .brand-name { white-space: nowrap; } }
 @media (max-width: 1079.98px) {
   .js .nav { display: none; }
   .js .nav.is-open { display: block; position: absolute; left: 0; right: 0; top: 100%; }
@@ -115,6 +117,9 @@ html:not(.js) .menu-btn { display: none; }
 }
 .bar .call-mobile, .menu-btn { flex: none; white-space: nowrap; }
 @media (max-width: 419.98px) { .bar { gap: 10px; } .brand { gap: 8px; } }
+@media (max-width: 419.98px), (min-width: 1080px) and (max-width: 1279.98px) { .brand .brand-name span { display: block; margin-left: 0; font-size: .82em; } }
+@media (max-width: 359.98px) { .brand svg { width: 28px; height: 28px; } .brand .brand-name { font-size: 1rem; } }
+@media (min-width: 1080px) and (max-width: 1279.98px) { .bar { gap: 20px; } .nav ul { gap: 18px; } }
 
 /* ==== Briarwood Family Dental: calm teal, warm white, soft arches ==== */
 :root {
@@ -144,7 +149,7 @@ h3 { font-size: 1.15rem; font-weight: 600; color: var(--teal-dark); }
 .nav a { color: var(--ink); font-weight: 500; }
 .nav a:hover { color: var(--teal); }
 @media (max-width: 1079.98px) { .js .nav.is-open { background: var(--warm); border-bottom: 1px solid var(--line); box-shadow: 0 16px 28px rgba(27,43,42,.08); } .nav li + li a { border-top: 1px solid var(--line); } }
-@media (max-width: 479.98px) { .brand-name span { display: none; } }
+@media (max-width: 479.98px) { .brand .brand-name span { display: none; } }
 .menu-btn { color: var(--teal-dark); border-color: var(--line); border-radius: 999px; }
 .call-mobile { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 600; text-decoration: none; }
 .btn-teal { background: var(--teal); color: #fff; }
