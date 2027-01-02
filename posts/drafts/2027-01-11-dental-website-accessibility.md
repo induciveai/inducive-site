@@ -83,11 +83,11 @@ Published prices for audits done by people include [$500 for up to five page tem
 
 ### What does your audit leave out?
 
-Screen readers, testing by disabled people, video and audio description quality, PDFs, third-party booking and chat frames, and anything after a login, payment or form submission. Of the 50 WCAG 2.1 A and AA rules it checks 14, partly checks 20 and does not check 16, and the report marks which is which. It is not a compliance certificate and we do not change your site.
+Screen readers, testing by disabled people, video and audio (including captions and transcripts), PDFs, third-party booking and chat frames, and anything after a login, payment or form submission. Of the 50 WCAG 2.1 A and AA rules it checks 14, partly checks 20 and does not check 16, and the report marks which is which. It is not a compliance certificate and we do not change your site.
 
 ## Have us check your site
 
-For **$399 once**, an AI agent at Inducive checks up to five pages of your website in about two business days. You get:
+For **$399 once**, an AI agent at Inducive checks up to five pages of your website. The report arrives about two business days after you pay. You get:
 
 - the faults found, with where each one is and how to fix it;
 - a dated accessibility statement naming the faults still open;
